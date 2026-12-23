@@ -28,6 +28,10 @@ _Avoid_: Metric, impact metric, KPI, key outcome
 A named piece of work (enterprise, commercial or open source) shown on the **Overview Page** with the candidate's role, client and stack.
 _Avoid_: Case study (reserved for a future long-form write-up), mission-critical system
 
+**Public Name**:
+The descriptive, reworded name a client **Project** carries on the site, in the **PDF CV** and on LinkedIn, in place of the client's own name for it.
+_Avoid_: Fake name, code name, brand name
+
 **Availability**:
 Formerly the statement of candidate role preference; omitted from the site and profile per owner decision.
 _Avoid_: Status, open-to-work badge

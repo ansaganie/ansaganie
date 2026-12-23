@@ -16,14 +16,20 @@ Website: <https://ansaganie.dev> (English, Russian, Kazakh; downloadable PDF CV)
 - **Release Delivery**: Sped up .NET web app release pipelines on Azure DevOps and automated PR validation.
 - **Enterprise Integration**: Rebuilt Oracle Primavera integration on Azure Service Bus, Logic Apps, and WebJobs.
 - **Offline PWA**: Added offline support and migrated browser storage to IndexedDB (Dexie.js) for 500+ field staff.
+- **Agentic AI Development**: Claude Code, GitHub Copilot and Antigravity every day, with custom skills and workflows. [Claude Certified Architect – Foundations](https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923).
 
 ## Featured projects
 
 | Project | What it is |
 | --- | --- |
-| [prices-monitor](https://github.com/ansaganie/prices-monitor) | Serverless real estate price crawler on a 30-minute GitHub Actions cron, with Telegram alerts and state kept in GitHub Release metadata. |
-| [next-geo-exp](https://github.com/ansaganie/next-geo-exp) | Trilingual (ru/kk/en) Next.js 15 corporate site with automated CI/CD, live at [geoexploration.kz](https://geoexploration.kz). |
-| [powerbi-visuals-dotplot](https://github.com/ansaganie/powerbi-visuals-dotplot) | Power BI custom visuals (animated dot plot, Mekko chart, Sankey) for enterprise financial analytics. |
+| Crude Oil Lifting and Cargo Scheduling System | Forecasts oil liftings and splits volumes between shareholders. Planners schedule and revise cargoes, enter actual volumes and compare them with the forecast. |
+| Turnaround Planning and Execution Suite | One application package for plant turnarounds: work requests and approvals, progress tracking, and handover notes. |
+| Facility Equipment Reconciliation Platform | Matches equipment records in JD Edwards with what is physically on site. Engineers verify items, mark duplicates, correct details and add photos. |
+| Security Incident Management System | Brings incident reporting and handling together, with a mobile app for staff on site. Teams update, escalate and close incidents, and discuss them by text, audio, photo and video. |
+| Operating Limits and Integrity Alerts | Checks equipment readings against safe limits and alerts engineers by email and in Salesforce. |
+| Production Economics and Capacity Planning Tools | Compares development options and helps match well output to facility capacity, so neither sits idle. |
+
+Project names are changed for confidentiality.
 
 ## Tech stack
 

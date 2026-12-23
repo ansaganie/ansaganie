@@ -24,3 +24,5 @@ scratch/
 source/
 .playwright-mcp
 .vscode/
+.claude/
+certificates/

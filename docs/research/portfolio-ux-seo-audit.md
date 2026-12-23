@@ -104,8 +104,8 @@ The benchmark is NN/g's portfolio case-study model: problem, role, process, outc
 
 | Entry | Problem | Process | Role | Trade-offs | Measured impact |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| TA Pro & TO Notes | Missing (why did it take 30 min?) | One clause ("query tuning and … caching") | Contradictory (Lead vs Senior) | Missing (offline caching vs freshness?) | Number given; method and baseline not given |
-| TEA-RECS & VISI | Missing | Lists libraries, not decisions | "Full-Stack Developer" vs CV "Software Developer", `roleType: frontend` | Missing | The CI/CD number is about the pipeline, not the product. "Recognized by TCO" is the only outcome. |
+| Turnaround Suite | Missing (why did it take 30 min?) | One clause ("query tuning and … caching") | Contradictory (Lead vs Senior) | Missing (offline caching vs freshness?) | Number given; method and baseline not given |
+| Economics and Capacity Tools | Missing | Lists libraries, not decisions | "Full-Stack Developer" vs CV "Software Developer", `roleType: frontend` | Missing | The CI/CD number is about the pipeline, not the product. "Recognized by TCO" is the only outcome. |
 | Prices Monitor | Implicit | Good (cron, Release-metadata state) | Clear | Implied (zero cost vs GitHub limits) | "Zero-cost" only. No users or uptime. |
 | GeoExploration | Missing (client need?) | Stack only | Two titles in one ("Frontend Architect & Full-Stack Developer") | Missing | "High-performance" with no number |
 
@@ -253,11 +253,11 @@ The Prices Monitor "30-minute cron" stays: it describes a schedule, not a perfor
 - `keyMetrics[0]`: delete *"90m ➔ 15m CI/CD deployment acceleration"*.
 - `achievements[3]`: *"…reducing release turnaround from ~90 minutes to ~15 minutes."* → *"Sped up .NET web app release pipelines on Azure DevOps and automated PR validation."*
 
-**`projects[0]`** (TA Pro & TO Notes)
+**`projects[0]`** (Turnaround Suite)
 - `impact`: *"1200x query latency reduction, zero data loss offline persistence"* → *"Offline-first PWA for 500+ field staff; Chevron SDP Challenge Coin"*. The honor links the project to third-party recognition that is already on the CV.
 - `metrics`: *"30m ➔ 1.5s load time"*, *"1–3h ➔ minutes ERP sync"*, *"500+ field workers"* → *"500+ field staff"*, *".NET 8 migration"*, *"Offline-first PWA"*.
 
-**`projects[1]`** (TEA-RECS & VISI)
+**`projects[1]`** (Economics and Capacity Tools)
 - `metrics[0]`: *"90m ➔ 15m CI/CD speedup"* → delete. *"Dual-axis virtualized data grid"* stays.
 
 ### 4.2 LinkedIn certifications vs the dataset (read 2026-10-10)
@@ -309,7 +309,7 @@ These need new content, which D5 postpones. They stay here as input for that ses
 | # | Impact | Change |
 | :--- | :--- | :--- |
 | R-M1 | H | **Case-study fields** on project cards: optional `problem`, `approach`, `tradeoffs`, `result` in `projectSchema`, rendered as a short block or `<details>`. After D2, `result` describes the outcome without time figures. |
-| R-H1 | H | **Two case-study pages** (TA Pro, TEA-RECS), 400–700 words each, with an NDA-safe architecture diagram (unused `architectureDiagram` field). This changes the "strictly 2 pages" scope in PROJECT.md. |
+| R-H1 | H | **Two case-study pages** (Turnaround Suite, Economics Tools), 400–700 words each, with an NDA-safe architecture diagram (unused `architectureDiagram` field). This changes the "strictly 2 pages" scope in PROJECT.md. |
 | R-H2 | M | **Career narrative / About block**: 3–4 first-person sentences on moving from field telemetry to software, plus an optional photo. For an international, industry-neutral audience, this is where the oil & gas background belongs **[heuristic + NN/g photo evidence]**. |
 | R-H3 | M | **Public evidence of .NET expertise**: 2–3 technical write-ups (e.g. WebSQL → IndexedDB with Dexie, EF6 → EF Core 8 migration). Blogging is out of scope in the Map; posting on dev.to or LinkedIn and linking the posts avoids that scope change. |
 

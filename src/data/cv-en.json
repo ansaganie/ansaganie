@@ -3,8 +3,8 @@
   "name": "Ansagan Islamgaliev",
   "title": "Senior Full-Stack .NET & React Engineer",
   "elevatorPitch": "I design and build fast, maintainable, and scalable full-stack web applications across .NET, React, and TypeScript.",
-  "summary": "Senior full-stack engineer with 4+ years building enterprise software in C#, .NET 8, ASP.NET Core, React and Azure, currently for Chevron and Tengizchevroil. I modernize legacy applications: moving .NET Framework services to .NET 8, fixing slow screens, making web apps work offline for 500+ field staff, and speeding up release pipelines. Before software, I spent 6 years in oil & gas field operations.",
-  "updatedAt": "October 2026",
+  "summary": "Senior full-stack engineer with 4+ years building enterprise software in C#, .NET, ASP.NET Core, React, Angular and Azure, currently for Chevron and Tengizchevroil. I modernize legacy applications: moving .NET Framework services to .NET 8, replacing Excel models with web systems, making web apps work offline for 500+ field staff, and speeding up release pipelines. I use agentic AI development every day and am a Claude Certified Architect – Foundations. Before software, I spent 6 years in oil & gas field operations.",
+  "updatedAt": "December 2026",
   "contact": {
     "email": "ansaganie@hotmail.com",
     "phone": "+77001002400",
@@ -19,7 +19,7 @@
       "headline": "Performance",
       "label": "Field-team screens",
       "impact": "Slow screens made fast",
-      "project": "TA Pro & TO Notes (Chevron Turnaround)",
+      "project": "Turnaround Planning and Execution Suite",
       "details": "Tuned .NET 8 / EF Core 8 queries and added IndexedDB caching for turnaround field teams.",
       "technologies": [".NET 8", "EF Core 8", "IndexedDB", "Dexie.js", "React"]
     },
@@ -28,7 +28,7 @@
       "headline": "Delivery",
       "label": "Release pipelines",
       "impact": "Faster, safer releases",
-      "project": "TEA-RECS (Wombat / TCO)",
+      "project": "Production Economics and Capacity Planning Tools",
       "details": "Shortened Azure DevOps release pipelines and added automated PR validation and SonarQube scans.",
       "technologies": ["Azure DevOps", "Docker", "SonarQube", "CI/CD Pipelines"]
     },
@@ -37,7 +37,7 @@
       "headline": "Integration",
       "label": "Oracle Primavera sync",
       "impact": "Message-based sync",
-      "project": "Turnaround Digitalization (Chevron / TCO)",
+      "project": "Turnaround Planning and Execution Suite",
       "details": "Rebuilt the Primavera integration on Azure Service Bus, Logic Apps and WebJobs.",
       "technologies": ["Azure Service Bus", "Logic Apps", "Azure WebJobs", "Oracle Primavera"]
     },
@@ -46,17 +46,18 @@
       "headline": "Offline-first",
       "label": "WebSQL → IndexedDB",
       "impact": "500+ field staff",
-      "project": "TA Pro Mobile & Web PWA",
+      "project": "Turnaround Planning and Execution Suite",
       "details": "Moved the PWA's browser storage from deprecated WebSQL to IndexedDB (Dexie.js) so the app works without a connection.",
       "technologies": ["IndexedDB", "Dexie.js", "PWA", "TypeScript", "Service Workers"]
     }
   ],
   "skills": {
     "primary": ["C#", ".NET 8", "ASP.NET Core Web API", "TypeScript", "JavaScript (ES6+)", "React 18"],
-    "frontend": ["React", "Redux Toolkit", "TanStack Table", "Visx", "D3.js", "React Flow", "Tailwind CSS", "Vue.js", "Dexie.js (IndexedDB)", "HTML5/CSS3"],
-    "backend": ["ASP.NET Core Web API", ".NET 8", "Entity Framework Core 8", "RESTful APIs", "Clean Architecture", "SQL Server", "BFF Pattern"],
-    "cloudDevops": ["Microsoft Azure", "Azure DevOps", "Azure Service Bus", "Azure Logic Apps", "Azure Functions", "Docker", "CI/CD Pipelines", "SonarQube"],
-    "architecture": ["Offline-First PWAs", "Microservices & Distributed Systems", "Policy-Based Authorization (MSAL)", "Performance Profiling", "Domain-Driven Design"]
+    "frontend": ["React", "Redux Toolkit", "TanStack Table", "Visx", "D3.js", "React Flow", "Tailwind CSS", "Angular", "React Native", "Vue.js", "Dexie.js (IndexedDB)", "HTML5/CSS3"],
+    "backend": [".NET 8 / .NET 10", "Entity Framework Core 8", "RESTful APIs", "SignalR", "Razor Pages", "Clean Architecture", "SQL Server", "BFF Pattern"],
+    "cloudDevops": ["Microsoft Azure", "Azure DevOps", "Azure Service Bus", "Azure Logic Apps", "Azure Functions", "Azure Synapse", "Microsoft Entra ID", "Okta", "Docker", "CI/CD Pipelines", "SonarQube"],
+    "architecture": ["Offline-First PWAs", "Microservices & Distributed Systems", "Policy-Based Authorization (MSAL)", "Performance Profiling", "Domain-Driven Design"],
+    "ai": ["Agentic development with Claude Code, GitHub Copilot and Antigravity", "Claude Agent SDK", "Claude API", "MCP", "Custom skills, instructions and workflows", "AI-assisted specifications and testing"]
   },
   "experience": [
     {
@@ -69,22 +70,43 @@
       "period": {
         "start": "2024-01",
         "end": null,
-        "display": "Jan 2024 — Present"
+        "display": "Jan 2024–Present"
       },
       "roleType": "fullstack",
-      "summary": "Core engineer in Chevron's Central Agile Team driving Turnaround (TA) Progress and Turnover Notes digitalization across web, mobile PWAs, and BFF microservices.",
-      "keyMetrics": [
-        "500+ field staff on the offline PWA",
-        ".NET Framework 4.8 → .NET 8 migration",
-        "Oracle Primavera integration on Azure Service Bus"
-      ],
+      "summary": "Core engineer in Chevron's Central Agile Team, building web, mobile and integration software for plant turnarounds, oil lifting, equipment records, security and integrity monitoring.",
+      "keyMetrics": ["500+ field staff on the offline PWA", ".NET Framework 4.8 → .NET 8 migration", "Oracle Primavera integration on Azure Service Bus"],
       "achievements": [
-        "Fixed the slowest operational screens used by turnaround field teams by tuning .NET 8 / EF Core 8 queries and caching data client-side in IndexedDB.",
-        "Added offline support to the field PWA and moved its browser storage from deprecated WebSQL to IndexedDB (Dexie.js) for 500+ field staff.",
-        "Modernized backend Web API services from ASP.NET Framework 4.8 / EF6 to .NET 8 / EF Core 8, implementing custom policy authorization via Azure App Registration and MSAL.",
-        "Rebuilt the Oracle Primavera integration on Azure Service Bus, Logic Apps and WebJobs, replacing the old batch sync with messaging."
+        "Built a crude oil lifting and cargo scheduling system from scratch: Angular frontend, .NET backend, SQL Server database, Azure resources and Microsoft sign-in. It fully replaced the Excel models.",
+        "Added turnaround planning: a step-by-step form for request scope, budget, risks and approvals, synced both ways with Oracle Primavera.",
+        "Rebuilt the Oracle Primavera integration on Azure Service Bus, Logic Apps and WebJobs, replacing the old batch sync.",
+        "Added offline support to the PWA for 500+ field staff, moving browser storage from WebSQL to IndexedDB (Dexie.js).",
+        "Moved backend services from ASP.NET Framework 4.8 to .NET 8 / EF Core 8 with MSAL authorization, and fixed the slowest screens.",
+        "Built the .NET backend for equipment reconciliation and extended its Logic Apps link to Power Apps, including photo uploads.",
+        "Built the backend and frontend for security incident management, with live updates (SignalR) and audio and video compression.",
+        "Built the service that turns PI event frames into Salesforce alerts and resends missed ones, and automated health-checked deployments to on-premise servers.",
+        "Helped Chevron teams extend open-source Power BI visuals for internal use.",
+        "Use an \"AI factory\" workflow every day: refining requirements, writing specifications, planning tasks, and creating unit and end-to-end tests, with custom skills and instructions for each project."
       ],
-      "technologies": [".NET 8", "ASP.NET Core Web API", "C#", "React", "TypeScript", "IndexedDB", "Dexie.js", "Entity Framework Core 8", "Azure Service Bus", "Azure Logic Apps", "Azure WebJobs", "MSAL", "Tailwind CSS"],
+      "technologies": [
+        ".NET 8 / .NET 10",
+        "ASP.NET Core Web API",
+        "C#",
+        "React",
+        "Angular",
+        "React Native",
+        "TypeScript",
+        "SQL Server",
+        "Entity Framework Core 8",
+        "SignalR",
+        "IndexedDB",
+        "Dexie.js",
+        "Azure Service Bus",
+        "Azure Logic Apps",
+        "Azure Functions",
+        "Azure Synapse",
+        "MSAL",
+        "Claude Code"
+      ],
       "defaultExpanded": true
     },
     {
@@ -97,22 +119,19 @@
       "period": {
         "start": "2022-09",
         "end": "2024-01",
-        "display": "Sep 2022 — Jan 2024"
+        "display": "Sep 2022–Jan 2024"
       },
       "roleType": "fullstack",
-      "summary": "Full-stack frontend and data visualization engineer developing enterprise applications TEA-RECS (Wombat), VISI (Visual Inspection of Shut-Ins), and Whitespace Dashboard (WSD).",
-      "keyMetrics": [
-        "Recognized by TCO for Integrated Business Planning (IBP)"
-      ],
+      "summary": "Full-stack and data visualization engineer on web tools for economic evaluation, well shut-in analysis and facility capacity planning.",
+      "keyMetrics": ["Recognized by TCO for Integrated Business Planning (IBP)"],
       "achievements": [
-        "Engineered dynamic financial evaluation tools for Tengizchevroil Economics Acceleration via Rapid Evaluation Cycle Solution (TEA-RECS / Wombat), recognized as a key tool for Integrated Business Planning (IBP).",
-        "Developed dual-axis virtualized smart data grids combining TanStack Table with React Window and React Context API for massive tabular datasets.",
+        "Built financial evaluation tools in an application recognized as key to Integrated Business Planning (IBP).",
+        "Developed dual-axis virtualized data grids with TanStack Table, React Window and React Context API for large datasets.",
         "Built customized interactive telemetry charts using Airbnb Visx and oil plant topology flowcharts in React Flow editor mode.",
-        "Sped up .NET web app release pipelines on Azure DevOps and automated PR validation.",
-        "Refactored oilfield simulation data backup workflows, lowering Azure Blob Storage expenditure.",
-        "Implemented CI pipelines with SonarQube SAST security and vulnerability scanning on development branches."
+        "Sped up .NET release pipelines on Azure DevOps and added automated PR validation and SonarQube security scanning.",
+        "Refactored oilfield simulation data backup workflows, lowering Azure Blob Storage expenditure."
       ],
-      "technologies": ["React", "TypeScript", ".NET 6", "C#", "Visx", "TanStack Table", "React Window", "React Flow", "Redux Toolkit", "Material UI", "Azure DevOps", "Docker", "SonarQube"],
+      "technologies": ["React", "TypeScript", ".NET 6", "C#", "Visx", "TanStack Table", "React Window", "React Flow", "Redux Toolkit", "Material UI", "Azure DevOps", "Docker"],
       "defaultExpanded": false
     },
     {
@@ -123,7 +142,7 @@
       "period": {
         "start": "2022-01",
         "end": "2022-09",
-        "display": "Jan 2022 — Sep 2022"
+        "display": "Jan 2022–Sep 2022"
       },
       "roleType": "frontend",
       "summary": "Frontend developer for Kazakhstan's leading travel and ticketing platform (Aviata / Chocotravel).",
@@ -142,7 +161,7 @@
       "period": {
         "start": "2018-10",
         "end": "2022-02",
-        "display": "Oct 2018 — Feb 2022"
+        "display": "Oct 2018–Feb 2022"
       },
       "roleType": "domain",
       "summary": "Geological monitoring specialist managing geodynamic field observation networks and industrial telemetry verification.",
@@ -161,7 +180,7 @@
       "period": {
         "start": "2015-10",
         "end": "2018-10",
-        "display": "Oct 2015 — Oct 2018"
+        "display": "Oct 2015–Oct 2018"
       },
       "roleType": "domain",
       "summary": "Wellsite telemetry engineer monitoring drilling parameters, rock cuttings, and real-time computer data acquisition systems.",
@@ -176,65 +195,129 @@
   ],
   "projects": [
     {
-      "id": "project-turnaround",
-      "title": "Turnaround Digitalization: TA Pro & TO Notes",
-      "summary": "Enterprise progressive web applications and BFF microservices powering plant turnaround operations for Chevron and Tengizchevroil.",
+      "id": "project-lifting",
+      "title": "Crude Oil Lifting and Cargo Scheduling System",
+      "summary": "Forecasts oil liftings and splits volumes between shareholders. Planners schedule and revise cargoes, enter actual volumes and compare them with the forecast.",
       "role": "Senior Full-Stack Developer",
       "client": "Chevron / Tengizchevroil",
       "projectType": "enterprise",
       "featured": true,
-      "impact": "Offline-first PWA for 500+ field staff; Chevron SDP Challenge Coin",
-      "metrics": ["500+ field staff", ".NET 8 migration", "Offline-first PWA"],
-      "technologies": [".NET 8", "ASP.NET Core", "React", "Dexie.js", "IndexedDB", "Azure Service Bus", "Logic Apps", "MSAL"]
+      "impact": "Fully replaced the Excel models, and was tested against their past results",
+      "technologies": [".NET", "Angular", "Angular Material", "SQL Server", "Azure Functions", "Azure Synapse", "Microsoft Entra ID", "Azure Pipelines"]
     },
     {
-      "id": "project-tea-recs",
-      "title": "TEA-RECS & VISI (Turnaround & Economics Acceleration)",
-      "summary": "Rapid economic evaluation platform and shut-in visual inspection tool modeling complex oil production plant topology and schedules.",
+      "id": "project-turnaround",
+      "title": "Turnaround Planning and Execution Suite",
+      "summary": "One application package for plant turnarounds: work requests and approvals, progress tracking, and handover notes.",
+      "role": "Senior Full-Stack Developer",
+      "client": "Chevron / Tengizchevroil",
+      "projectType": "enterprise",
+      "featured": true,
+      "impact": "Works offline for 500+ field staff; awarded the Chevron SDP Challenge Coin",
+      "technologies": [".NET 8", "React", "IndexedDB", "Azure Service Bus", "Logic Apps", "Oracle Primavera", "MSAL"]
+    },
+    {
+      "id": "project-equipment",
+      "title": "Facility Equipment Reconciliation Platform",
+      "summary": "Matches equipment records in JD Edwards with what is physically on site. Engineers verify items, mark duplicates, correct details and add photos.",
+      "role": "Backend Developer",
+      "client": "Chevron / Tengizchevroil",
+      "projectType": "enterprise",
+      "featured": true,
+      "technologies": [".NET Web API", "EF Core", "Logic Apps", "Blob Storage", "Power Apps", "Power BI"]
+    },
+    {
+      "id": "project-security",
+      "title": "Security Incident Management System",
+      "summary": "Brings incident reporting and handling together, with a mobile app for staff on site. Teams update, escalate and close incidents, and discuss them by text, audio, photo and video.",
+      "role": "Senior Full-Stack Developer",
+      "client": "Chevron / Tengizchevroil",
+      "projectType": "enterprise",
+      "featured": true,
+      "impact": "Media is compressed so it can be viewed on slow site connections",
+      "technologies": [".NET", "React Native", "SignalR"]
+    },
+    {
+      "id": "project-integrity",
+      "title": "Operating Limits and Integrity Alerts",
+      "summary": "Checks equipment readings against safe limits and alerts engineers by email and in Salesforce.",
+      "role": "Senior Full-Stack Developer",
+      "client": "Chevron / Tengizchevroil",
+      "projectType": "enterprise",
+      "featured": true,
+      "impact": "Alerts missed while a server was down are found and sent afterwards",
+      "technologies": [".NET 10", "Razor Pages", "PI Asset Framework", "Salesforce"]
+    },
+    {
+      "id": "project-economics",
+      "title": "Production Economics and Capacity Planning Tools",
+      "summary": "Compares development options and helps match well output to facility capacity, so neither sits idle.",
       "role": "Software Developer",
       "client": "Tengizchevroil",
       "projectType": "enterprise",
       "featured": true,
-      "impact": "Recognized by TCO leadership as a key tool for Integrated Business Planning (IBP)",
-      "metrics": ["Dual-axis virtualized data grid"],
-      "technologies": ["React", "TypeScript", "Visx", "TanStack Table", "React Flow", ".NET 6", "Azure DevOps", "Docker"]
-    },
-    {
-      "id": "project-prices-monitor",
-      "title": "Prices Monitor (Automated Real Estate Intelligence)",
-      "summary": "Resilient serverless real estate price monitoring crawler that tracks unit availability and price fluctuations, persisting state in GitHub Release metadata.",
-      "role": "Creator & Maintainer",
-      "projectType": "opensource",
-      "featured": true,
-      "impact": "Zero-cost serverless execution running on 30-minute cron with Telegram alerts",
-      "technologies": ["Node.js", "GitHub Actions", "Telegram Bot API", "REST APIs", "JSON State"],
-      "githubUrl": "https://github.com/ansaganie/prices-monitor"
-    },
-    {
-      "id": "project-geo-exp",
-      "title": "GeoExploration Platform",
-      "summary": "High-performance Next.js 15 commercial corporate website with trilingual routing (ru/kk/en) and automated dual-target CI/CD deployments.",
-      "role": "Sole developer",
-      "projectType": "commercial",
-      "featured": true,
-      "impact": "Production trilingual Next.js standalone bundle deployed to Vercel with automated Plesk fallback",
-      "technologies": ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "i18n (RU/KK/EN)", "Bun", "GitHub Actions"],
-      "githubUrl": "https://github.com/ansaganie/next-geo-exp",
-      "liveUrl": "https://geoexploration.kz"
-    },
-    {
-      "id": "project-powerbi-visuals",
-      "title": "Power BI Custom Visuals Suite",
-      "summary": "Customized animated dot plot, Mekko chart, and Sankey diagram visualization components extending Microsoft Power BI for enterprise financial distribution analytics.",
-      "role": "Contributor & Visual Developer",
-      "projectType": "opensource",
-      "featured": false,
-      "impact": "High-density custom visual components for enterprise business intelligence reports",
-      "technologies": ["TypeScript", "D3.js", "Power BI SDK", "Canvas/SVG"],
-      "githubUrl": "https://github.com/ansaganie/powerbi-visuals-dotplot"
+      "impact": "The economic evaluation tool was recognized as key to Integrated Business Planning",
+      "technologies": ["React", "TypeScript", "Visx", "TanStack Table", "React Flow", ".NET 6"]
     }
   ],
   "certifications": [
+    {
+      "id": "cert-claude-architect",
+      "title": "Claude Certified Architect – Foundations",
+      "issuer": "Anthropic",
+      "issueDate": "2026-12",
+      "verificationUrl": "https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923",
+      "iconName": "claude",
+      "featured": true
+    },
+    {
+      "id": "cert-gemini-agent",
+      "title": "Certified Partner Specialist: Gemini Agent Development",
+      "issuer": "Google Cloud",
+      "issueDate": "2026-11",
+      "verificationUrl": "https://www.credly.com/badges/5083221f-2b57-4174-86f9-c7614e087dbc",
+      "iconName": "google"
+    },
+    {
+      "id": "cert-gemini-deployment",
+      "title": "Certified Partner Specialist: Gemini Deployment",
+      "issuer": "Google Cloud",
+      "issueDate": "2026-11",
+      "verificationUrl": "https://www.credly.com/badges/b40633dd-4792-4315-88d7-1b96a7058cef",
+      "iconName": "google"
+    },
+    {
+      "id": "cert-codex-deployment",
+      "title": "Codex Deployment Practitioner",
+      "issuer": "OpenAI Partner Network",
+      "issueDate": "2026-10",
+      "verificationUrl": "https://www.credential.net/c84304c0-e6cc-4acb-a134-0dbe121451a4",
+      "iconName": "openai"
+    },
+    {
+      "id": "cert-codex-solutions",
+      "title": "Codex Solutions Practitioner",
+      "issuer": "OpenAI Partner Network",
+      "issueDate": "2026-10",
+      "verificationUrl": "https://www.credential.net/a51cd0ea-f0f7-4352-bae0-7b18d75f6685",
+      "iconName": "openai"
+    },
+    {
+      "id": "cert-openai-cyber-architect",
+      "title": "OpenAI Cyber Architect Practitioner",
+      "issuer": "OpenAI Partner Network",
+      "issueDate": "2026-09",
+      "verificationUrl": "https://www.credential.net/74e8f245-62a5-45f9-8056-1fee7406987e",
+      "iconName": "openai"
+    },
+    {
+      "id": "cert-openai-cyber-solutions",
+      "title": "OpenAI Cyber Solutions Practitioner",
+      "issuer": "OpenAI Partner Network",
+      "issueDate": "2026-09",
+      "verificationUrl": "https://www.credential.net/512a30e2-9b60-4f92-b36f-89e6f6d52fbb",
+      "iconName": "openai"
+    },
     {
       "id": "cert-safe-6",
       "title": "SAFe 6 Practitioner",
@@ -243,41 +326,6 @@
       "credentialId": "49406639-9646",
       "verificationUrl": "https://community.scaledagile.com/apex/PrintAchievement?aid=a0t6T00000O8QH2QAN&aaid=a0rQo00000xibl3IAA",
       "iconName": "safe"
-    },
-    {
-      "id": "cert-hackerrank-react",
-      "title": "Frontend Developer (React)",
-      "issuer": "HackerRank",
-      "issueDate": "2023-11",
-      "verificationUrl": "https://www.hackerrank.com/certificates/1f868b72177c",
-      "iconName": "hackerrank"
-    },
-    {
-      "id": "cert-hackerrank-js-intermediate",
-      "title": "JavaScript (Intermediate)",
-      "issuer": "HackerRank",
-      "issueDate": "2023-12",
-      "credentialId": "dd99e082ab79",
-      "verificationUrl": "https://www.hackerrank.com/certificates/dd99e082ab79",
-      "iconName": "hackerrank"
-    },
-    {
-      "id": "cert-html-academy-react",
-      "title": "React. Development of Complex Front-end Applications",
-      "issuer": "HTML Academy",
-      "issueDate": "2021-09",
-      "credentialId": "1637434380",
-      "verificationUrl": "https://assets.htmlacademy.ru/certificates/intensive/217/1704573.pdf?1637434380",
-      "iconName": "react"
-    },
-    {
-      "id": "cert-html-academy-js-arch",
-      "title": "JavaScript. Architecture of Front-end Applications",
-      "issuer": "HTML Academy",
-      "issueDate": "2021-07",
-      "credentialId": "1631417950",
-      "verificationUrl": "https://assets.htmlacademy.ru/certificates/intensive/211/1704573.pdf?1631417950",
-      "iconName": "javascript"
     }
   ],
   "honors": [
@@ -286,7 +334,7 @@
       "title": "Chevron Surface Digital Platform (SDP) Challenge Coin",
       "organization": "Chevron",
       "year": 2024,
-      "citation": "Invaluable contribution to the upgrade of the TA Pro and TO Notes applications to Progressive Web Apps.",
+      "citation": "Invaluable contribution to upgrading the turnaround applications to Progressive Web Apps.",
       "badgeType": "coin"
     },
     {
@@ -298,11 +346,11 @@
       "badgeType": "certificate"
     },
     {
-      "id": "honor-tco-tea-recs",
-      "title": "TCO Recognition Certificate for TEA-RECS",
+      "id": "honor-tco-economics",
+      "title": "TCO Recognition Certificate for Economic Evaluation Tools",
       "organization": "Tengizchevroil",
       "year": 2023,
-      "citation": "Development of the TEA-RECS applications as a key tool for Integrated Business Planning (IBP).",
+      "citation": "Development of a key tool for Integrated Business Planning (IBP).",
       "badgeType": "certificate"
     }
   ],
@@ -312,7 +360,7 @@
       "institution": "Satbayev University (Kazakh National Research Technical University)",
       "degree": "Bachelor of Engineering (B.E.)",
       "field": "Petroleum Engineering",
-      "period": "2016 — 2019",
+      "period": "2016–2019",
       "location": "Almaty, Kazakhstan"
     },
     {
@@ -320,7 +368,7 @@
       "institution": "Semey Geological Prospecting College",
       "degree": "Associate of Science (A.S.)",
       "field": "Geological Methods of Prospecting and Exploration of Useful Minerals",
-      "period": "2011 — 2015",
+      "period": "2011–2015",
       "location": "Semey, Kazakhstan"
     }
   ],

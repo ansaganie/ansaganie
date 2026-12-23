@@ -1,6 +1,6 @@
 ---
 import type { CandidateProfile } from '../../schemas/cv';
-import { getLocalizedPath, useTranslations, type Locale, getPdfCvFilename, getPdfCvPath } from '../../utils/i18n';
+import { useTranslations, type Locale, getPdfCvFilename, getPdfCvPath } from '../../utils/i18n';
 
 interface Props {
   profile: CandidateProfile;
@@ -9,7 +9,6 @@ interface Props {
 
 const { profile, locale } = Astro.props;
 const t = useTranslations(locale);
-const cvPath = getLocalizedPath('/cv', locale);
 const pdfFilename = getPdfCvFilename(locale);
 const pdfHref = getPdfCvPath(locale);
 ---
@@ -21,7 +20,7 @@ const pdfHref = getPdfCvPath(locale);
       <!-- Left Column: Bio & Value Proposition -->
       <div class="lg:col-span-8 space-y-4">
         <div class="space-y-1.5">
-          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-content-primary">
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-content-primary">
             {profile.name}
           </h1>
           <p class="text-lg sm:text-xl font-medium text-brand">
@@ -33,12 +32,31 @@ const pdfHref = getPdfCvPath(locale);
           {profile.elevatorPitch}
         </p>
 
-        <!-- Actions -->
+        {profile.contact.availability && (
+          <p class="text-xs font-mono tabular-nums text-content-tertiary">
+            {profile.contact.availability}
+          </p>
+        )}
+
+        {profile.certifications.filter((c) => c.featured).map((cert) => (
+          <p class="text-sm font-medium text-content-primary">
+            <a
+              href={cert.verificationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand hover:underline"
+            >
+              {cert.title} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        ))}
+
+        <!-- Actions: one primary, one secondary -->
         <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
           <a
             href={pdfHref}
             download={pdfFilename}
-            class="inline-flex items-center gap-2 px-4 py-2 rounded font-medium text-sm bg-brand text-content-inverse hover:brightness-110 transition shadow-xs focus-visible:outline-2 focus-visible:outline-border-focus"
+            class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-lg font-medium text-sm bg-brand text-content-inverse hover:brightness-110 transition-colors shadow-xs focus-visible:outline-2 focus-visible:outline-border-focus"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -47,149 +65,139 @@ const pdfHref = getPdfCvPath(locale);
           </a>
           <a
             href={`mailto:${profile.contact.email}`}
-            class="inline-flex items-center gap-2 px-4 py-2 rounded font-medium text-sm bg-surface-2 hover:bg-surface-3 text-content-primary border border-border-subtle transition focus-visible:outline-2 focus-visible:outline-border-focus"
+            class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-lg font-medium text-sm bg-surface-2 hover:bg-surface-3 text-content-primary border border-border-subtle transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
           >
             <span>{t('cta.contact')}</span>
-          </a>
-          <a
-            href={cvPath}
-            class="inline-flex items-center gap-1 font-medium text-sm text-brand hover:underline px-2 py-1 focus-visible:outline-2 focus-visible:outline-border-focus"
-          >
-            <span>{t('cta.viewTimeline')}</span>
-            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
-      <!-- Right Column: Quick Contact & Meta Channels -->
-      <div class="lg:col-span-4 p-5 rounded-lg bg-surface-1 border border-border-subtle space-y-4 shadow-xs">
+      <!-- Right Column: Contact & Channels -->
+      <div class="lg:col-span-4 p-5 rounded-xl bg-surface-1 border border-border-subtle space-y-4">
         <h2 class="text-base font-semibold text-content-primary border-b border-border-hairline pb-2">
           {t('contact.title')}
         </h2>
-        <ul class="space-y-2.5 text-sm">
-          <li class="flex items-center gap-2.5 text-content-secondary">
-            <span class="font-mono text-content-tertiary w-16 shrink-0">{t('contact.location')}</span>
-            <span class="text-content-primary font-medium">{profile.contact.location}</span>
-          </li>
-          <li class="flex items-center gap-2.5 text-content-secondary">
-            <span class="font-mono text-content-tertiary w-16 shrink-0">{t('contact.email')}</span>
+        <dl class="grid grid-cols-[auto_1fr] items-baseline gap-x-3 gap-y-2.5 text-sm">
+          <dt class="font-mono text-xs text-content-tertiary">{t('contact.location')}</dt>
+          <dd class="text-content-primary font-medium">{profile.contact.location}</dd>
+
+          <dt class="font-mono text-xs text-content-tertiary">{t('contact.email')}</dt>
+          <dd class="min-w-0">
             <a href={`mailto:${profile.contact.email}`} class="text-brand hover:underline font-medium break-all">
               {profile.contact.email}
             </a>
-          </li>
-          <li class="flex items-center gap-2.5 text-content-secondary">
-            <span class="font-mono text-content-tertiary w-16 shrink-0">Telegram:</span>
+          </dd>
+
+          <dt class="font-mono text-xs text-content-tertiary">Telegram:</dt>
+          <dd>
             <a href={profile.contact.telegram} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline font-medium">
               t.me/ansaganie
             </a>
-          </li>
-          <li class="flex items-center gap-2.5 text-content-secondary">
-            <span class="font-mono text-content-tertiary w-16 shrink-0">LinkedIn:</span>
+          </dd>
+
+          <dt class="font-mono text-xs text-content-tertiary">LinkedIn:</dt>
+          <dd>
             <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline font-medium">
               linkedin.com/in/ansaganie
             </a>
-          </li>
-          <li class="flex items-center gap-2.5 text-content-secondary">
-            <span class="font-mono text-content-tertiary w-16 shrink-0">GitHub:</span>
+          </dd>
+
+          <dt class="font-mono text-xs text-content-tertiary">GitHub:</dt>
+          <dd>
             <a href={profile.contact.github} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline font-medium">
               github.com/ansaganie
             </a>
-          </li>
-        </ul>
+          </dd>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- Featured Engineering Projects -->
-  <section id="projects" aria-labelledby="projects-title" class="space-y-4">
-    <div class="border-b border-border-hairline pb-2">
-      <h2 id="projects-title" class="text-base font-semibold text-content-primary">
+  <section id="projects" aria-labelledby="projects-title" class="space-y-4 sm:scroll-mt-20">
+    <div class="border-b border-border-subtle pb-2">
+      <h2 id="projects-title" class="text-lg font-semibold tracking-tight text-content-primary">
         {t('projects.title')}
       </h2>
+      <p class="mt-1 text-xs text-content-tertiary">
+        {t('projects.note')}
+      </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {profile.projects.filter((p) => p.featured).map((proj) => (
-        <article class="project-card p-5 rounded-lg bg-surface-1 border border-border-subtle flex flex-col justify-between space-y-4 hover:border-brand/40 transition shadow-xs">
+        <article class="project-card p-5 rounded-xl bg-surface-1 border border-border-subtle flex flex-col justify-between space-y-4 hover:border-border-strong transition-colors">
           <div class="space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-bold text-content-primary">{proj.title}</h3>
-            </div>
+            <h3 class="text-base font-semibold text-content-primary">{proj.title}</h3>
             {proj.client && (
-              <p class="text-sm font-medium text-brand">{proj.client} • {proj.role}</p>
+              <p class="text-sm font-medium text-brand">{proj.client} · {proj.role}</p>
             )}
             <p class="text-sm text-content-secondary leading-relaxed">
               {proj.summary}
             </p>
             {proj.impact && (
-              <p class="text-sm font-bold text-content-primary">
-                {t('projects.impact')} {proj.impact}
+              <p class="print-hide text-sm font-medium text-content-primary">
+                {proj.impact}
               </p>
             )}
           </div>
 
-          <div class="print-hide space-y-3 pt-2 border-t border-border-hairline">
+          <div class="print-hide space-y-3 pt-3 border-t border-border-hairline">
             <div class="flex flex-wrap gap-1.5">
               {proj.technologies.map((tech) => (
-                <span class="text-xs font-mono px-2 py-0.5 rounded bg-surface-2 text-content-tertiary border border-border-hairline">
+                <span class="text-xs px-2 py-0.5 rounded bg-surface-2 text-content-tertiary">
                   {tech}
                 </span>
               ))}
             </div>
 
-            <div class="flex items-center gap-3 text-sm font-medium no-print">
-              {proj.githubUrl && (
-                <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline flex items-center gap-1">
-                  <span>{t('projects.github')}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {proj.liveUrl && (
-                <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" class="text-brand hover:underline flex items-center gap-1">
-                  <span>{t('projects.live')}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
+            {(proj.githubUrl || proj.liveUrl) && (
+              <div class="flex items-center gap-4 text-sm font-medium no-print">
+                {proj.githubUrl && (
+                  <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 py-1 text-brand hover:underline">
+                    <span>{t('projects.github')}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {proj.liveUrl && (
+                  <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 py-1 text-brand hover:underline">
+                    <span>{t('projects.live')}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- Highlights (4 Cards) -->
+  <!-- Highlights (Compact 2x2 grid without duplicate card chrome or tech pills) -->
   <section aria-labelledby="highlights-title" class="space-y-4">
-    <div class="border-b border-border-hairline pb-2">
-      <h2 id="highlights-title" class="text-base font-semibold text-content-primary">
+    <div class="border-b border-border-subtle pb-2">
+      <h2 id="highlights-title" class="text-lg font-semibold tracking-tight text-content-primary">
         {t('metrics.title')}
       </h2>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
       {profile.metrics.map((metric) => (
-        <div class="highlight-card p-4 rounded-lg bg-surface-1 border border-border-subtle flex flex-col justify-between space-y-3 hover:border-brand/40 transition-colors shadow-xs">
-          <div>
-            <div class="text-base font-semibold text-content-primary">
+        <div class="highlight-card border-t border-border-subtle pt-4 space-y-1.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-base font-semibold text-content-primary">
               {metric.headline}
-            </div>
-            <div class="text-xs font-medium text-content-secondary mt-0.5">
-              {metric.label}
-            </div>
-            <div class="text-sm font-semibold text-brand mt-1">
+            </h3>
+            <span class="text-xs font-medium text-brand">
               {metric.impact}
-            </div>
+            </span>
           </div>
-          <div class="print-hide text-sm text-content-secondary leading-relaxed border-t border-border-hairline pt-2">
-            <div class="font-medium text-content-primary mb-1">{metric.project}</div>
-            <p class="text-content-secondary">{metric.details}</p>
-          </div>
-          <div class="print-hide flex flex-wrap gap-1 pt-1">
-            {metric.technologies.slice(0, 3).map((tech) => (
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-surface-2 text-content-tertiary border border-border-hairline">
-                {tech}
-              </span>
-            ))}
-          </div>
+          <p class="text-xs font-medium text-content-tertiary">
+            {metric.project}
+          </p>
+          <p class="print-hide text-sm text-content-secondary leading-relaxed">
+            {metric.details}
+          </p>
         </div>
       ))}
     </div>
@@ -197,27 +205,28 @@ const pdfHref = getPdfCvPath(locale);
 
   <!-- Tech stack (Competencies) -->
   <section aria-labelledby="competencies-title" class="print-hide space-y-4">
-    <div class="border-b border-border-hairline pb-2">
-      <h2 id="competencies-title" class="text-base font-semibold text-content-primary">
+    <div class="border-b border-border-subtle pb-2">
+      <h2 id="competencies-title" class="text-lg font-semibold tracking-tight text-content-primary">
         {t('skills.title')}
       </h2>
     </div>
 
-    <div class="p-5 rounded-lg bg-surface-1 border border-border-subtle shadow-xs">
-      <ul class="space-y-2 text-sm text-content-secondary">
-        <li>
-          <strong class="text-content-primary">{t('cv.skillsPrimary')}</strong> {profile.skills.primary.join(', ')}
-        </li>
-        <li>
-          <strong class="text-content-primary">{t('cv.skillsFrontend')}</strong> {profile.skills.frontend.join(', ')}
-        </li>
-        <li>
-          <strong class="text-content-primary">{t('cv.skillsBackend')}</strong> {[...profile.skills.backend, ...profile.skills.cloudDevops].join(', ')}
-        </li>
-        <li>
-          <strong class="text-content-primary">{t('cv.skillsArchitecture')}</strong> {profile.skills.architecture.join(', ')}
-        </li>
-      </ul>
-    </div>
+    <ul class="space-y-2.5 text-sm text-content-secondary">
+      <li>
+        <strong class="font-medium text-content-primary">{t('cv.skillsPrimary')}</strong> {profile.skills.primary.join(', ')}
+      </li>
+      <li>
+        <strong class="font-medium text-content-primary">{t('cv.skillsFrontend')}</strong> {profile.skills.frontend.join(', ')}
+      </li>
+      <li>
+        <strong class="font-medium text-content-primary">{t('cv.skillsBackend')}</strong> {[...profile.skills.backend, ...profile.skills.cloudDevops].join(', ')}
+      </li>
+      <li>
+        <strong class="font-medium text-content-primary">{t('cv.skillsArchitecture')}</strong> {profile.skills.architecture.join(', ')}
+      </li>
+      <li>
+        <strong class="font-medium text-content-primary">{t('cv.skillsAi')}</strong> {profile.skills.ai.join('; ')}
+      </li>
+    </ul>
   </section>
 </div>

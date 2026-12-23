@@ -4,7 +4,7 @@
 
 A production-deployed, multilingual (`/`, `/ru`, `/kk`) 2-page Live CV website (Overview & CV) for Ansagan Islamgaliev, hosted on Vercel at `ansaganie.dev`, deployed by GitHub Actions. It has a modern, compact, classic ATS-compliant semantic design, SEO metadata, a downloadable PDF CV, and an updated GitHub profile [README.md](../../README.md).
 
-**Status**: Completed. Destination fully reached; all 20 tickets resolved, verified, and active in production.
+**Status**: Completed. Destination fully reached; all 21 tickets resolved, verified, and active in production.
 
 ## Notes
 
@@ -44,6 +44,7 @@ A production-deployed, multilingual (`/`, `/ru`, `/kk`) 2-page Live CV website (
 - [New content grilling](tickets/0018-content-grilling.md): resolved all postponed audit items (D5) via HITL grilling. R-H1 (case-study pages) and R-H3 (public writing) ruled out of scope to preserve strictly 2 pages; R-M1 (expandable card fields) and R-H2 (photo & narrative block) rejected to keep scannability and ATS alignment. Completely eliminated availability status badge and metadata; updated elevator pitch to a general web-only skills introduction across EN, RU, and KK without company names.
 - [Migrate runtime and Vercel CLI to Bun](tickets/0019-migrate-runtime-to-bun.md): Bun replaces Deno and Node across local development, static builds, verification, script runners, and Vercel CLI deployment in CI. Pinned via `.bun-version` (1.4.2) and `bun.lock`. [ADR 0005](../adr/0005-bun-toolchain-and-vercel-cli.md) supersedes ADR 0003.
 - [Post-launch polish and Wayfinder map finalization](tickets/0020-post-launch-polish-and-finalization.md): resolved all remaining P2 recommendations. Zod 4 schemas upgraded to z.url()/z.email() (0 hints), print footer converted to language-neutral counter format, Google Fonts trimmed of unused Source Serif 4 and subset params, @emnapi/runtime removed, CV page descriptions aligned, and code vs personal CV content licensing clarified.
+- [New projects and AI profile grilling](tickets/0021-projects-and-ai-profile-grilling.md): client projects appear only under descriptive Public Names, with a confidentiality note. Six projects replace the pet projects and map to the AtyrauTechInvest and Norsec Delta roles. Added an AI skills line and eight certifications, with Claude Certified Architect – Foundations first and linked in the hero. LinkedIn matches.
 
 ## Tickets
 
@@ -67,6 +68,7 @@ A production-deployed, multilingual (`/`, `/ru`, `/kk`) 2-page Live CV website (
 - [x] [New content grilling](tickets/0018-content-grilling.md) (`wayfinder:grilling`, HITL)
 - [x] [Migrate runtime to Bun](tickets/0019-migrate-runtime-to-bun.md) (`wayfinder:task`, AFK)
 - [x] [Post-launch polish and Wayfinder map finalization](tickets/0020-post-launch-polish-and-finalization.md) (`wayfinder:task`, AFK)
+- [x] [New projects and AI profile grilling](tickets/0021-projects-and-ai-profile-grilling.md) (`wayfinder:grilling`, HITL)
 
 ## Not yet specified
 

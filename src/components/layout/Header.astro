@@ -18,6 +18,9 @@ const cvPath = getLocalizedPath('/cv', locale);
 
 const isHome = currentPath === homePath;
 const isCv = currentPath === cvPath;
+
+const navLinkClass =
+  'inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-md transition-colors text-content-secondary hover:text-content-primary hover:bg-surface-2 aria-[current]:bg-surface-3 aria-[current]:text-content-primary aria-[current]:font-semibold';
 ---
 
 <header class="site-header no-print sm:sticky top-0 z-40 w-full border-b border-border-hairline bg-canvas/90 backdrop-blur-md transition-colors">
@@ -25,40 +28,32 @@ const isCv = currentPath === cvPath;
     <!-- Brand / Identity -->
     <a
       href={homePath}
-      class="group text-content-primary font-semibold text-sm tracking-tight focus-visible:outline-2 focus-visible:outline-border-focus"
+      class="group inline-flex items-center py-1.5 text-content-primary font-semibold text-sm tracking-tight focus-visible:outline-2 focus-visible:outline-border-focus"
     >
       <span class="group-hover:text-brand transition-colors">{t('site.name')}</span>
     </a>
 
     <!-- Navigation & Controls -->
     <div class="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-4">
-      <nav class="flex items-center gap-1 sm:gap-2 text-xs font-medium" aria-label="Main Navigation">
+      <nav class="flex items-center gap-1 sm:gap-1.5 text-xs font-medium" aria-label={t('a11y.mainNav')}>
         <a
           href={homePath}
-          class:list={[
-            'px-2.5 py-1 rounded transition-colors',
-            isHome
-              ? 'bg-surface-3 text-content-primary font-semibold'
-              : 'text-content-secondary hover:text-content-primary hover:bg-surface-2',
-          ]}
+          data-nav-overview={isHome}
+          class={navLinkClass}
           aria-current={isHome ? 'page' : undefined}
         >
           {t('nav.overview')}
         </a>
         <a
           href={isHome ? '#projects' : `${homePath}#projects`}
-          class="px-2.5 py-1 rounded transition-colors text-content-secondary hover:text-content-primary hover:bg-surface-2"
+          data-nav-projects={isHome}
+          class={navLinkClass}
         >
           {t('nav.projects')}
         </a>
         <a
           href={cvPath}
-          class:list={[
-            'px-2.5 py-1 rounded transition-colors',
-            isCv
-              ? 'bg-surface-3 text-content-primary font-semibold'
-              : 'text-content-secondary hover:text-content-primary hover:bg-surface-2',
-          ]}
+          class={navLinkClass}
           aria-current={isCv ? 'page' : undefined}
         >
           {t('nav.cv')}
@@ -68,7 +63,7 @@ const isCv = currentPath === cvPath;
       <div class="hidden sm:block h-4 w-px bg-border-subtle" aria-hidden="true"></div>
 
       <!-- Language selector and theme toggle wrap together on narrow screens -->
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3">
         <LanguageSwitcher path={notFound ? '/' : currentPath} />
         <ThemeToggle />
       </div>
@@ -76,3 +71,19 @@ const isCv = currentPath === cvPath;
   </div>
 </header>
 
+{isHome && (
+  <script is:inline>
+    (function () {
+      const overview = document.querySelector('[data-nav-overview]');
+      const projects = document.querySelector('[data-nav-projects]');
+      // The hash never reaches the static build, so the current tab is set in the browser.
+      const sync = () => {
+        const [on, off] = location.hash === '#projects' ? [projects, overview] : [overview, projects];
+        off.removeAttribute('aria-current');
+        on.setAttribute('aria-current', on === projects ? 'location' : 'page');
+      };
+      sync();
+      window.addEventListener('hashchange', sync);
+    })();
+  </script>
+)}
