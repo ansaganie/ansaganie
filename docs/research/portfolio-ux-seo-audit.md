@@ -37,7 +37,7 @@ The owner answered the five follow-up questions. These answers override the orig
 | D9 | Phone number | **Keep it** on the site, in JSON-LD and in the PDF CV. It is the owner's own number. | Closes #0009 item 2. |
 | D10 | Location | **Astana, Kazakhstan** only (the owner has lived there since the last position). Past roles keep their own work locations. | `contact.location`, JSON-LD `addressLocality`, R-L11, R-M3. |
 | D11 | User base noun | **"500+ field staff"**, a neutral noun that cannot overstate who the users were. | R-L14 and every "500+" mention in §4.1. |
-| D12 | Certifications | **Five LinkedIn entries**, copied exactly (see §5). | R-L16. |
+| D12 | Certifications | **Five LinkedIn entries**, copied exactly (see §5). *(Replaced on 2026-12-23, see [#0022](../wayfinder/tickets/0022-cv-review-comments.md).)* | R-L16. |
 | D13 | Aviata start | **Jan 2022** (as on LinkedIn). | `experience[2].period`. |
 | D14 | GeoExploration role | **"Sole developer"**. | `projects[3].role` (R-L5). |
 
@@ -338,7 +338,7 @@ See [Owner Decisions](#owner-decisions-2026-10-10) D1–D5.
 - **Norsec Delta title and scope**: taken from LinkedIn ("Software Developer", full-stack). See [§4.2](#42-linkedin-certifications-vs-the-dataset-read-2026-10-10).
 
 - **D12: Certifications shown.** Five entries from [§4.2](#42-linkedin-certifications-vs-the-dataset-read-2026-10-10): #1 SAFe 6 Practitioner, #7 HackerRank Frontend Developer (React), #6 HackerRank JavaScript (Intermediate), #2 HTML Academy React, and #3 HTML Academy JavaScript Architecture. Each uses its LinkedIn title, date, ID and Credential Link exactly. #4 (introductory course) and #5 (Java Nanodegree, outside the positioning) are left off.
-- **D13: Aviata start date is Jan 2022**, matching LinkedIn. The one-month overlap with KPO is kept.
+- **D13: Aviata start date is Jan 2022**, matching LinkedIn. The one-month overlap with KPO is kept. *(KPO now ends in Jan 2022, see [#0022](../wayfinder/tickets/0022-cv-review-comments.md).)*
 - **D14: GeoExploration role is "Sole developer".**
 
 ### Still open

@@ -3,11 +3,11 @@
   "name": "Аңсаған Исламғалиев",
   "title": "Жетекші Full-Stack инженер (.NET, React)",
   "elevatorPitch": ".NET, React және TypeScript стектерінде жылдам, қолдауға ыңғайлы және масштабталатын full-stack веб-қосымшаларды жобалап әзірлеймін.",
-  "summary": "Chevron және Теңізшевройл үшін C#, .NET, ASP.NET Core, React, Angular және Azure-мен корпоративтік бағдарламалық жасақтама жасауда 4+ жыл тәжірибесі бар аға full-stack әзірлеуші. Ескірген жүйелерді жаңғыртамын: .NET Framework-тен .NET 8-ге көшіру, Excel модельдерін веб-жүйелерге ауыстыру, 500+ далалық қызметкерге офлайн-жұмыс және релиз пайплайндарын жеделдету. Күн сайын агенттік AI-әзірлеуді қолданамын, Claude Certified Architect – Foundations сертификатым бар. IT-ге дейін 6 жыл мұнай-газ өндірісінде жұмыс істедім.",
+  "summary": "Chevron және Теңізшевройл үшін C#, .NET, ASP.NET Core, React, Angular және Azure-мен корпоративтік бағдарламалық жасақтама жасауда 5 жыл тәжірибесі бар аға full-stack әзірлеуші. Ескірген жүйелерді жаңғыртамын: .NET Framework-тен .NET 8-ге көшіру, Excel модельдерін веб-жүйелерге ауыстыру, 500+ далалық қызметкерге офлайн-жұмыс және релиз пайплайндарын жеделдету. Күн сайын агенттік AI-әзірлеуді қолданамын, Claude Certified Architect – Foundations сертификатым бар. IT-ге дейін 6 жыл мұнай-газ өндірісінде жұмыс істедім.",
   "updatedAt": "Желтоқсан 2026",
   "contact": {
     "email": "ansaganie@hotmail.com",
-    "phone": "+77001002400",
+    "phone": "+7 700 100 24 00",
     "telegram": "https://t.me/ansaganie",
     "linkedin": "https://linkedin.com/in/ansaganie",
     "github": "https://github.com/ansaganie",
@@ -52,21 +52,21 @@
     }
   ],
   "skills": {
-    "primary": ["C#", ".NET 8", "ASP.NET Core Web API", "TypeScript", "JavaScript (ES6+)", "React 18"],
-    "frontend": ["React", "Redux Toolkit", "TanStack Table", "Visx", "D3.js", "React Flow", "Tailwind CSS", "Angular", "React Native", "Vue.js", "Dexie.js (IndexedDB)", "HTML5/CSS3"],
-    "backend": [".NET 8 / .NET 10", "Entity Framework Core 8", "RESTful APIs", "SignalR", "Razor Pages", "Таза архитектура", "SQL Server", "BFF паттерні"],
-    "cloudDevops": ["Microsoft Azure", "Azure DevOps", "Azure Service Bus", "Azure Logic Apps", "Azure Functions", "Azure Synapse", "Microsoft Entra ID", "Okta", "Docker", "CI/CD пайплайндары", "SonarQube"],
-    "architecture": ["Offline-First PWA", "Микросервистер және үлестірілген жүйелер", "Саясатқа негізделген авторлану (MSAL)", "Өнімділікті профильдеу", "Domain-Driven Design"],
-    "ai": ["Claude Code, GitHub Copilot және Antigravity-пен агенттік әзірлеу", "Claude Agent SDK", "Claude API", "MCP", "Арнайы дағдылар, нұсқаулықтар мен процестер", "AI көмегімен спецификациялар мен тестілеу"]
+    "primary": ["C#", ".NET 8 / .NET 10", "ASP.NET Core Web API", "TypeScript", "JavaScript (ES6+)", "React"],
+    "frontend": ["Redux Toolkit", "TanStack Table", "Visx", "D3.js", "React Flow", "Tailwind CSS", "Angular", "React Native", "Vue.js", "Dexie.js (IndexedDB)", "HTML5/CSS3"],
+    "backend": ["Entity Framework Core 8", "RESTful APIs", "SignalR", "Razor Pages", "Таза архитектура", "SQL Server", "BFF паттерні"],
+    "cloudDevops": ["Microsoft Azure", "Azure DevOps", "Azure Service Bus", "Azure Logic Apps", "Azure Functions", "Azure Synapse", "MSAL / Microsoft Entra ID", "Okta", "Docker", "CI/CD пайплайндары", "SonarQube"],
+    "architecture": ["Offline-First PWA", "Микросервистер және үлестірілген жүйелер", "Саясатқа негізделген авторлану", "Өнімділікті профильдеу", "Domain-Driven Design"],
+    "ai": ["Claude Code, GitHub Copilot және Google Antigravity-пен агенттік әзірлеу", "Claude Agent SDK", "Claude API", "MCP", "Арнайы дағдылар, нұсқаулықтар мен процестер", "AI көмегімен спецификациялар мен тестілеу"]
   },
   "experience": [
     {
       "id": "tco-senior-developer",
       "roleTitle": "Аға Full-Stack әзірлеуші",
-      "company": "Теңізшевройл / «АтырауТехИнвест» ЖШС",
+      "company": "Теңізшевройл («АтырауТехИнвест» ЖШС арқылы)",
       "department": "ТШО Сандық департаменті",
       "client": "Chevron Орталық Agile тобы",
-      "location": "Атырау, Қазақстан",
+      "location": "Атырау, Қазақстан (қашықтан)",
       "period": {
         "start": "2024-01",
         "end": null,
@@ -76,16 +76,14 @@
       "summary": "Chevron Орталық Agile тобындағы негізгі инженер: күрделі жөндеу, мұнай тиеп жөнелту, жабдықтар есебі, қауіпсіздік және тұтастықты бақылауға арналған веб-, мобильді және интеграциялық жүйелер әзірлеймін.",
       "keyMetrics": ["Офлайн PWA-дағы 500+ далалық қызметкер", ".NET Framework 4.8-ден .NET 8-ге көшу", "Azure Service Bus арқылы Oracle Primavera интеграциясы"],
       "achievements": [
-        "Мұнай тиеп жөнелту және партияларды жоспарлау жүйесін нөлден құрдым: Angular фронтенд, .NET бэкенд, SQL Server дерекқоры, Azure ресурстары және Microsoft арқылы кіру. Ол Excel модельдерін толық алмастырды.",
-        "Күрделі жөндеу кешеніне жұмыс көлемі, бюджет, тәуекелдер және келісімдерге арналған қадамдық нысаны бар, Oracle Primavera-мен екіжақты синхрондалатын жоспарлау модулін қостым.",
-        "Ескі пакеттік синхрондаудың орнына Oracle Primavera интеграциясын Azure Service Bus, Logic Apps және WebJobs негізінде қайта құрдым.",
-        "500+ далалық қызметкерге арналған PWA-ға офлайн-режим қосып, браузер жадын WebSQL-ден IndexedDB-ге (Dexie.js) көшірдім.",
-        "Бэкенд қызметтерін ASP.NET Framework 4.8 / EF6 нұсқасынан .NET 8 / EF Core 8-ге саясатқа негізделген авторланумен (MSAL) көшіріп, далалық топтардың ең баяу экрандарын түзеттім.",
-        "Жабдықтарды салыстырып тексерудің .NET бэкендін жасап, Power Apps-пен Logic Apps байланысын фото жүктеумен қоса кеңейттім.",
-        "Қауіпсіздік оқиғаларын басқару жүйесінің бэкенді мен фронтендін нақты уақыттағы жаңартулармен (SignalR) және аудио мен бейнені сығумен әзірледім.",
-        "PI event frames оқиғаларын Salesforce ескертулеріне айналдыратын және жіберіп алғандарын қайта жолдайтын сервисті құрып, жергілікті серверлерге күйін тексере отырып автоматты орналастыруды баптадым.",
-        "Chevron командаларына ішкі пайдалану үшін open-source Power BI визуализацияларын кеңейтуге көмектестім.",
-        "Күн сайын «AI factory» процесін қолданамын: талаптарды нақтылап, спецификация жазып, тапсырмаларды жоспарлаймын және әр жобаға арналған дағдылар мен нұсқаулықтар арқылы модульдік және e2e-тесттер жасаймын."
+        "Мұнай тиеп жөнелту және партияларды жоспарлау жүйесін нөлден құрдым: Angular фронтенд, .NET бэкенд, SQL Server, Azure Functions, Azure Synapse және Microsoft Entra ID арқылы кіру. Ол Excel модельдерін толық алмастырды.",
+        "React негізіндегі күрделі жөндеу кешеніне жұмыс көлемі, бюджет, тәуекелдер және келісімдерге арналған қадамдық өтінімдері бар, Oracle Primavera-мен екіжақты синхрондалатын жоспарлау модулін қостым. Ескі пакеттік синхрондаудың орнына бұл интеграцияны Azure Service Bus, Logic Apps және WebJobs негізінде қайта құрдым.",
+        "500+ далалық қызметкерге арналған React PWA-ға офлайн-режим қосып, браузер жадын WebSQL-ден IndexedDB-ге (Dexie.js) көшірдім.",
+        "Бэкенд қызметтерін ASP.NET Framework 4.8 / EF6 нұсқасынан .NET 8 / EF Core 8-ге MSAL арқылы кірумен және саясатқа негізделген авторланумен көшіріп, далалық топтардың ең баяу экрандарын түзеттім.",
+        "Қауіпсіздік оқиғаларын басқару жүйесінің бэкенді мен фронтендін (.NET, React Native, SignalR) нақты уақыттағы жаңартулармен және аудио мен бейнені сығумен әзірледім.",
+        "Жабдықтарды салыстырып тексерудің .NET бэкендін жасап, оның Logic Apps арқылы Power Apps-пен байланысын фото жүктеумен кеңейттім және Chevron командаларына open-source Power BI визуализацияларын кеңейтуге көмектестім.",
+        "Өндірістік телеметрия оқиғаларын (AVEVA PI System) Salesforce ескертулеріне айналдыратын және жіберіп алғандарын қайта жолдайтын .NET 10 сервисін құрып, жергілікті серверлерге күйін тексере отырып автоматты орналастыруды баптадым.",
+        "Әр жобада агенттік әзірлеу процесін қолдандым: талаптарды нақтылау, спецификация жазу, тапсырмаларды жоспарлау, модульдік және e2e-тесттер жасау."
       ],
       "technologies": [
         ".NET 8 / .NET 10",
@@ -112,9 +110,8 @@
     {
       "id": "tco-software-developer",
       "roleTitle": "Бағдарламалық қамтамасыз ету әзірлеушісі",
-      "company": "Теңізшевройл / Norsec Delta Projects",
+      "company": "Теңізшевройл (Norsec Delta Projects арқылы)",
       "department": "ТШО Сандық департаменті",
-      "client": "Теңізшевройл",
       "location": "Атырау, Қазақстан",
       "period": {
         "start": "2022-09",
@@ -160,8 +157,8 @@
       "location": "Ақсай, Батыс Қазақстан облысы, Қазақстан",
       "period": {
         "start": "2018-10",
-        "end": "2022-02",
-        "display": "Қазан 2018–Ақпан 2022"
+        "end": "2022-01",
+        "display": "Қазан 2018–Қаңтар 2022"
       },
       "roleType": "domain",
       "summary": "Геодинамикалық бақылау маманы, сейсмологиялық станциялар желісін және өндірістік телеметрия деректерін басқарушы.",
@@ -246,7 +243,7 @@
       "projectType": "enterprise",
       "featured": true,
       "impact": "Сервер тоқтап қалғанда өткізілген ескертулер кейін табылып жіберіледі",
-      "technologies": [".NET 10", "Razor Pages", "PI Asset Framework", "Salesforce"]
+      "technologies": [".NET 10", "Razor Pages", "AVEVA PI Asset Framework", "Salesforce"]
     },
     {
       "id": "project-economics",
@@ -265,7 +262,7 @@
       "id": "cert-claude-architect",
       "title": "Claude Certified Architect – Foundations",
       "issuer": "Anthropic",
-      "issueDate": "2026-12",
+      "issueDate": "Желтоқсан 2026",
       "verificationUrl": "https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923",
       "iconName": "claude",
       "featured": true
@@ -274,7 +271,7 @@
       "id": "cert-gemini-agent",
       "title": "Certified Partner Specialist: Gemini Agent Development",
       "issuer": "Google Cloud",
-      "issueDate": "2026-11",
+      "issueDate": "Қараша 2026",
       "verificationUrl": "https://www.credly.com/badges/5083221f-2b57-4174-86f9-c7614e087dbc",
       "iconName": "google"
     },
@@ -282,7 +279,7 @@
       "id": "cert-gemini-deployment",
       "title": "Certified Partner Specialist: Gemini Deployment",
       "issuer": "Google Cloud",
-      "issueDate": "2026-11",
+      "issueDate": "Қараша 2026",
       "verificationUrl": "https://www.credly.com/badges/b40633dd-4792-4315-88d7-1b96a7058cef",
       "iconName": "google"
     },
@@ -290,42 +287,9 @@
       "id": "cert-codex-deployment",
       "title": "Codex Deployment Practitioner",
       "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-10",
+      "issueDate": "Қазан 2026",
       "verificationUrl": "https://www.credential.net/c84304c0-e6cc-4acb-a134-0dbe121451a4",
       "iconName": "openai"
-    },
-    {
-      "id": "cert-codex-solutions",
-      "title": "Codex Solutions Practitioner",
-      "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-10",
-      "verificationUrl": "https://www.credential.net/a51cd0ea-f0f7-4352-bae0-7b18d75f6685",
-      "iconName": "openai"
-    },
-    {
-      "id": "cert-openai-cyber-architect",
-      "title": "OpenAI Cyber Architect Practitioner",
-      "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-09",
-      "verificationUrl": "https://www.credential.net/74e8f245-62a5-45f9-8056-1fee7406987e",
-      "iconName": "openai"
-    },
-    {
-      "id": "cert-openai-cyber-solutions",
-      "title": "OpenAI Cyber Solutions Practitioner",
-      "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-09",
-      "verificationUrl": "https://www.credential.net/512a30e2-9b60-4f92-b36f-89e6f6d52fbb",
-      "iconName": "openai"
-    },
-    {
-      "id": "cert-safe-6",
-      "title": "SAFe 6 Practitioner",
-      "issuer": "Scaled Agile",
-      "issueDate": "2024-07",
-      "credentialId": "49406639-9646",
-      "verificationUrl": "https://community.scaledagile.com/apex/PrintAchievement?aid=a0t6T00000O8QH2QAN&aaid=a0rQo00000xibl3IAA",
-      "iconName": "safe"
     }
   ],
   "honors": [

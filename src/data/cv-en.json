@@ -3,11 +3,11 @@
   "name": "Ansagan Islamgaliev",
   "title": "Senior Full-Stack .NET & React Engineer",
   "elevatorPitch": "I design and build fast, maintainable, and scalable full-stack web applications across .NET, React, and TypeScript.",
-  "summary": "Senior full-stack engineer with 4+ years building enterprise software in C#, .NET, ASP.NET Core, React, Angular and Azure, currently for Chevron and Tengizchevroil. I modernize legacy applications: moving .NET Framework services to .NET 8, replacing Excel models with web systems, making web apps work offline for 500+ field staff, and speeding up release pipelines. I use agentic AI development every day and am a Claude Certified Architect – Foundations. Before software, I spent 6 years in oil & gas field operations.",
+  "summary": "Senior full-stack engineer with 5 years building enterprise software in C#, .NET, ASP.NET Core, React, Angular and Azure, currently for Chevron and Tengizchevroil. I modernize legacy applications: moving .NET Framework services to .NET 8, replacing Excel models with web systems, making web apps work offline for 500+ field staff, and speeding up release pipelines. I use agentic AI development every day and am a Claude Certified Architect – Foundations. Before software, I spent 6 years in oil & gas field operations.",
   "updatedAt": "December 2026",
   "contact": {
     "email": "ansaganie@hotmail.com",
-    "phone": "+77001002400",
+    "phone": "+7 700 100 24 00",
     "telegram": "https://t.me/ansaganie",
     "linkedin": "https://linkedin.com/in/ansaganie",
     "github": "https://github.com/ansaganie",
@@ -52,21 +52,21 @@
     }
   ],
   "skills": {
-    "primary": ["C#", ".NET 8", "ASP.NET Core Web API", "TypeScript", "JavaScript (ES6+)", "React 18"],
-    "frontend": ["React", "Redux Toolkit", "TanStack Table", "Visx", "D3.js", "React Flow", "Tailwind CSS", "Angular", "React Native", "Vue.js", "Dexie.js (IndexedDB)", "HTML5/CSS3"],
-    "backend": [".NET 8 / .NET 10", "Entity Framework Core 8", "RESTful APIs", "SignalR", "Razor Pages", "Clean Architecture", "SQL Server", "BFF Pattern"],
-    "cloudDevops": ["Microsoft Azure", "Azure DevOps", "Azure Service Bus", "Azure Logic Apps", "Azure Functions", "Azure Synapse", "Microsoft Entra ID", "Okta", "Docker", "CI/CD Pipelines", "SonarQube"],
-    "architecture": ["Offline-First PWAs", "Microservices & Distributed Systems", "Policy-Based Authorization (MSAL)", "Performance Profiling", "Domain-Driven Design"],
-    "ai": ["Agentic development with Claude Code, GitHub Copilot and Antigravity", "Claude Agent SDK", "Claude API", "MCP", "Custom skills, instructions and workflows", "AI-assisted specifications and testing"]
+    "primary": ["C#", ".NET 8 / .NET 10", "ASP.NET Core Web API", "TypeScript", "JavaScript (ES6+)", "React"],
+    "frontend": ["Redux Toolkit", "TanStack Table", "Visx", "D3.js", "React Flow", "Tailwind CSS", "Angular", "React Native", "Vue.js", "Dexie.js (IndexedDB)", "HTML5/CSS3"],
+    "backend": ["Entity Framework Core 8", "RESTful APIs", "SignalR", "Razor Pages", "Clean Architecture", "SQL Server", "BFF Pattern"],
+    "cloudDevops": ["Microsoft Azure", "Azure DevOps", "Azure Service Bus", "Azure Logic Apps", "Azure Functions", "Azure Synapse", "MSAL / Microsoft Entra ID", "Okta", "Docker", "CI/CD Pipelines", "SonarQube"],
+    "architecture": ["Offline-First PWAs", "Microservices & Distributed Systems", "Policy-Based Authorization", "Performance Profiling", "Domain-Driven Design"],
+    "ai": ["Agentic development with Claude Code, GitHub Copilot and Google Antigravity", "Claude Agent SDK", "Claude API", "MCP", "Custom skills, instructions and workflows", "AI-assisted specifications and testing"]
   },
   "experience": [
     {
       "id": "tco-senior-developer",
       "roleTitle": "Senior Full-Stack Developer",
-      "company": "Tengizchevroil / AtyrauTechInvest LLP",
+      "company": "Tengizchevroil (via AtyrauTechInvest LLP)",
       "department": "TCO Digital Department",
       "client": "Chevron Central Agile Team",
-      "location": "Atyrau, Kazakhstan",
+      "location": "Atyrau, Kazakhstan (Remote)",
       "period": {
         "start": "2024-01",
         "end": null,
@@ -76,16 +76,14 @@
       "summary": "Core engineer in Chevron's Central Agile Team, building web, mobile and integration software for plant turnarounds, oil lifting, equipment records, security and integrity monitoring.",
       "keyMetrics": ["500+ field staff on the offline PWA", ".NET Framework 4.8 → .NET 8 migration", "Oracle Primavera integration on Azure Service Bus"],
       "achievements": [
-        "Built a crude oil lifting and cargo scheduling system from scratch: Angular frontend, .NET backend, SQL Server database, Azure resources and Microsoft sign-in. It fully replaced the Excel models.",
-        "Added turnaround planning: a step-by-step form for request scope, budget, risks and approvals, synced both ways with Oracle Primavera.",
-        "Rebuilt the Oracle Primavera integration on Azure Service Bus, Logic Apps and WebJobs, replacing the old batch sync.",
-        "Added offline support to the PWA for 500+ field staff, moving browser storage from WebSQL to IndexedDB (Dexie.js).",
-        "Moved backend services from ASP.NET Framework 4.8 to .NET 8 / EF Core 8 with MSAL authorization, and fixed the slowest screens.",
-        "Built the .NET backend for equipment reconciliation and extended its Logic Apps link to Power Apps, including photo uploads.",
-        "Built the backend and frontend for security incident management, with live updates (SignalR) and audio and video compression.",
-        "Built the service that turns PI event frames into Salesforce alerts and resends missed ones, and automated health-checked deployments to on-premise servers.",
-        "Helped Chevron teams extend open-source Power BI visuals for internal use.",
-        "Use an \"AI factory\" workflow every day: refining requirements, writing specifications, planning tasks, and creating unit and end-to-end tests, with custom skills and instructions for each project."
+        "Built a crude oil lifting and cargo scheduling system from scratch: Angular frontend, .NET backend, SQL Server, Azure Functions, Azure Synapse and Microsoft Entra ID sign-in. It fully replaced the Excel models.",
+        "Added a planning module to the React turnaround suite, with step-by-step requests for scope, budget, risks and approvals, synced both ways with Oracle Primavera. Rebuilt that integration on Azure Service Bus, Logic Apps and WebJobs, replacing batch sync.",
+        "Added offline support to the React PWA for 500+ field staff, moving browser storage from WebSQL to IndexedDB (Dexie.js).",
+        "Moved backend services from ASP.NET Framework 4.8 to .NET 8 / EF Core 8 with MSAL sign-in and policy-based authorization, and fixed the slowest screens.",
+        "Built full-stack security incident management (.NET, React Native, SignalR) with live updates and audio/video compression.",
+        "Built the .NET backend for equipment reconciliation, extended its Logic Apps link to Power Apps with photo uploads, and helped Chevron teams extend open-source Power BI visuals.",
+        "Built a .NET 10 service that turns industrial telemetry events (AVEVA PI System) into Salesforce alerts and resends missed ones, and automated health-checked deployments to on-premise servers.",
+        "Applied an agentic workflow on every project: requirements, specifications, task planning, and unit and end-to-end tests."
       ],
       "technologies": [
         ".NET 8 / .NET 10",
@@ -112,9 +110,8 @@
     {
       "id": "tco-software-developer",
       "roleTitle": "Software Developer",
-      "company": "Tengizchevroil / Norsec Delta Projects",
+      "company": "Tengizchevroil (via Norsec Delta Projects)",
       "department": "TCO Digital Department",
-      "client": "Tengizchevroil",
       "location": "Atyrau, Kazakhstan",
       "period": {
         "start": "2022-09",
@@ -160,8 +157,8 @@
       "location": "Aksay, West Kazakhstan, Kazakhstan",
       "period": {
         "start": "2018-10",
-        "end": "2022-02",
-        "display": "Oct 2018–Feb 2022"
+        "end": "2022-01",
+        "display": "Oct 2018–Jan 2022"
       },
       "roleType": "domain",
       "summary": "Geological monitoring specialist managing geodynamic field observation networks and industrial telemetry verification.",
@@ -246,7 +243,7 @@
       "projectType": "enterprise",
       "featured": true,
       "impact": "Alerts missed while a server was down are found and sent afterwards",
-      "technologies": [".NET 10", "Razor Pages", "PI Asset Framework", "Salesforce"]
+      "technologies": [".NET 10", "Razor Pages", "AVEVA PI Asset Framework", "Salesforce"]
     },
     {
       "id": "project-economics",
@@ -265,7 +262,7 @@
       "id": "cert-claude-architect",
       "title": "Claude Certified Architect – Foundations",
       "issuer": "Anthropic",
-      "issueDate": "2026-12",
+      "issueDate": "Dec 2026",
       "verificationUrl": "https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923",
       "iconName": "claude",
       "featured": true
@@ -274,7 +271,7 @@
       "id": "cert-gemini-agent",
       "title": "Certified Partner Specialist: Gemini Agent Development",
       "issuer": "Google Cloud",
-      "issueDate": "2026-11",
+      "issueDate": "Nov 2026",
       "verificationUrl": "https://www.credly.com/badges/5083221f-2b57-4174-86f9-c7614e087dbc",
       "iconName": "google"
     },
@@ -282,7 +279,7 @@
       "id": "cert-gemini-deployment",
       "title": "Certified Partner Specialist: Gemini Deployment",
       "issuer": "Google Cloud",
-      "issueDate": "2026-11",
+      "issueDate": "Nov 2026",
       "verificationUrl": "https://www.credly.com/badges/b40633dd-4792-4315-88d7-1b96a7058cef",
       "iconName": "google"
     },
@@ -290,42 +287,9 @@
       "id": "cert-codex-deployment",
       "title": "Codex Deployment Practitioner",
       "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-10",
+      "issueDate": "Oct 2026",
       "verificationUrl": "https://www.credential.net/c84304c0-e6cc-4acb-a134-0dbe121451a4",
       "iconName": "openai"
-    },
-    {
-      "id": "cert-codex-solutions",
-      "title": "Codex Solutions Practitioner",
-      "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-10",
-      "verificationUrl": "https://www.credential.net/a51cd0ea-f0f7-4352-bae0-7b18d75f6685",
-      "iconName": "openai"
-    },
-    {
-      "id": "cert-openai-cyber-architect",
-      "title": "OpenAI Cyber Architect Practitioner",
-      "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-09",
-      "verificationUrl": "https://www.credential.net/74e8f245-62a5-45f9-8056-1fee7406987e",
-      "iconName": "openai"
-    },
-    {
-      "id": "cert-openai-cyber-solutions",
-      "title": "OpenAI Cyber Solutions Practitioner",
-      "issuer": "OpenAI Partner Network",
-      "issueDate": "2026-09",
-      "verificationUrl": "https://www.credential.net/512a30e2-9b60-4f92-b36f-89e6f6d52fbb",
-      "iconName": "openai"
-    },
-    {
-      "id": "cert-safe-6",
-      "title": "SAFe 6 Practitioner",
-      "issuer": "Scaled Agile",
-      "issueDate": "2024-07",
-      "credentialId": "49406639-9646",
-      "verificationUrl": "https://community.scaledagile.com/apex/PrintAchievement?aid=a0t6T00000O8QH2QAN&aaid=a0rQo00000xibl3IAA",
-      "iconName": "safe"
     }
   ],
   "honors": [
@@ -367,7 +331,7 @@
       "id": "edu-semey-college",
       "institution": "Semey Geological Prospecting College",
       "degree": "Associate of Science (A.S.)",
-      "field": "Geological Methods of Prospecting and Exploration of Useful Minerals",
+      "field": "Geological Methods of Prospecting and Exploration of Mineral Deposits",
       "period": "2011–2015",
       "location": "Semey, Kazakhstan"
     }
@@ -375,7 +339,7 @@
   "languages": [
     {
       "language": "Kazakh",
-      "proficiency": "Native (Ана тілі)",
+      "proficiency": "Native",
       "code": "kk"
     },
     {

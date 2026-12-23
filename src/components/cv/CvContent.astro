@@ -45,7 +45,7 @@ const pdfHref = getPdfCvPath(locale);
         <span itemprop="address">{profile.contact.location}</span>
         {" "}<span class="contact-separator text-border-default mx-2.5 select-none" aria-hidden="true">|</span>{" "}
         <span class="whitespace-nowrap">
-          {t('contact.phone')} <a href={`tel:${profile.contact.phone}`} itemprop="telephone" class="text-content-secondary hover:text-brand">{profile.contact.phone}</a>
+          {t('contact.phone')} <a href={`tel:${profile.contact.phone.replaceAll(' ', '')}`} itemprop="telephone" class="text-content-secondary hover:text-brand">{profile.contact.phone}</a>
         </span>
         {" "}<span class="contact-separator text-border-default mx-2.5 select-none" aria-hidden="true">|</span>{" "}
         <span class="whitespace-nowrap">
@@ -116,7 +116,7 @@ const pdfHref = getPdfCvPath(locale);
                 <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization">
                   <span itemprop="name">{role.company}</span>
                 </span>
-                {role.client && <span class="text-content-tertiary font-normal"> ({role.client})</span>}
+                {role.client && <span class="text-content-tertiary font-normal"> · {role.client}</span>}
                 <span class="text-content-tertiary font-normal"> · {role.location}</span>
               </p>
             </div>
@@ -212,7 +212,7 @@ const pdfHref = getPdfCvPath(locale);
                 {edu.degree} · {edu.field}
               </h3>
               <p class="text-xs text-brand font-medium" itemprop="recognizedBy">
-                {edu.institution} <span class="text-content-tertiary font-normal">({edu.location})</span>
+                {edu.institution} <span class="text-content-tertiary font-normal">· {edu.location}</span>
               </p>
             </div>
             <p class="text-xs font-mono tabular-nums text-content-tertiary shrink-0">

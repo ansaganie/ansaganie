@@ -16,7 +16,7 @@ Website: <https://ansaganie.dev> (English, Russian, Kazakh; downloadable PDF CV)
 - **Release Delivery**: Sped up .NET web app release pipelines on Azure DevOps and automated PR validation.
 - **Enterprise Integration**: Rebuilt Oracle Primavera integration on Azure Service Bus, Logic Apps, and WebJobs.
 - **Offline PWA**: Added offline support and migrated browser storage to IndexedDB (Dexie.js) for 500+ field staff.
-- **Agentic AI Development**: Claude Code, GitHub Copilot and Antigravity every day, with custom skills and workflows. [Claude Certified Architect – Foundations](https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923).
+- **Agentic AI Development**: Claude Code, GitHub Copilot and Google Antigravity every day, with custom skills and workflows. [Claude Certified Architect – Foundations](https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923).
 
 ## Featured projects
 
