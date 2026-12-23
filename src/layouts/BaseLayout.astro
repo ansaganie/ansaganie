@@ -20,13 +20,18 @@ interface Props {
   locale?: Locale;
   /** The 404 page: noindex, and no canonical, hreflang or structured data. */
   notFound?: boolean;
-  /** The Intro page: omit site header, footer, and main container padding. */
+  /** The Intro page: brings its own header and <main>, and has no footer. */
   intro?: boolean;
 }
 
 const { notFound = false, intro = false } = Astro.props;
 const currentLocale = Astro.props.locale || getLocaleFromUrl(Astro.url);
 const t = useTranslations(currentLocale);
+
+const firaFont = 'Fira+Sans+Extra+Condensed:wght@700;800';
+const notoFont = 'Noto+Sans:wdth,wght@62.5,700..800';
+// The 404 page shows its message in all three languages, so it needs both heading fonts.
+const displayFonts = notFound ? `${firaFont}&family=${notoFont}` : currentLocale === 'kk' ? notoFont : firaFont;
 
 const pageTitle = Astro.props.title || t('site.title');
 const pageDescription = Astro.props.description || t('site.description');
@@ -167,7 +172,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href={`https://fonts.googleapis.com/css2?family=${currentLocale === 'kk' ? 'Noto+Sans:wdth,wght@62.5,700..800' : 'Fira+Sans+Extra+Condensed:wght@700;800'}&family=Golos+Text:wght@400;500;600&display=swap`}
+      href={`https://fonts.googleapis.com/css2?family=${displayFonts}&family=Golos+Text:wght@400;500;600&display=swap`}
       rel="stylesheet"
     />
 
@@ -203,15 +208,17 @@ const jsonLd = {
 
     {!intro && <Header notFound={notFound} />}
 
-    <main
-      id="main"
-      tabindex="-1"
-      class={intro
-        ? 'flex-1 focus:outline-none'
-        : 'flex-1 focus:outline-none w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12'}
-    >
+    {intro ? (
       <slot />
-    </main>
+    ) : (
+      <main
+        id="main"
+        tabindex="-1"
+        class="flex-1 focus:outline-none w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+      >
+        <slot />
+      </main>
+    )}
 
     {!intro && <Footer />}
 

@@ -467,6 +467,61 @@
     margin-top: 1.2mm !important;
   }
 
+  /* 9. Intro: text only, in dark ink; the artwork and the tall scroll track are for screens. */
+  .intro-header,
+  .pano-svg,
+  .layer-art,
+  .hero-actions,
+  .intro-end-actions,
+  .pano-track::after {
+    display: none !important;
+  }
+
+  .intro-main,
+  .intro-main * {
+    background: none !important;
+    color: #0f2a3a !important;
+  }
+
+  .panorama-scroll,
+  .panorama-stage,
+  .pano-track,
+  .pano-copy-layer,
+  .pano-place {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .intro-main .layer,
+  .intro-main .intro-end,
+  .intro-main .layer-inner,
+  .intro-main .layer-copy,
+  .intro-main .intro-end-inner {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .intro-main .hero-name {
+    font-size: 16.5pt !important;
+  }
+
+  .intro-main p,
+  .intro-main .tech-list li {
+    font-size: 9.5pt !important;
+  }
+
+  .tech-list svg {
+    width: 4mm !important;
+    height: 4mm !important;
+    fill: #0b6487 !important;
+  }
+
   /* Russian and Kazakh run longer than English; slightly smaller text keeps them on 2 A4 sheets. */
   :lang(ru) li,
   :lang(kk) li,

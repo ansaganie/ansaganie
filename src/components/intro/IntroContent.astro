@@ -112,6 +112,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
     </ul>
   </nav>
 
+  <main id="main" tabindex="-1" class="focus:outline-none">
   <!-- Single unified panorama markup: sticky vertical travel with JS + motion, native horizontal scroll otherwise -->
   <section class="panorama-scroll" id="panorama" aria-label={panoAriaLabel}>
     <div id="semey" class="pano-anchor" aria-hidden="true"></div>
@@ -383,6 +384,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       </div>
     </div>
   </section>
+  </main>
 </div>
 
 <script>
@@ -437,6 +439,15 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
     };
 
     const findPlace = (id: string) => places.find((pl) => pl.id === id);
+    // On reload and Back the browser restores the scroll position itself.
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const restoresScroll = navigation?.type === 'reload' || navigation?.type === 'back_forward';
+    // Keyboard focus only: moving the page on a mouse press would slide the link away before the click lands.
+    const keyboardFocusedPlace = (e: FocusEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.matches(':focus-visible')) return undefined;
+      return findPlace(target.closest<HTMLElement>('[data-pano-place]')?.dataset.panoPlace || '');
+    };
     const nearestPlace = (p: number) =>
       places.reduce((best, pl) =>
         Math.abs(pl.progress - p) < Math.abs(best.progress - p) ? pl : best
@@ -478,8 +489,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       }
 
       track.addEventListener('focusin', (e) => {
-        const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-pano-place]');
-        const pl = el ? findPlace(el.dataset.panoPlace || '') : undefined;
+        const pl = keyboardFocusedPlace(e);
         if (!pl) return;
         measureStatic();
         scrollStageTo(pl.progress, true);
@@ -497,7 +507,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       window.addEventListener('scroll', updateHeader, { passive: true });
 
       measureStatic();
-      syncStaticHash();
+      if (!restoresScroll) syncStaticHash();
       updateHeader();
     } else {
       const farLayers = Array.from(track.querySelectorAll<SVGGElement>('.pano-layer-far'));
@@ -505,13 +515,17 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       const trainDesk = track.querySelector<SVGGElement>('.pano-train-group');
       const trainMob = track.querySelector<SVGGElement>('.pano-train-group-m');
 
+      // Same condition as the phone artwork in intro.css.
+      const phoneArt = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+
       let rafId: number | null = null;
       let hidden = document.hidden;
       let maxScroll = 1;
       let maxPanX = 0;
 
       const measure = () => {
-        maxScroll = Math.max(1, pano.offsetHeight - window.innerHeight);
+        // The stage is 100svh, so this stays put when a phone's address bar hides or shows.
+        maxScroll = Math.max(1, pano.offsetHeight - stage.offsetHeight);
         maxPanX = Math.max(0, track.offsetWidth - window.innerWidth);
         measurePlaces(maxPanX);
       };
@@ -528,7 +542,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         const p = getProgress();
         track.style.transform = `translate3d(${(-p * maxPanX).toFixed(1)}px, 0, 0)`;
 
-        const isMobile = window.innerWidth < 768;
+        const isMobile = phoneArt.matches;
         const scaleToSvg = (isMobile ? 2296 : 6000) / Math.max(1, track.offsetWidth);
         const farLag = (p * maxPanX * 0.24 * scaleToSvg).toFixed(1);
         const midLag = (p * maxPanX * 0.12 * scaleToSvg).toFixed(1);
@@ -581,8 +595,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       }
 
       track.addEventListener('focusin', (e) => {
-        const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-pano-place]');
-        const pl = el ? findPlace(el.dataset.panoPlace || '') : undefined;
+        const pl = keyboardFocusedPlace(e);
         if (!pl) return;
         measure();
         scrollToPanoProgress(pl.progress, true);
@@ -601,7 +614,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         const p = getProgress();
         measure();
         schedule();
-        if (pano.getBoundingClientRect().top < 0 && pano.getBoundingClientRect().bottom > window.innerHeight) {
+        if (p > 0 && p < 1) {
           const nextY = pano.getBoundingClientRect().top + window.scrollY + p * maxScroll;
           if (Math.abs(window.scrollY - nextY) > 4) window.scrollTo({ top: nextY, behavior: 'instant' });
         }
@@ -614,7 +627,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       });
 
       measure();
-      syncHash();
+      if (!restoresScroll) syncHash();
       render();
     }
   }
