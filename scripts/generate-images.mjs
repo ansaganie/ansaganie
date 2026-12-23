@@ -1,7 +1,9 @@
-// Renders the share card and favicon rasters with headless Chrome:
+// Renders the share card, LinkedIn banner and favicon rasters with headless Chrome:
 //   scripts/og-image.html + src/data/cv-en.json -> public/og-image.png (1200×630)
+//   scripts/linkedin-banner.html + linkedin-banner-base.png -> assets/linkedin-banner.png (1584×396, not part of the site)
 //   public/favicon.svg -> public/apple-touch-icon.png (180×180), public/favicon.ico (16 + 32)
-// Rerun after changing the name, title or primary skills in cv-en.json, or the favicon.
+// The card reuses the Astana landmarks from PanoramaScene.astro.
+// Rerun after changing the name or title in cv-en.json, the landmarks, or the favicon.
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -63,17 +65,35 @@ function generateImages() {
 
   try {
     const profile = JSON.parse(fs.readFileSync(path.resolve('src/data/cv-en.json'), 'utf8'));
+    const astanaDefs = fs
+      .readFileSync(path.resolve('src/components/intro/scenes/PanoramaScene.astro'), 'utf8')
+      .match(/<defs>.*?<\/defs>/s)?.[0];
+    if (!astanaDefs?.includes('id="astana-landmarks-geo"')) {
+      throw new Error('Astana landmarks not found in PanoramaScene.astro');
+    }
+
     const ogHtml = fs
       .readFileSync(path.resolve('scripts/og-image.html'), 'utf8')
       .replace('{{favicon}}', pathToFileURL(faviconSvg).href)
       .replace('{{name}}', escapeHtml(profile.name))
       .replace('{{title}}', escapeHtml(profile.title))
-      .replace('{{stack}}', profile.skills.primary.map((skill) => `<span>${escapeHtml(skill)}</span>`).join(''))
+      .replace('{{astanaDefs}}', astanaDefs)
       .replace('{{host}}', SITE_HOST);
     const ogHtmlFile = path.join(tempDir, 'og-image.html');
     fs.writeFileSync(ogHtmlFile, ogHtml, 'utf8');
     screenshot(chromePath, ogHtmlFile, path.join(publicDir, 'og-image.png'), 1200, 630);
     console.log('    ✓ public/og-image.png');
+
+    const bannerHtmlFile = path.join(tempDir, 'linkedin-banner.html');
+    fs.writeFileSync(
+      bannerHtmlFile,
+      fs
+        .readFileSync(path.resolve('scripts/linkedin-banner.html'), 'utf8')
+        .replace('{{base}}', pathToFileURL(path.resolve('scripts/linkedin-banner-base.png')).href),
+      'utf8'
+    );
+    screenshot(chromePath, bannerHtmlFile, path.resolve('assets/linkedin-banner.png'), 1584, 396);
+    console.log('    ✓ assets/linkedin-banner.png');
 
     // iOS paints transparent corners black, so the touch icon gets a solid background.
     const renderIcon = (size, background = 'transparent') => {
