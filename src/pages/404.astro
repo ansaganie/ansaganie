@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SyrmaqBand from '../components/common/SyrmaqBand.astro';
 import { LOCALES, getLocalizedPath, useTranslations } from '../utils/i18n';
 
 // One 404.html serves every locale, so the message is shown in all three.
@@ -10,7 +11,8 @@ const messages = LOCALES.map((locale) => {
     title: t('notFound.title'),
     body: t('notFound.body'),
     links: [
-      { href: getLocalizedPath('/', locale), label: t('nav.overview') },
+      { href: getLocalizedPath('/', locale), label: t('nav.intro') },
+      { href: getLocalizedPath('/summary', locale), label: t('nav.summary') },
       { href: getLocalizedPath('/cv', locale), label: t('nav.cv') },
     ],
   };
@@ -18,31 +20,39 @@ const messages = LOCALES.map((locale) => {
 ---
 
 <BaseLayout locale="en" title={`404 — ${messages[0].title}`} description={messages[0].body} notFound>
-  <section class="card-container max-w-2xl mx-auto space-y-8" aria-labelledby="not-found-title">
-    <p class="font-mono text-sm font-semibold text-brand">404</p>
-    {
-      messages.map((message, idx) => (
-        <div lang={message.locale} class="space-y-2">
-          {idx === 0 ? (
-            <h1 id="not-found-title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-content-primary">
-              {message.title}
-            </h1>
-          ) : (
-            <h2 class="text-xl font-semibold tracking-tight text-content-primary">{message.title}</h2>
-          )}
-          <p class="text-content-secondary">{message.body}</p>
-          <p class="flex flex-wrap gap-4 text-sm font-medium">
-            {message.links.map((link) => (
-              <a
-                href={link.href}
-                class="text-brand hover:underline focus-visible:outline-2 focus-visible:outline-border-focus"
-              >
-                {link.label}
-              </a>
-            ))}
-          </p>
-        </div>
-      ))
-    }
+  <section class="max-w-2xl mx-auto space-y-10" aria-labelledby="not-found-title">
+    <div class="space-y-4">
+      <p class="font-display font-extrabold text-[clamp(4rem,12vw,7rem)] leading-none text-accent-red tabular-nums">
+        404
+      </p>
+      <SyrmaqBand id="notfound-syrmaq" />
+    </div>
+
+    <div class="divide-y divide-border-subtle">
+      {
+        messages.map((message, idx) => (
+          <div lang={message.locale} class="py-6 first:pt-0 last:pb-0 space-y-2.5">
+            {idx === 0 ? (
+              <h1 id="not-found-title" class="text-3xl sm:text-4xl font-bold leading-tight text-content-primary">
+                {message.title}
+              </h1>
+            ) : (
+              <h2 class="text-2xl sm:text-3xl font-bold leading-tight text-content-primary">{message.title}</h2>
+            )}
+            <p class="text-base text-content-secondary">{message.body}</p>
+            <p class="flex flex-wrap gap-5 pt-1 text-sm font-medium">
+              {message.links.map((link) => (
+                <a
+                  href={link.href}
+                  class="text-brand hover:text-brand-hover underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-border-focus"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </p>
+          </div>
+        ))
+      }
+    </div>
   </section>
 </BaseLayout>

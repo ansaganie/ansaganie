@@ -1,0 +1,144 @@
+---
+// Data & queues cutaway illustration: layered database cylinders, structured SQL table slabs,
+// and an active Service Bus message queue conduit carrying packets downstream.
+---
+
+<svg class="layer-svg" viewBox="0 0 600 340" aria-hidden="true">
+  <defs>
+    <linearGradient id="dat-cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#133d4f" />
+      <stop offset="38%" stop-color="#226680" />
+      <stop offset="72%" stop-color="#154457" />
+      <stop offset="100%" stop-color="#0d2a36" />
+    </linearGradient>
+    <linearGradient id="dat-cyl-replica" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#173a5e" />
+      <stop offset="38%" stop-color="#2b6e9e" />
+      <stop offset="76%" stop-color="#184369" />
+      <stop offset="100%" stop-color="#0f2942" />
+    </linearGradient>
+    <linearGradient id="dat-cap-replica" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9ad0ee" />
+      <stop offset="100%" stop-color="#357ca8" />
+    </linearGradient>
+    <linearGradient id="dat-cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6cc0de" />
+      <stop offset="100%" stop-color="#236b87" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sedimentary horizontal bedding planes -->
+  <g fill="#6cc0de" opacity="0.06">
+    <rect x="0" y="74" width="600" height="2" />
+    <rect x="0" y="168" width="600" height="3" />
+    <rect x="0" y="256" width="600" height="2" />
+  </g>
+
+  <!-- Primary tall SQL database cylinder (left) -->
+  <g transform="translate(36 42)">
+    <ellipse cx="76" cy="214" rx="74" ry="20" fill="#07161c" opacity="0.72" />
+    <path d="M4 28 V204 A72 20 0 0 0 148 204 V28 Z" fill="url(#dat-cyl)" />
+    <!-- Stacked disk tier bands -->
+    <path d="M4 88 A72 20 0 0 0 148 88" fill="none" stroke="#6cc0de" stroke-width="2.2" opacity="0.6" />
+    <path d="M4 146 A72 20 0 0 0 148 146" fill="none" stroke="#6cc0de" stroke-width="2.2" opacity="0.6" />
+    <!-- Lit gold index stripe inside middle tier -->
+    <path d="M4 112 A72 20 0 0 0 148 112 V120 A72 20 0 0 1 4 120 Z" fill="#ecc15f" opacity="0.72" />
+    <!-- Cylinder top cap -->
+    <ellipse cx="76" cy="28" rx="72" ry="20" fill="url(#dat-cap)" stroke="#b8e7f5" stroke-width="1.6" />
+    <ellipse cx="76" cy="28" rx="42" ry="10" fill="#133d4f" opacity="0.45" />
+    <!-- Active disk indicator bars -->
+    <rect x="26" y="60" width="16" height="6" rx="1" fill="#ecc15f" />
+    <rect x="48" y="60" width="38" height="6" rx="1" fill="#f3f7f8" opacity="0.62" />
+    <rect x="26" y="168" width="22" height="6" rx="1" fill="#6cc0de" />
+    <rect x="54" y="168" width="44" height="6" rx="1" fill="#f3f7f8" opacity="0.54" />
+  </g>
+
+  <!-- Secondary analytics / replica database cylinder (harmonious steel blue, unmistakably a database) -->
+  <g transform="translate(464 134)">
+    <ellipse cx="52" cy="154" rx="52" ry="14" fill="#07161c" opacity="0.7" />
+    <path d="M2 20 V146 A50 14 0 0 0 102 146 V20 Z" fill="url(#dat-cyl-replica)" />
+    <path d="M2 66 A50 14 0 0 0 102 66" fill="none" stroke="#9ad0ee" stroke-width="2" opacity="0.62" />
+    <path d="M2 108 A50 14 0 0 0 102 108" fill="none" stroke="#9ad0ee" stroke-width="2" opacity="0.62" />
+    <path d="M2 84 A50 14 0 0 0 102 84 V90 A50 14 0 0 1 2 90 Z" fill="#6cc0de" opacity="0.58" />
+    <ellipse cx="52" cy="20" rx="50" ry="14" fill="url(#dat-cap-replica)" stroke="#d2edf9" stroke-width="1.5" />
+    <ellipse cx="52" cy="20" rx="28" ry="6.5" fill="#173a5e" opacity="0.45" />
+    <rect x="18" y="42" width="14" height="5" rx="1" fill="#ecc15f" />
+    <rect x="36" y="42" width="34" height="5" rx="1" fill="#f3f7f8" opacity="0.68" />
+    <rect x="18" y="124" width="18" height="5" rx="1" fill="#9ad0ee" />
+    <rect x="40" y="124" width="36" height="5" rx="1" fill="#f3f7f8" opacity="0.58" />
+  </g>
+
+  <!-- Structured SQL table slabs (top-right) -->
+  <g transform="translate(226 34)">
+    <!-- Back offset table slab -->
+    <rect x="30" y="-8" width="256" height="104" rx="3" fill="#0e2a35" stroke="#2c6075" stroke-width="1.6" />
+    <!-- Front primary table slab -->
+    <rect y="12" width="256" height="106" rx="3" fill="#133340" stroke="#6cc0de" stroke-width="2" />
+    <rect y="12" width="256" height="22" rx="3" fill="#1c5166" />
+    <rect y="28" width="256" height="6" fill="#1c5166" />
+    <!-- Header columns -->
+    <rect x="14" y="20" width="44" height="5" fill="#ecc15f" />
+    <rect x="78" y="20" width="52" height="5" fill="#f3f7f8" opacity="0.85" />
+    <rect x="150" y="20" width="40" height="5" fill="#f3f7f8" opacity="0.85" />
+    <rect x="208" y="20" width="34" height="5" fill="#f3f7f8" opacity="0.85" />
+    <!-- Table grid lines -->
+    <g stroke="#245366" stroke-width="1">
+      <line x1="68" y1="34" x2="68" y2="118" />
+      <line x1="140" y1="34" x2="140" y2="118" />
+      <line x1="200" y1="34" x2="200" y2="118" />
+      <line x1="0" y1="54" x2="256" y2="54" />
+      <line x1="0" y1="76" x2="256" y2="76" />
+      <line x1="0" y1="98" x2="256" y2="98" />
+    </g>
+    <!-- Highlighted row -->
+    <rect x="1" y="55" width="254" height="20" fill="#d99e2b" opacity="0.2" />
+    <!-- Data cells -->
+    <rect x="14" y="42" width="34" height="4" fill="#6cc0de" opacity="0.82" />
+    <rect x="78" y="42" width="46" height="4" fill="#b4c7d1" opacity="0.7" />
+    <rect x="150" y="42" width="32" height="4" fill="#b4c7d1" opacity="0.65" />
+    <rect x="208" y="42" width="28" height="4" fill="#6cc0de" opacity="0.75" />
+
+    <rect x="14" y="63" width="38" height="4" fill="#ecc15f" />
+    <rect x="78" y="63" width="48" height="4" fill="#f3f7f8" opacity="0.9" />
+    <rect x="150" y="63" width="38" height="4" fill="#ecc15f" opacity="0.9" />
+    <rect x="208" y="63" width="24" height="4" fill="#e07f6c" />
+
+    <rect x="14" y="85" width="28" height="4" fill="#6cc0de" opacity="0.82" />
+    <rect x="78" y="85" width="42" height="4" fill="#b4c7d1" opacity="0.65" />
+    <rect x="150" y="85" width="36" height="4" fill="#b4c7d1" opacity="0.58" />
+    <rect x="208" y="85" width="30" height="4" fill="#6cc0de" opacity="0.75" />
+
+    <rect x="14" y="106" width="36" height="4" fill="#b4c7d1" opacity="0.65" />
+    <rect x="78" y="106" width="52" height="4" fill="#b4c7d1" opacity="0.55" />
+    <rect x="150" y="106" width="28" height="4" fill="#b4c7d1" opacity="0.55" />
+  </g>
+
+  <!-- Service Bus Message Queue Conveyor Track (bottom-middle) -->
+  <g transform="translate(186 218)">
+    <!-- Track channel linking main SQL cylinder to replica -->
+    <rect x="0" y="24" width="278" height="36" rx="4" fill="#0d222b" stroke="#366c82" stroke-width="2" />
+    <!-- Conveyor rollers / direction chevrons -->
+    <path d="M22 36 L30 42 L22 48 M252 36 L260 42 L252 48" fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.55" />
+    <!-- Queued message envelopes moving right -->
+    <g class="queue-packets">
+      <g transform="translate(46 28)">
+        <rect width="38" height="28" rx="3" fill="#d99e2b" stroke="#fff0c8" stroke-width="1.2" />
+        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+      </g>
+      <g transform="translate(98 28)">
+        <rect width="38" height="28" rx="3" fill="#6cc0de" stroke="#d8f2fa" stroke-width="1.2" />
+        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+      </g>
+      <g transform="translate(150 28)">
+        <rect width="38" height="28" rx="3" fill="#a93a2b" stroke="#f7cfc8" stroke-width="1.2" />
+        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#f3f7f8" stroke-width="2" />
+      </g>
+      <g transform="translate(202 28)">
+        <rect width="38" height="28" rx="3" fill="#ecc15f" stroke="#fff4d6" stroke-width="1.2" />
+        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+      </g>
+    </g>
+    <!-- Pipe connector up into table slab -->
+    <path d="M138 -66 V24" fill="none" stroke="#6cc0de" stroke-width="2.4" stroke-dasharray="5 5" opacity="0.72" />
+  </g>
+</svg>

@@ -29,8 +29,6 @@ Website: <https://ansaganie.dev> (English, Russian, Kazakh; downloadable PDF CV)
 | Operating Limits and Integrity Alerts | Checks equipment readings against safe limits and alerts engineers by email and in Salesforce. |
 | Production Economics and Capacity Planning Tools | Compares development options and helps match well output to facility capacity, so neither sits idle. |
 
-Project names are changed for confidentiality.
-
 ## Tech stack
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white)

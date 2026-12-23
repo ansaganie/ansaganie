@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execSync, execFileSync } from 'node:child_process';
-import { findChrome } from './chrome.mjs';
+import { findChrome, inlineStylesheets } from './chrome.mjs';
 
 function generatePdfs() {
   console.log('==> Step 1: Building static site with Astro...');
@@ -12,18 +12,6 @@ function generatePdfs() {
   console.log(`==> Step 2: Found browser at: ${chromePath}`);
 
   const distDir = path.resolve('dist');
-  const astroDir = path.join(distDir, '_astro');
-  if (!fs.existsSync(astroDir)) {
-    throw new Error(`Astro asset directory not found at ${astroDir}`);
-  }
-
-  const cssFiles = fs.readdirSync(astroDir).filter((f) => f.endsWith('.css'));
-  if (cssFiles.length === 0) {
-    throw new Error('No CSS bundle found in dist/_astro');
-  }
-
-  const cssContent = fs.readFileSync(path.join(astroDir, cssFiles[0]), 'utf8');
-
   const outputDir = path.resolve('public/cv');
   fs.mkdirSync(outputDir, { recursive: true });
 
@@ -53,8 +41,8 @@ function generatePdfs() {
       }
 
       let html = fs.readFileSync(target.sourceHtml, 'utf8');
-      // Inline the bundled stylesheet for reliable, hermetic headless printing
-      html = html.replace(/<link\s+rel="stylesheet"\s+href="\/_astro\/[^"]+">/i, `<style>${cssContent}</style>`);
+      // Inline every stylesheet linked by this page for hermetic headless printing.
+      html = inlineStylesheets(html, distDir);
 
       const tempHtmlFile = path.join(tempDir, `${target.pdfName}.html`);
       fs.writeFileSync(tempHtmlFile, html, 'utf8');

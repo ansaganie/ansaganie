@@ -1,0 +1,181 @@
+---
+// Interface cutaway illustration: large overlapping browser dashboard (area/bar chart,
+// data table rows, connected flow diagram) and sleek mobile phone screen.
+---
+
+<svg class="layer-svg" viewBox="0 0 600 360" aria-hidden="true">
+  <defs>
+    <linearGradient id="ui-screen-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#193b4d" />
+      <stop offset="100%" stop-color="#0f2532" />
+    </linearGradient>
+    <linearGradient id="ui-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6cc0de" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#6cc0de" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="ui-phone-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#153242" />
+      <stop offset="100%" stop-color="#0c1f2b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle architectural blueprint rock backdrop behind screens -->
+  <g stroke="#6cc0de" stroke-opacity="0.08" stroke-width="1">
+    <line x1="24" y1="60" x2="576" y2="60" />
+    <line x1="24" y1="140" x2="576" y2="140" />
+    <line x1="24" y1="220" x2="576" y2="220" />
+    <line x1="24" y1="300" x2="576" y2="300" />
+    <line x1="120" y1="20" x2="120" y2="340" />
+    <line x1="280" y1="20" x2="280" y2="340" />
+    <line x1="440" y1="20" x2="440" y2="340" />
+  </g>
+
+  <!-- Back panel: Flow diagram window (React Flow style connected nodes) -->
+  <g transform="translate(18 22)">
+    <rect width="268" height="176" rx="4" fill="#102734" stroke="#355e73" stroke-width="2" />
+    <rect width="268" height="22" rx="4" fill="#1a3e52" />
+    <rect y="18" width="268" height="4" fill="#1a3e52" />
+    <circle cx="14" cy="11" r="3" fill="#e07f6c" />
+    <circle cx="26" cy="11" r="3" fill="#ecc15f" />
+    <circle cx="38" cy="11" r="3" fill="#6cc0de" />
+    <!-- Flow edges -->
+    <g fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.72">
+      <path d="M76 68 C104 68 98 112 126 112" />
+      <path d="M76 68 C104 68 98 54 126 54" />
+      <path d="M188 54 C212 54 202 84 224 84" />
+      <path d="M188 112 C210 112 204 84 224 84" />
+      <path d="M156 128 V148" />
+    </g>
+    <!-- Flow nodes -->
+    <rect x="20" y="52" width="56" height="32" rx="3" fill="#1d4960" stroke="#ecc15f" stroke-width="1.8" />
+    <rect x="28" y="62" width="32" height="4" fill="#f3f7f8" opacity="0.85" />
+    <rect x="28" y="70" width="22" height="3" fill="#6cc0de" opacity="0.7" />
+
+    <rect x="126" y="38" width="62" height="32" rx="3" fill="#183f52" stroke="#6cc0de" stroke-width="1.6" />
+    <rect x="134" y="48" width="38" height="4" fill="#f3f7f8" opacity="0.8" />
+    <rect x="134" y="56" width="26" height="3" fill="#b4c7d1" opacity="0.6" />
+
+    <rect x="126" y="96" width="62" height="32" rx="3" fill="#2b2d30" stroke="#e07f6c" stroke-width="1.6" />
+    <rect x="134" y="106" width="36" height="4" fill="#f3f7f8" opacity="0.8" />
+    <rect x="134" y="114" width="24" height="3" fill="#e07f6c" opacity="0.75" />
+
+    <rect x="224" y="68" width="30" height="32" rx="3" fill="#1b4d63" stroke="#ecc15f" stroke-width="1.8" />
+    <circle cx="239" cy="84" r="6" fill="#ecc15f" />
+
+    <rect x="118" y="148" width="76" height="16" rx="2" fill="#183b4c" />
+    <rect x="126" y="154" width="44" height="4" fill="#6cc0de" opacity="0.75" />
+  </g>
+
+  <!-- Main front browser window: Analytics chart + virtualized data table -->
+  <g transform="translate(88 68)">
+    <!-- Solid flat poster offset shadow -->
+    <rect x="10" y="10" width="396" height="252" rx="4" fill="#091a24" opacity="0.68" />
+    <rect width="396" height="252" rx="4" fill="url(#ui-screen-bg)" stroke="#4c849f" stroke-width="2" />
+    <!-- Browser chrome bar -->
+    <rect width="396" height="30" rx="4" fill="#204a60" />
+    <rect y="24" width="396" height="6" fill="#204a60" />
+    <circle cx="18" cy="15" r="4" fill="#a93a2b" />
+    <circle cx="34" cy="15" r="4" fill="#d99e2b" />
+    <circle cx="50" cy="15" r="4" fill="#6cc0de" />
+    <rect x="74" y="9" width="210" height="12" rx="2" fill="#0f2836" />
+    <rect x="330" y="11" width="48" height="8" rx="2" fill="#6cc0de" opacity="0.45" />
+
+    <!-- Left slim app sidebar -->
+    <rect x="0" y="30" width="60" height="222" fill="#112b38" />
+    <rect x="12" y="48" width="36" height="7" rx="1" fill="#ecc15f" opacity="0.9" />
+    <rect x="12" y="68" width="30" height="5" rx="1" fill="#6cc0de" opacity="0.5" />
+    <rect x="12" y="84" width="34" height="5" rx="1" fill="#b4c7d1" opacity="0.35" />
+    <rect x="12" y="100" width="26" height="5" rx="1" fill="#b4c7d1" opacity="0.35" />
+    <rect x="12" y="116" width="32" height="5" rx="1" fill="#b4c7d1" opacity="0.35" />
+
+    <!-- Chart area (bars and trend line) -->
+    <g transform="translate(76 46)">
+      <rect width="302" height="114" rx="2" fill="#0d2330" stroke="#284c60" stroke-width="1" />
+      <!-- Subtle horizontal chart gridlines -->
+      <g stroke="#24475a" stroke-width="1">
+        <line x1="12" y1="30" x2="290" y2="30" />
+        <line x1="12" y1="56" x2="290" y2="56" />
+        <line x1="12" y1="82" x2="290" y2="82" />
+      </g>
+      <!-- Bars -->
+      <g fill="#266480">
+        <rect x="20" y="74" width="16" height="28" />
+        <rect x="46" y="60" width="16" height="42" />
+        <rect x="72" y="66" width="16" height="36" />
+        <rect x="98" y="46" width="16" height="56" />
+        <rect x="124" y="54" width="16" height="48" />
+        <rect x="150" y="34" width="16" height="68" fill="#6cc0de" />
+        <rect x="176" y="42" width="16" height="60" />
+        <rect x="202" y="28" width="16" height="74" fill="#d99e2b" />
+        <rect x="228" y="38" width="16" height="64" />
+        <rect x="254" y="24" width="16" height="78" fill="#6cc0de" />
+      </g>
+      <!-- Area curve & crisp golden highlight line -->
+      <path d="M20 76 L54 58 L80 64 L106 42 L132 50 L158 32 L184 38 L210 22 L236 30 L262 18 L280 24 V102 H20 Z" fill="url(#ui-area)" />
+      <path d="M20 76 L54 58 L80 64 L106 42 L132 50 L158 32 L184 38 L210 22 L236 30 L262 18 L280 24" fill="none" stroke="#ecc15f" stroke-width="2.4" stroke-linejoin="round" />
+      <circle cx="210" cy="22" r="4" fill="#ecc15f" stroke="#0d2330" stroke-width="1.5" />
+      <circle cx="262" cy="18" r="4" fill="#ecc15f" stroke="#0d2330" stroke-width="1.5" />
+    </g>
+
+    <!-- Data grid / table below chart -->
+    <g transform="translate(76 172)">
+      <rect width="302" height="66" rx="2" fill="#0d2330" stroke="#284c60" stroke-width="1" />
+      <rect width="302" height="16" fill="#18384a" />
+      <rect x="10" y="6" width="54" height="4" fill="#6cc0de" opacity="0.85" />
+      <rect x="92" y="6" width="44" height="4" fill="#b4c7d1" opacity="0.65" />
+      <rect x="174" y="6" width="38" height="4" fill="#b4c7d1" opacity="0.65" />
+      <rect x="246" y="6" width="36" height="4" fill="#b4c7d1" opacity="0.65" />
+      <!-- Row 1 -->
+      <rect x="10" y="24" width="66" height="5" fill="#f3f7f8" opacity="0.78" />
+      <rect x="92" y="24" width="58" height="5" fill="#b4c7d1" opacity="0.55" />
+      <rect x="174" y="24" width="36" height="5" fill="#ecc15f" opacity="0.9" />
+      <rect x="246" y="23" width="38" height="7" rx="1" fill="#1d5f78" />
+      <line x1="0" y1="34" x2="302" y2="34" stroke="#1e3f52" stroke-width="1" />
+      <!-- Row 2 -->
+      <rect x="10" y="42" width="54" height="5" fill="#f3f7f8" opacity="0.68" />
+      <rect x="92" y="42" width="48" height="5" fill="#b4c7d1" opacity="0.5" />
+      <rect x="174" y="42" width="44" height="5" fill="#6cc0de" opacity="0.82" />
+      <rect x="246" y="41" width="38" height="7" rx="1" fill="#a93a2b" />
+    </g>
+  </g>
+
+  <!-- Overlapping foreground smartphone (offline field PWA style) -->
+  <g transform="translate(430 108)">
+    <rect x="8" y="8" width="138" height="236" rx="10" fill="#07131a" opacity="0.75" />
+    <rect width="138" height="236" rx="10" fill="url(#ui-phone-bg)" stroke="#ecc15f" stroke-width="2.4" />
+    <!-- Top speaker notch -->
+    <rect x="46" y="8" width="46" height="6" rx="3" fill="#081720" />
+    <!-- Mobile header bar -->
+    <rect x="10" y="24" width="118" height="26" rx="2" fill="#1c475e" />
+    <rect x="18" y="33" width="56" height="7" rx="1" fill="#f3f7f8" opacity="0.9" />
+    <!-- Offline-ready cached sync badge -->
+    <circle cx="110" cy="37" r="7" fill="#d99e2b" />
+    <path d="M107 37 l2 2 4-4" fill="none" stroke="#0d2331" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Checklist task cards -->
+    <g transform="translate(10 60)">
+      <rect width="118" height="44" rx="2" fill="#173a4d" stroke="#2d5f78" stroke-width="1" />
+      <rect x="10" y="10" width="14" height="14" rx="2" fill="#6cc0de" />
+      <path d="M13 17 l3 3 5-6" fill="none" stroke="#0d2331" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="32" y="11" width="70" height="5" fill="#f3f7f8" opacity="0.88" />
+      <rect x="32" y="22" width="48" height="4" fill="#b4c7d1" opacity="0.58" />
+      <rect x="10" y="33" width="98" height="3" fill="#0d2330" />
+      <rect x="10" y="33" width="76" height="3" fill="#ecc15f" />
+    </g>
+    <g transform="translate(10 112)">
+      <rect width="118" height="44" rx="2" fill="#173a4d" stroke="#2d5f78" stroke-width="1" />
+      <rect x="10" y="10" width="14" height="14" rx="2" fill="none" stroke="#ecc15f" stroke-width="1.8" />
+      <rect x="32" y="11" width="64" height="5" fill="#f3f7f8" opacity="0.82" />
+      <rect x="32" y="22" width="54" height="4" fill="#b4c7d1" opacity="0.52" />
+      <rect x="10" y="33" width="98" height="3" fill="#0d2330" />
+      <rect x="10" y="33" width="42" height="3" fill="#6cc0de" />
+    </g>
+    <!-- Mini mobile sparkline -->
+    <g transform="translate(10 164)">
+      <rect width="118" height="48" rx="2" fill="#0f2836" />
+      <path d="M10 38 L28 28 L46 32 L66 18 L86 22 L108 10" fill="none" stroke="#e07f6c" stroke-width="2.2" stroke-linecap="round" />
+      <rect x="10" y="41" width="98" height="2" fill="#274b5e" />
+    </g>
+    <!-- Home bar -->
+    <rect x="46" y="222" width="46" height="4" rx="2" fill="#4f7c94" />
+  </g>
+</svg>

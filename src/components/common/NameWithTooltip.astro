@@ -1,0 +1,139 @@
+---
+import { PASSPORT_NAME, useTranslations, type Locale } from '../../utils/i18n';
+
+interface Props {
+  name: string;
+  locale: Locale;
+  idPrefix: string;
+  headingClass?: string;
+  itemprop?: string;
+}
+
+const { name, locale, idPrefix, headingClass = '', itemprop } = Astro.props;
+const t = useTranslations(locale);
+const headingId = `${idPrefix}-name`;
+const tooltipId = `${idPrefix}-passport-tip`;
+---
+
+<div class="name-tooltip-wrap" data-passport-wrap>
+  <h1
+    id={headingId}
+    class={`passport-name-heading ${headingClass}`}
+    tabindex="0"
+    aria-describedby={tooltipId}
+    itemprop={itemprop}
+    data-passport-trigger
+  >{name}</h1>
+  <span
+    id={tooltipId}
+    role="tooltip"
+    class="passport-tooltip no-print"
+    data-passport-tooltip
+  >
+    {t('name.passport')} {PASSPORT_NAME}
+  </span>
+</div>
+
+<style>
+  .name-tooltip-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  .passport-name-heading {
+    cursor: help;
+    border-bottom: 2px dotted var(--color-border-strong);
+    padding-bottom: 0.08em;
+  }
+
+  .name-tooltip-wrap:hover .passport-name-heading,
+  .passport-name-heading:focus-visible {
+    border-bottom-color: var(--color-accent-brand);
+  }
+
+  .passport-name-heading:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 4px;
+  }
+
+  .passport-tooltip {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 10px);
+    z-index: 40;
+    width: max-content;
+    max-width: min(320px, 88vw);
+    padding: 8px 12px;
+    border-radius: 2px;
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-canvas);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0;
+    border: 1px solid var(--color-border-strong);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+  }
+
+  .passport-tooltip::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 18px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-text-primary);
+    border-left: 1px solid var(--color-border-strong);
+    border-top: 1px solid var(--color-border-strong);
+    transform: rotate(45deg);
+  }
+
+  .name-tooltip-wrap:not([data-dismissed='true']):hover .passport-tooltip,
+  .name-tooltip-wrap:not([data-dismissed='true']):focus-within .passport-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .passport-tooltip {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-passport-wrap]').forEach((wrap) => {
+    const trigger = wrap.querySelector<HTMLElement>('[data-passport-trigger]');
+    if (!trigger) return;
+
+    const reset = () => {
+      wrap.removeAttribute('data-dismissed');
+    };
+
+    const dismiss = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        wrap.setAttribute('data-dismissed', 'true');
+      }
+    };
+
+    wrap.addEventListener('mouseenter', reset);
+    wrap.addEventListener('mouseleave', reset);
+    trigger.addEventListener('focus', reset);
+    trigger.addEventListener('blur', reset);
+    trigger.addEventListener('keydown', dismiss);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && (wrap.matches(':hover') || wrap.contains(document.activeElement))) {
+        wrap.setAttribute('data-dismissed', 'true');
+      }
+    });
+  });
+</script>

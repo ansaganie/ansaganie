@@ -20,10 +20,13 @@ const keyLocation = `https://${host}/${keyFileName}`;
 
 const urlList = [
   `https://${host}/`,
+  `https://${host}/summary/`,
   `https://${host}/cv/`,
   `https://${host}/ru/`,
+  `https://${host}/ru/summary/`,
   `https://${host}/ru/cv/`,
   `https://${host}/kk/`,
+  `https://${host}/kk/summary/`,
   `https://${host}/kk/cv/`,
 ];
 

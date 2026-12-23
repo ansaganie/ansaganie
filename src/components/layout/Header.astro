@@ -12,44 +12,42 @@ const locale = getLocaleFromUrl(Astro.url);
 const t = useTranslations(locale);
 const currentPath = Astro.url.pathname;
 
-const homePath = getLocalizedPath('/', locale);
+const introPath = getLocalizedPath('/', locale);
+const summaryPath = getLocalizedPath('/summary', locale);
 const cvPath = getLocalizedPath('/cv', locale);
 
-
-const isHome = currentPath === homePath;
+const isIntro = currentPath === introPath;
+const isSummary = currentPath === summaryPath;
 const isCv = currentPath === cvPath;
 
 const navLinkClass =
-  'inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-md transition-colors text-content-secondary hover:text-content-primary hover:bg-surface-2 aria-[current]:bg-surface-3 aria-[current]:text-content-primary aria-[current]:font-semibold';
+  'inline-flex items-center min-h-[38px] px-2 sm:px-2.5 py-1 border-b-[3px] border-transparent text-sm font-medium transition-colors text-content-secondary hover:text-content-primary aria-[current=page]:border-brand aria-[current=page]:text-content-primary aria-[current=page]:font-semibold focus-visible:outline-2 focus-visible:outline-border-focus whitespace-nowrap';
 ---
 
-<header class="site-header no-print sm:sticky top-0 z-40 w-full border-b border-border-hairline bg-canvas/90 backdrop-blur-md transition-colors">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-    <!-- Brand / Identity -->
+<header class="site-header no-print sm:sticky top-0 z-40 w-full border-b border-border-subtle bg-canvas">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-0 sm:min-h-[60px] flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
     <a
-      href={homePath}
-      class="group inline-flex items-center py-1.5 text-content-primary font-semibold text-sm tracking-tight focus-visible:outline-2 focus-visible:outline-border-focus"
+      href={introPath}
+      class="inline-flex items-center py-1 text-content-primary hover:text-brand font-display font-bold text-xl tracking-[var(--tracking-display)] leading-none transition-colors focus-visible:outline-2 focus-visible:outline-border-focus whitespace-nowrap"
     >
-      <span class="group-hover:text-brand transition-colors">{t('site.name')}</span>
+      {t('site.name')}
     </a>
 
-    <!-- Navigation & Controls -->
-    <div class="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-4">
-      <nav class="flex items-center gap-1 sm:gap-1.5 text-xs font-medium" aria-label={t('a11y.mainNav')}>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-x-5">
+      <nav class="flex items-center gap-1 sm:gap-2" aria-label={t('a11y.mainNav')}>
         <a
-          href={homePath}
-          data-nav-overview={isHome}
+          href={introPath}
           class={navLinkClass}
-          aria-current={isHome ? 'page' : undefined}
+          aria-current={isIntro ? 'page' : undefined}
         >
-          {t('nav.overview')}
+          {t('nav.intro')}
         </a>
         <a
-          href={isHome ? '#projects' : `${homePath}#projects`}
-          data-nav-projects={isHome}
+          href={summaryPath}
           class={navLinkClass}
+          aria-current={isSummary ? 'page' : undefined}
         >
-          {t('nav.projects')}
+          {t('nav.summary')}
         </a>
         <a
           href={cvPath}
@@ -60,30 +58,12 @@ const navLinkClass =
         </a>
       </nav>
 
-      <div class="hidden sm:block h-4 w-px bg-border-subtle" aria-hidden="true"></div>
+      <div class="hidden sm:block h-5 w-px bg-border-subtle" aria-hidden="true"></div>
 
-      <!-- Language selector and theme toggle wrap together on narrow screens -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2">
         <LanguageSwitcher path={notFound ? '/' : currentPath} />
         <ThemeToggle />
       </div>
     </div>
   </div>
 </header>
-
-{isHome && (
-  <script is:inline>
-    (function () {
-      const overview = document.querySelector('[data-nav-overview]');
-      const projects = document.querySelector('[data-nav-projects]');
-      // The hash never reaches the static build, so the current tab is set in the browser.
-      const sync = () => {
-        const [on, off] = location.hash === '#projects' ? [projects, overview] : [overview, projects];
-        off.removeAttribute('aria-current');
-        on.setAttribute('aria-current', on === projects ? 'location' : 'page');
-      };
-      sync();
-      window.addEventListener('hashchange', sync);
-    })();
-  </script>
-)}

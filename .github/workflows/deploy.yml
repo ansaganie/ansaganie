@@ -61,13 +61,11 @@ jobs:
       - run: ${{ env.VERCEL }} pull --yes --environment=${{ steps.target.outputs.env }} --token=${{ secrets.VERCEL_TOKEN }}
       - run: ${{ env.VERCEL }} build ${{ steps.target.outputs.flag }} --token=${{ secrets.VERCEL_TOKEN }}
 
-      # generate:pdf inlines only the first CSS bundle, and the PDFs are committed, not built (ADR 0001).
+      # The PDFs are committed, not built (ADR 0001).
       - name: Check build output
         run: |
-          css=$(find .vercel/output/static/_astro -name '*.css' | wc -l)
           pdf=$(find .vercel/output/static/cv -name '*.pdf' | wc -l)
-          echo "CSS bundles: $css, PDFs: $pdf"
-          [ "$css" -eq 1 ] || { echo "::error::Expected 1 CSS bundle, found $css"; exit 1; }
+          echo "PDFs: $pdf"
           [ "$pdf" -eq 3 ] || { echo "::error::Expected 3 PDFs under /cv/, found $pdf"; exit 1; }
 
       - name: Deploy

@@ -1,0 +1,468 @@
+---
+// Phone portrait panorama (2296x844 = 588.7vw at 390px).
+// Semey (early dawn) -> Steppe (midday) -> Almaty (golden afternoon) -> Astana (dusk).
+
+// Mobile Semey suspension bridge parabola (pylons x=210 and x=420, tops y=444, deck y=566).
+const mx1 = 210;
+const mx2 = 420;
+const mMid = 315;
+const mHalf = 105;
+const mTopY = 444;
+const mMinY = 558;
+const mDeckY = 566;
+const mSag = mMinY - mTopY;
+const mCtrlY = 2 * mMinY - mTopY;
+
+const mMainY = (x: number) => {
+  const t = (x - mMid) / mHalf;
+  return mMinY - mSag * t * t;
+};
+
+const mHangers: Array<{ x: number; y1: number }> = [];
+for (let x = mx1 + 14; x < mx2 - 6; x += 14) {
+  mHangers.push({ x, y1: Number(mMainY(x).toFixed(1)) });
+}
+
+// Simplified ribbon pine treeline on the far bank of the Irtysh.
+const mPines: Array<{ x: number; h: number; w: number; shade: string }> = [];
+const mShades = ['#133336', '#183d3d', '#112c30', '#1d4644'];
+let s = 29;
+const rnd = () => {
+  s = (s * 16807) % 2147483647;
+  return (s - 1) / 2147483646;
+};
+for (let x = 92; x <= 544; ) {
+  const dip = Math.exp(-Math.pow((x - 315) / 56, 2)) * 12;
+  mPines.push({
+    x: Number(x.toFixed(1)),
+    h: Number(Math.max(20, 26 + rnd() * 22 - dip).toFixed(1)),
+    w: Number((8 + rnd() * 7).toFixed(1)),
+    shade: mShades[Math.floor(rnd() * mShades.length)],
+  });
+  x += 10 + rnd() * 8;
+}
+---
+
+<svg
+  class="pano-svg pano-mobile"
+  viewBox="0 0 2296 844"
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id="pm-sky-h" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d223d" />
+      <stop offset="20%" stop-color="#133356" />
+      <stop offset="30%" stop-color="#186085" />
+      <stop offset="44%" stop-color="#1b6e94" />
+      <stop offset="56%" stop-color="#1c5478" />
+      <stop offset="70%" stop-color="#1e4970" />
+      <stop offset="80%" stop-color="#283a68" />
+      <stop offset="100%" stop-color="#1b2042" />
+    </linearGradient>
+    <radialGradient id="pm-semey-wash" cx="14%" cy="66%" r="16%">
+      <stop offset="0%" stop-color="#f2ba83" stop-opacity="0.78" />
+      <stop offset="42%" stop-color="#c97a89" stop-opacity="0.44" />
+      <stop offset="100%" stop-color="#133356" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pm-day-wash" cx="34%" cy="68%" r="16%">
+      <stop offset="0%" stop-color="#f4e6b8" stop-opacity="0.7" />
+      <stop offset="44%" stop-color="#87c5d9" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#1b6e94" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pm-almaty-wash" cx="56%" cy="60%" r="18%">
+      <stop offset="0%" stop-color="#f2b880" stop-opacity="0.72" />
+      <stop offset="42%" stop-color="#c97d88" stop-opacity="0.44" />
+      <stop offset="100%" stop-color="#1e4970" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="pm-dusk-wash" cx="88%" cy="66%" r="20%">
+      <stop offset="0%" stop-color="#f2a252" stop-opacity="0.76" />
+      <stop offset="42%" stop-color="#c96b4e" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#232952" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pm-dawn-sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0cf" />
+      <stop offset="100%" stop-color="#f09c6e" />
+    </linearGradient>
+    <linearGradient id="pm-irtysh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2a435a" />
+      <stop offset="45%" stop-color="#4e6178" />
+      <stop offset="56%" stop-color="#c6957e" />
+      <stop offset="68%" stop-color="#7c7382" />
+      <stop offset="100%" stop-color="#2f465c" />
+    </linearGradient>
+    <linearGradient id="pm-far-land" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2296" y2="0">
+      <stop offset="0%" stop-color="#1e443d" />
+      <stop offset="18%" stop-color="#2c5947" />
+      <stop offset="29.5%" stop-color="#c9aa53" />
+      <stop offset="39%" stop-color="#d6b459" />
+      <stop offset="50%" stop-color="#356648" />
+      <stop offset="62%" stop-color="#285443" />
+      <stop offset="72%" stop-color="#a08e4e" />
+      <stop offset="76%" stop-color="#7c6c4a" />
+      <stop offset="100%" stop-color="#323752" />
+    </linearGradient>
+    <linearGradient id="pm-fg-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2296" y2="0">
+      <stop offset="0%" stop-color="#1c4031" />
+      <stop offset="18%" stop-color="#254f37" />
+      <stop offset="29.5%" stop-color="#9c752b" />
+      <stop offset="39%" stop-color="#876123" />
+      <stop offset="50%" stop-color="#285437" />
+      <stop offset="62%" stop-color="#214933" />
+      <stop offset="72%" stop-color="#66602f" />
+      <stop offset="76%" stop-color="#4e5232" />
+      <stop offset="100%" stop-color="#263832" />
+    </linearGradient>
+    <linearGradient id="pm-fg-2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2296" y2="0">
+      <stop offset="0%" stop-color="#122d23" />
+      <stop offset="18%" stop-color="#1a3b29" />
+      <stop offset="29.5%" stop-color="#6b4e1e" />
+      <stop offset="39%" stop-color="#593f19" />
+      <stop offset="50%" stop-color="#1c3d29" />
+      <stop offset="62%" stop-color="#173324" />
+      <stop offset="72%" stop-color="#443e20" />
+      <stop offset="76%" stop-color="#323c26" />
+      <stop offset="100%" stop-color="#1c2a26" />
+    </linearGradient>
+    <linearGradient id="pm-ks-canopy" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#f5fafc" stop-opacity="0.94" />
+      <stop offset="48%" stop-color="#d2e4ec" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#7898ad" stop-opacity="0.86" />
+    </linearGradient>
+    <linearGradient id="pm-bt-orb" x1="22%" y1="15%" x2="82%" y2="88%">
+      <stop offset="0%" stop-color="#fff5cc" />
+      <stop offset="48%" stop-color="#f0be4f" />
+      <stop offset="100%" stop-color="#b87b1a" />
+    </linearGradient>
+    <linearGradient id="pm-na-glass" x1="24%" y1="16%" x2="78%" y2="86%">
+      <stop offset="0%" stop-color="#d6f2fa" />
+      <stop offset="42%" stop-color="#5da8c4" />
+      <stop offset="100%" stop-color="#112f48" />
+    </linearGradient>
+    <linearGradient id="pm-cone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#755f3d" />
+      <stop offset="40%" stop-color="#e5c87e" />
+      <stop offset="100%" stop-color="#4e402c" />
+    </linearGradient>
+    <linearGradient id="pm-esil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4b5a7d" />
+      <stop offset="16%" stop-color="#2c4968" />
+      <stop offset="56%" stop-color="#19334d" />
+      <stop offset="100%" stop-color="#0f2134" />
+    </linearGradient>
+    <clipPath id="pm-esil-clip">
+      <path d="M1680 644 H2296 V844 H1710 Q1698 760 1680 644 Z" />
+    </clipPath>
+    <g id="pm-astana-geo" transform="translate(600 0)">
+      <g transform="translate(1204 422) scale(0.7)">
+        <ellipse cx="150" cy="316" rx="154" ry="18" fill="#1e3c52" />
+        <ellipse cx="150" cy="313" rx="150" ry="13" fill="#dbe9ef" opacity="0.86" />
+        <path d="M0 314 Q102 226 190 54 Q218 184 300 314 Q150 334 0 314 Z" fill="url(#pm-ks-canopy)" />
+        <line x1="146" y1="316" x2="206" y2="18" stroke="#f5fafc" stroke-width="3.6" stroke-linecap="round" />
+        <g fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.62">
+          <path d="M190 54 Q118 194 36 318" /><path d="M190 54 Q148 202 92 322" /><path d="M190 54 Q182 204 156 324" /><path d="M190 54 Q216 202 246 320" />
+        </g>
+        <path d="M0 314 Q102 226 190 54 Q218 184 300 314" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.74" />
+      </g>
+      <g transform="translate(1414 494) scale(0.64)">
+        <path d="M0 234 L12 18 L54 18 L66 234 Z" fill="url(#pm-cone)" />
+        <path d="M84 234 L96 18 L138 18 L150 234 Z" fill="url(#pm-cone)" />
+      </g>
+      <g transform="translate(1524 362) scale(0.76)">
+        <polygon points="-44,368 44,368 32,350 -32,350" fill="#e6edf0" />
+        <rect x="-8" y="138" width="16" height="214" fill="#a8c0cb" opacity="0.88" />
+        <g fill="none" stroke="#f6f9fa" stroke-width="3.4" stroke-linecap="round">
+          <path d="M-36 356 Q-14 238 -14 176 Q-18 118 -56 80" /><path d="M-18 356 Q-7 238 -7 176 Q-9 118 -28 86" />
+          <path d="M18 356 Q7 238 7 176 Q9 118 28 86" /><path d="M36 356 Q14 238 14 176 Q18 118 56 80" />
+        </g>
+        <path d="M-64 78 Q0 100 64 78 L54 88 Q0 112 -54 88 Z" fill="#f3f7f8" />
+        <circle cx="0" cy="60" r="36" fill="url(#pm-bt-orb)" />
+      </g>
+      <g transform="translate(1622 492) scale(0.7)">
+        <path d="M-50 216 Q-24 196 -20 178 H20 Q24 196 50 216 Z" fill="#18384d" />
+        <circle cx="0" cy="108" r="82" fill="url(#pm-na-glass)" />
+        <g fill="none" stroke="#d9f2f7" stroke-width="1.4" opacity="0.44">
+          <ellipse cx="0" cy="108" rx="82" ry="26" /><ellipse cx="0" cy="108" rx="34" ry="82" />
+        </g>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="2296" height="844" fill="url(#pm-sky-h)" />
+  <rect width="2296" height="844" fill="url(#pm-semey-wash)" />
+  <rect width="2296" height="844" fill="url(#pm-day-wash)" />
+  <rect width="2296" height="844" fill="url(#pm-almaty-wash)" />
+  <rect width="2296" height="844" fill="url(#pm-dusk-wash)" />
+
+  <g transform="translate(600 0)" fill="#f3ebd6" opacity="0.58">
+    <circle cx="1320" cy="112" r="1.2" /><circle cx="1440" cy="86" r="1" /><circle cx="1560" cy="144" r="1.2" /><circle cx="1640" cy="96" r="1" />
+  </g>
+
+  <!-- Far parallax plane: Semey sun, Steppe sun, Almaty massif (+1000 minus farLag 240 = 760) -->
+  <g class="pano-layer-far">
+    <circle cx="315" cy="548" r="42" fill="url(#pm-dawn-sun)" opacity="0.92" />
+    <circle cx="670" cy="278" r="28" fill="#fff5d4" opacity="0.92" />
+    <g transform="translate(760 0)">
+      <circle cx="288" cy="438" r="76" fill="url(#pm-dawn-sun)" />
+      <path d="M-190 618 L-138 602 L-82 590 L-36 588 L0 575 L56 520 L118 494 L182 508 L244 422 L308 398 L374 434 L438 468 L484 528 L534 592 L584 644 L-190 644 Z" fill="#6f87a0" />
+      <path d="M182 508 L244 422 L308 398 L374 434 L344 456 L296 442 L254 476 L212 468 Z" fill="#f5dfd0" opacity="0.76" />
+    </g>
+  </g>
+
+  <!-- Midground parallax plane #1: main Ile Alatau massif (+1000 minus midLag 120 = 880) -->
+  <g class="pano-layer-mid">
+    <g transform="translate(880 0)">
+      <path d="M-180 632 L-126 618 L-78 608 L-36 612 L0 604 L52 558 L112 536 L176 544 L232 456 L292 426 L348 466 L418 504 L488 558 L556 592 L612 622 L668 656 L-180 656 Z" fill="#2b4c68" />
+      <path d="M176 544 L232 456 L292 426 L348 466 Q312 486 286 474 Q256 498 228 486 Q200 510 176 544 Z" fill="#e3e4eb" />
+      <path d="M292 426 L348 466 Q318 484 294 460 Z" fill="#fae3cc" />
+    </g>
+  </g>
+
+  <!-- Static continuous horizon terrain -->
+  <path
+    d="M0 598 Q180 584 420 592 Q560 588 700 572 Q860 554 1000 592 Q1160 568 1340 596 Q1520 612 1620 618 L1740 644 H2296 V652 H0 Z"
+    fill="url(#pm-far-land)"
+  />
+
+  <!-- Midground parallax plane #2: Astana skyline (+600 minus midLag 229 = 371) -->
+  <g class="pano-layer-mid">
+    <g transform="translate(371 0)">
+      <g fill="#2e3556" opacity="0.74">
+        <path d="M1324 644 V524 L1352 502 V644 Z" />
+        <path d="M1462 644 V508 L1494 486 V644 Z" />
+        <path d="M1648 644 V516 L1678 494 V644 Z" />
+      </g>
+      <g fill="#1c2742">
+        <path d="M1364 644 V536 H1394 V518 H1410 V644 Z" />
+        <path d="M1496 644 V530 Q1522 500 1546 534 V644 Z" />
+        <path d="M1584 644 V516 H1614 V500 H1628 V644 Z" />
+        <path d="M1664 644 V532 H1696 V644 Z" />
+      </g>
+      <g fill="#f7ca72" opacity="0.72">
+        <rect x="1374" y="550" width="3" height="4" /><rect x="1384" y="566" width="3" height="4" />
+        <rect x="1508" y="544" width="3" height="4" /><rect x="1596" y="532" width="3" height="4" />
+        <rect x="1674" y="548" width="3" height="4" />
+      </g>
+    </g>
+  </g>
+
+  <g class="pano-layer-fg">
+    <!-- ==================== SEMEY (x 0-520, art kept in y 440-690) ==================== -->
+    <!-- Far bank pine treeline -->
+    <g>
+      {mPines.map((p) => {
+        const by = 594;
+        const cy = by - p.h;
+        return (
+          <g>
+            <line x1={p.x} y1={by} x2={p.x} y2={cy + p.h * 0.28} stroke="#2a241f" stroke-width="1.4" />
+            <path
+              d={`M${(p.x - p.w * 0.5).toFixed(1)} ${(cy + p.h * 0.36).toFixed(1)} Q${p.x.toFixed(1)} ${(cy - 3).toFixed(1)} ${(p.x + p.w * 0.5).toFixed(1)} ${(cy + p.h * 0.36).toFixed(1)} Q${p.x.toFixed(1)} ${(cy + p.h * 0.28).toFixed(1)} ${(p.x - p.w * 0.5).toFixed(1)} ${(cy + p.h * 0.36).toFixed(1)} Z`}
+              fill={p.shade}
+            />
+          </g>
+        );
+      })}
+    </g>
+
+    <!-- Low old Semey town at far left -->
+    <g>
+      <rect x="8" y="592" width="30" height="48" fill="#4f332c" />
+      <polygon points="6,592 23,580 40,592" fill="#2e2729" />
+      <rect x="44" y="580" width="28" height="60" fill="#5e3b31" />
+      <rect x="78" y="556" width="14" height="84" fill="#6b4436" />
+      <rect x="77" y="544" width="16" height="16" fill="#d4ccc0" />
+      <polygon points="75,544 85,532 95,544" fill="#2e353d" />
+      <g fill="#f0c878" opacity="0.78">
+        <rect x="14" y="600" width="3" height="4" /><rect x="26" y="600" width="3" height="4" />
+        <rect x="52" y="590" width="3" height="4" /><rect x="62" y="606" width="3" height="4" />
+        <rect x="83" y="549" width="4" height="5" />
+      </g>
+    </g>
+
+    <!-- Irtysh river (gently curved banks behind railway) -->
+    <path d="M88 640 Q94 610 112 592 Q240 588 380 594 Q478 598 544 592 Q568 610 582 640 Z" fill="url(#pm-irtysh)" />
+    <path d="M518 592 Q552 606 588 640 H528 Q526 614 518 592 Z" fill="#2a523c" />
+    <rect x="285" y="602" width="60" height="1.5" fill="#f6cfa0" opacity="0.38" />
+    <rect x="268" y="614" width="94" height="1.5" fill="#f6cfa0" opacity="0.28" />
+
+    <!-- Simplified Semey suspension bridge (pylons x=210 and x=420, tops y=440, deck y=566) -->
+    <g>
+      <path d={`M108 572 Q158 518 ${mx1} ${mTopY}`} fill="none" stroke="#edf2f4" stroke-width="2" />
+      <path d={`M${mx1} ${mTopY} Q${mMid} ${mCtrlY} ${mx2} ${mTopY}`} fill="none" stroke="#edf2f4" stroke-width="2.2" />
+      <path d={`M${mx2} ${mTopY} Q468 518 516 572`} fill="none" stroke="#edf2f4" stroke-width="2" />
+      <rect x="94" y="568" width="24" height="18" fill="#8e9aa3" />
+      <rect x="506" y="568" width="24" height="18" fill="#8e9aa3" />
+      <g stroke="#dce5ea" stroke-width="0.9" opacity="0.82">
+        {mHangers.map((h) => (
+          <line x1={h.x} y1={h.y1} x2={h.x} y2={mDeckY} />
+        ))}
+      </g>
+      {[mx1, mx2].map((px) => (
+        <g transform={`translate(${px} 0)`}>
+          <rect x="-14" y="572" width="28" height="44" fill="#7c8d98" />
+          <polygon points="-14,574 -9,440 -4,440 -8,574" fill="#dfe6e9" />
+          <polygon points="8,574 4,440 9,440 14,574" fill="#dfe6e9" />
+          <rect x="-7" y="456" width="14" height="5" fill="#cbd6dc" />
+          <rect x="-9" y="494" width="18" height="5" fill="#cbd6dc" />
+          <rect x="-12" y="532" width="24" height="5" fill="#cbd6dc" />
+          <rect x="-18" y="612" width="36" height="1.2" fill="#dbe5ea" opacity="0.48" />
+        </g>
+      ))}
+      <rect x="96" y="566" width="430" height="6" fill="#d3dce0" />
+      <rect x="96" y="570" width="430" height="2" fill="#6f808c" />
+    </g>
+
+    <!-- ==================== ALMATY (+1000) ==================== -->
+    <g transform="translate(1000 0)">
+      <path d="M296 644 Q358 536 420 534 Q478 534 542 644 Z" fill="#173835" />
+      <g transform="translate(420 538) scale(0.7)">
+        <polygon points="-22,12 -9,-46 9,-46 22,12" fill="#263842" />
+        <rect x="-7" y="-82" width="14" height="36" fill="#f2f6f7" />
+        <rect x="-6.5" y="-116" width="13" height="34" fill="#a93a2b" />
+        <rect x="-6" y="-150" width="12" height="34" fill="#f2f6f7" />
+        <rect x="-5.5" y="-180" width="11" height="30" fill="#a93a2b" />
+        <path d="M-19 -182 H19 L14 -198 H-14 Z" fill="#f2f6f7" />
+        <rect x="-20" y="-188" width="40" height="6" fill="#223846" />
+        <rect x="-4.5" y="-232" width="9" height="34" fill="#a93a2b" />
+        <rect x="-11" y="-242" width="22" height="10" fill="#f2f6f7" />
+        <rect x="-2.5" y="-270" width="5" height="28" fill="#f2f6f7" />
+        <rect x="-2" y="-298" width="4" height="28" fill="#a93a2b" />
+        <rect x="-1.5" y="-324" width="3" height="26" fill="#f2f6f7" />
+        <circle cx="0" cy="-327" r="3.4" fill="#e07f6c" />
+      </g>
+      <g fill="#2b4554">
+        <rect x="14" y="600" width="30" height="44" /><rect x="70" y="596" width="28" height="48" />
+        <rect x="130" y="604" width="32" height="40" /><rect x="196" y="594" width="28" height="50" />
+        <rect x="248" y="602" width="32" height="42" />
+      </g>
+      <g fill="#19313d">
+        <rect x="26" y="612" width="28" height="32" /><rect x="62" y="606" width="22" height="38" />
+        <rect x="94" y="618" width="34" height="26" /><rect x="144" y="606" width="26" height="38" />
+        <rect x="178" y="614" width="36" height="30" /><rect x="226" y="604" width="24" height="40" />
+        <rect x="260" y="618" width="30" height="26" />
+      </g>
+      <g fill="#f5cd7c" opacity="0.86">
+        <rect x="68" y="616" width="4" height="4" /><rect x="152" y="618" width="4" height="4" />
+        <rect x="188" y="624" width="4" height="4" /><rect x="234" y="616" width="4" height="4" />
+        <rect x="22" y="610" width="3" height="4" /><rect x="138" y="612" width="3" height="4" />
+      </g>
+      <g fill="#235a47">
+        <ellipse cx="52" cy="620" rx="5" ry="22" /><ellipse cx="134" cy="620" rx="5.5" ry="24" /><ellipse cx="218" cy="618" rx="5" ry="22" />
+      </g>
+    </g>
+
+    <!-- ==================== STEPPE YURT (moved left 60: 828 -> 768) ==================== -->
+    <g transform="translate(768 548) scale(0.88)">
+      <ellipse cx="80" cy="110" rx="84" ry="11" fill="#6e531f" opacity="0.45" />
+      <path d="M16 68 H144 V108 Q80 116 16 108 Z" fill="#f3ede0" />
+      <path d="M108 68 H144 V108 Q126 112 108 112 Z" fill="#d6cbb6" />
+      <path d="M12 68 Q20 26 60 15 L100 15 Q140 26 148 68 Q80 76 12 68 Z" fill="#fbf7ef" />
+      <ellipse cx="80" cy="15" rx="20" ry="5.5" fill="#7a4626" />
+      <path d="M62 15 Q80 3 98 15" fill="none" stroke="#5c3118" stroke-width="2.6" />
+      <path d="M12 65 Q80 73 148 65 V72 Q80 80 12 72 Z" fill="#a93a2b" />
+      <rect x="66" y="75" width="28" height="36" fill="#a93a2b" />
+      <rect x="64" y="73" width="32" height="3" fill="#ecc15f" />
+    </g>
+
+    <!-- Astana landmarks (+600 inside defs) -->
+    <use href="#pm-astana-geo" />
+
+    <!-- Continuous railway x 0..1786 & Astana platform -->
+    <rect x="0" y="640" width="1786" height="6" fill="#3a332b" />
+    <line x1="0" y1="641.2" x2="1786" y2="641.2" stroke="#cfc6b8" stroke-width="1.2" />
+    <line x1="0" y1="644.4" x2="1786" y2="644.4" stroke="#f2e6cf" stroke-width="1.3" />
+    <rect x="1650" y="636" width="136" height="8" fill="#2c3d4f" />
+    <rect x="1650" y="634" width="136" height="2" fill="#d99e2b" opacity="0.82" />
+
+    <!-- Traveling train: travels 1340 via JS to reach Astana platform -->
+    <g class="pano-train-group-m">
+      <g transform="translate(110 612) scale(0.84)">
+        <path d="M168 34 L168 17 L208 17 Q222 17 228 26 L230 34 Z" fill="#0f5c7a" />
+        <rect x="110" y="20" width="54" height="14" fill="#136a8b" />
+        <rect x="52" y="20" width="54" height="14" fill="#136a8b" />
+        <rect x="-6" y="20" width="54" height="14" fill="#136a8b" />
+        <rect x="-6" y="29" width="234" height="2.6" fill="#ecc15f" />
+        <g fill="#f8e6b8" opacity="0.9">
+          <rect x="118" y="23" width="6" height="4" /><rect x="132" y="23" width="6" height="4" /><rect x="146" y="23" width="6" height="4" />
+          <rect x="60" y="23" width="6" height="4" /><rect x="74" y="23" width="6" height="4" /><rect x="88" y="23" width="6" height="4" />
+          <rect x="2" y="23" width="6" height="4" /><rect x="16" y="23" width="6" height="4" /><rect x="30" y="23" width="6" height="4" />
+        </g>
+      </g>
+    </g>
+
+    <!-- Esil River (+600, runs down to y=844 and right edge) -->
+    <rect x="1680" y="644" width="616" height="200" fill="url(#pm-esil)" />
+    <line x1="1680" y1="644" x2="2296" y2="644" stroke="#f0a85c" stroke-width="1.6" opacity="0.7" />
+    <g clip-path="url(#pm-esil-clip)" opacity="0.34">
+      <g transform="translate(0 934) scale(1 -0.45)">
+        <use href="#pm-astana-geo" />
+      </g>
+    </g>
+
+    <!-- Continuous foreground planes into Esil bank -->
+    <path d="M0 646 H1700 Q1728 646 1754 696 Q1780 744 1796 844 H0 Z" fill="url(#pm-fg-1)" />
+    <path d="M0 718 Q200 688 420 712 Q660 738 920 698 Q1160 686 1380 722 Q1560 740 1738 730 Q1786 752 1828 844 H0 Z" fill="url(#pm-fg-2)" />
+
+    <!-- Semey foreground Scots pines on right edge -->
+    <g>
+      <g transform="translate(362 648)">
+        <rect x="-1.8" y="14" width="3.6" height="44" fill="#3f2a1d" />
+        <ellipse cx="-9" cy="18" rx="10" ry="4.5" fill="#13332d" />
+        <ellipse cx="9" cy="15" rx="9" ry="4" fill="#184237" />
+        <ellipse cx="0" cy="8" rx="14" ry="6" fill="#205242" />
+      </g>
+      <g transform="translate(420 658)">
+        <rect x="-2" y="16" width="4" height="52" fill="#3b271b" />
+        <ellipse cx="-11" cy="20" rx="11" ry="5" fill="#12312b" />
+        <ellipse cx="10" cy="17" rx="10" ry="4.5" fill="#173e34" />
+        <ellipse cx="-1" cy="9" rx="15" ry="6.5" fill="#1f4e3f" />
+      </g>
+    </g>
+
+    <!-- Mobile Almaty apple trees (+1000) -->
+    <g transform="translate(1000 0)">
+      <g transform="translate(308 646) scale(0.9)">
+        <rect x="44" y="28" width="6" height="24" fill="#2d2017" />
+        <circle cx="47" cy="14" r="24" fill="#21503e" /><circle cx="30" cy="22" r="15" fill="#2b6149" /><circle cx="64" cy="22" r="14" fill="#16372a" />
+        <circle cx="36" cy="12" r="3" fill="#d9543c" /><circle cx="52" cy="6" r="3" fill="#c94432" /><circle cx="58" cy="20" r="2.8" fill="#d9543c" />
+      </g>
+      <g transform="translate(416 664) scale(1.04)">
+        <rect x="44" y="28" width="6" height="24" fill="#2d2017" />
+        <circle cx="47" cy="14" r="24" fill="#1c4736" /><circle cx="30" cy="22" r="16" fill="#265942" /><circle cx="64" cy="20" r="15" fill="#143226" />
+        <circle cx="35" cy="10" r="3.2" fill="#d9543c" /><circle cx="52" cy="6" r="3" fill="#c94432" />
+      </g>
+      <g transform="translate(362 732) scale(1.12)">
+        <rect x="44" y="28" width="6" height="24" fill="#2d2017" />
+        <circle cx="47" cy="14" r="24" fill="#204f3c" /><circle cx="30" cy="22" r="16" fill="#2a6249" /><circle cx="64" cy="20" r="15" fill="#153528" />
+        <circle cx="36" cy="12" r="3.2" fill="#d9543c" /><circle cx="54" cy="8" r="3" fill="#c94432" /><circle cx="46" cy="22" r="2.8" fill="#d9543c" />
+      </g>
+    </g>
+
+    <!-- Steppe feather grass & tulips (moved left 60) -->
+    <g transform="translate(-60 0)">
+      <g class="feather-grass" stroke="#e3d5ab" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7">
+        <path d="M620 744 Q628 708 616 686 M626 744 Q638 702 654 682" />
+        <path d="M786 756 Q794 718 782 696 M792 756 Q806 712 824 692" />
+        <path d="M948 740 Q956 704 944 682 M954 740 Q968 698 986 678" />
+      </g>
+      <g>
+        <g transform="translate(652 686) scale(0.96)"><path d="M12 52 Q10 34 12 18" stroke="#2f5c3d" stroke-width="2.4" fill="none" /><path d="M12 50 Q2 38 -2 24 Q6 32 12 44" fill="#3b6e49" /><path d="M5 18 Q5 6 12 2 Q19 6 19 18 Q15 22 12 22 Q9 22 5 18 Z" fill="#c94432" /></g>
+        <g transform="translate(680 696) scale(0.82)"><path d="M12 52 Q13 34 12 18" stroke="#2f5c3d" stroke-width="2.4" fill="none" /><path d="M5 18 Q5 6 12 2 Q19 6 19 18 Q15 22 12 22 Q9 22 5 18 Z" fill="#d99e2b" /></g>
+        <g transform="translate(702 690) scale(0.88)"><path d="M12 52 Q10 34 12 18" stroke="#2f5c3d" stroke-width="2.4" fill="none" /><path d="M5 18 Q5 6 12 2 Q19 6 19 18 Q15 22 12 22 Q9 22 5 18 Z" fill="#a93a2b" /></g>
+        <g transform="translate(866 692) scale(1.0)"><path d="M12 52 Q10 34 12 18" stroke="#2f5c3d" stroke-width="2.4" fill="none" /><path d="M12 50 Q2 38 -2 24 Q6 32 12 44" fill="#3b6e49" /><path d="M5 18 Q5 6 12 2 Q19 6 19 18 Q15 22 12 22 Q9 22 5 18 Z" fill="#c94432" /></g>
+        <g transform="translate(896 704) scale(0.84)"><path d="M12 52 Q14 34 12 18" stroke="#2f5c3d" stroke-width="2.4" fill="none" /><path d="M5 18 Q5 6 12 2 Q19 6 19 18 Q15 22 12 22 Q9 22 5 18 Z" fill="#a93a2b" /></g>
+      </g>
+    </g>
+
+    <!-- Esil riverbank reeds (+600) -->
+    <g transform="translate(600 0)">
+      <g stroke="#2a4a34" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M1118 798 Q1122 752 1114 714" /><path d="M1134 806 Q1140 756 1148 720" /><path d="M1152 818 Q1158 770 1168 738" />
+      </g>
+      <g fill="#5c3d28">
+        <ellipse cx="1114" cy="722" rx="3" ry="10" /><ellipse cx="1147" cy="728" rx="3" ry="11" />
+      </g>
+    </g>
+  </g>
+</svg>

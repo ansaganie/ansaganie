@@ -11,7 +11,7 @@ const currentPath = Astro.props.path ?? Astro.url.pathname;
 const t = useTranslations(currentLocale);
 ---
 
-<nav class="lang-switcher inline-flex items-center gap-1 p-1 rounded-lg bg-surface-2 border border-border-subtle" aria-label={t('a11y.langSelector')}>
+<nav class="lang-switcher inline-flex items-center border border-border-subtle rounded-[2px] bg-canvas" aria-label={t('a11y.langSelector')}>
   {
     LOCALES.map((loc) => {
       const isActive = loc === currentLocale;
@@ -20,10 +20,10 @@ const t = useTranslations(currentLocale);
         <a
           href={targetPath}
           class:list={[
-            'lang-pill inline-flex items-center justify-center min-h-[28px] min-w-[32px] px-2 py-1 text-xs rounded font-mono font-medium transition-colors focus-visible:outline-2 focus-visible:outline-border-focus',
+            'inline-flex items-center justify-center min-h-[32px] min-w-[32px] px-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-border-focus',
             isActive
-              ? 'bg-surface-1 text-content-primary font-semibold shadow-xs'
-              : 'text-content-tertiary hover:text-content-primary hover:bg-surface-3/60',
+              ? 'bg-brand text-content-inverse font-semibold'
+              : 'text-content-secondary hover:text-content-primary hover:bg-surface-1',
           ]}
           aria-current={isActive ? 'true' : undefined}
           title={LOCALE_NAMES[loc]}

@@ -5,6 +5,8 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
+export const PASSPORT_NAME = 'Angsagan Islyamgaliyev';
+
 export const LOCALE_LABELS: Record<Locale, string> = {
   en: 'EN',
   ru: 'RU',
@@ -21,8 +23,23 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
   en: {
     'site.title': 'Ansagan Islamgaliev — Senior Full-Stack .NET & React Engineer',
     'site.description': 'Live CV and engineering portfolio for Ansagan Islamgaliev. Specialized in ASP.NET Core, .NET 8, React, and Azure enterprise systems.',
-    'nav.overview': 'Overview',
-    'nav.projects': 'Projects',
+    'nav.intro': 'Intro',
+    'nav.summary': 'Summary',
+    'name.passport': 'Passport name:',
+    'intro.semey.title': 'Semey',
+    'intro.semey.text': 'It all began here, by the Irtysh. I studied geology at the Semey Geological Prospecting College and picked up most of my fundamental skills.',
+    'intro.steppe.title': 'The steppe',
+    'intro.steppe.text': 'My first jobs were in the west of the country, reading rocks. Then I started writing code and never went back.',
+    'intro.almaty.title': 'Almaty',
+    'intro.almaty.text': 'Here, at the foot of the mountains, code became my profession. My career in software development started in this city.',
+    'intro.astana.title': 'Astana',
+    'intro.astana.text': 'Home, and the last stop. From here I build software for Chevron and Tengizchevroil. Keep scrolling to see what goes into it.',
+    'intro.layer.interface': 'Interface',
+    'intro.layer.services': 'Services and APIs',
+    'intro.layer.data': 'Data and queues',
+    'intro.layer.cloud': 'Cloud and CI/CD',
+    'intro.layer.agents': 'AI agents',
+    'intro.stops': 'Places and layers',
     'nav.cv': 'CV',
     'theme.toggle': 'Toggle dark/light theme',
     'theme.darkMode': 'Dark theme',
@@ -32,13 +49,10 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'theme.dark': 'Dark',
     'theme.light': 'Light',
     'cta.downloadPdf': 'Download PDF CV',
-    'cta.print': 'Print / Save as PDF',
     'cta.contact': 'Email me',
-    'cta.viewTimeline': 'Full CV',
     'cta.backToTop': 'Back to top',
     'footer.rights': 'All rights reserved.',
     'footer.updated': 'Updated',
-    'footer.builtWith': 'Engineered with Astro & Tailwind CSS',
     'site.name': 'Ansagan Islamgaliev',
     'contact.title': 'Contact',
     'contact.location': 'Location:',
@@ -46,13 +60,7 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'contact.phone': 'Phone:',
     'metrics.title': 'Highlights',
     'skills.title': 'Tech stack',
-    'skills.backend': 'Backend & cloud',
-    'skills.frontend': 'Frontend & visualization',
-    'skills.architecture': 'Architecture & practices',
     'projects.title': 'Projects',
-    'projects.note': 'Project names are changed for confidentiality.',
-    'projects.enterprise': 'ENTERPRISE',
-    'projects.impact': 'Impact:',
     'projects.github': 'GitHub',
     'projects.live': 'Live site',
     'cv.summary': 'Summary',
@@ -63,7 +71,6 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'cv.skillsArchitecture': 'Architecture & practices:',
     'cv.skillsAi': 'AI:',
     'cv.experience': 'Work experience',
-    'cv.details': 'Details & deliverables',
     'cv.honors': 'Honors & recognition',
     'cv.certs': 'Certifications',
     'cv.verify': 'Verify',
@@ -75,8 +82,23 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
   ru: {
     'site.title': 'Ансаган Исламгалиев — Ведущий Full-Stack разработчик (.NET / React)',
     'site.description': 'Интерактивное резюме и инженерное портфолио Ансагана Исламгалиева. Специализация: ASP.NET Core, .NET 8, React и корпоративные системы Azure.',
-    'nav.overview': 'Обзор',
-    'nav.projects': 'Проекты',
+    'nav.intro': 'Главная',
+    'nav.summary': 'Обзор',
+    'name.passport': 'Имя по паспорту:',
+    'intro.semey.title': 'Семей',
+    'intro.semey.text': 'Всё началось здесь, у Иртыша. В Семипалатинском геологоразведочном колледже (СГРК) я изучал геологию и получил большую часть базовых навыков.',
+    'intro.steppe.title': 'Степь',
+    'intro.steppe.text': 'Сначала я работал на западе страны и читал горные породы. Потом начал писать код и назад уже не вернулся.',
+    'intro.almaty.title': 'Алматы',
+    'intro.almaty.text': 'Здесь, у подножия гор, код стал моей профессией. В этом городе началась моя карьера в разработке.',
+    'intro.astana.title': 'Астана',
+    'intro.astana.text': 'Мой дом и конечная станция. Отсюда я разрабатываю ПО для Chevron и Тенгизшевройл. Листайте дальше, чтобы увидеть, из чего оно состоит.',
+    'intro.layer.interface': 'Интерфейс',
+    'intro.layer.services': 'Сервисы и API',
+    'intro.layer.data': 'Данные и очереди',
+    'intro.layer.cloud': 'Облако и CI/CD',
+    'intro.layer.agents': 'AI-агенты',
+    'intro.stops': 'Места и слои',
     'nav.cv': 'CV',
     'theme.toggle': 'Переключить тему оформления',
     'theme.darkMode': 'Тёмная тема',
@@ -86,13 +108,10 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'theme.dark': 'Темная',
     'theme.light': 'Светлая',
     'cta.downloadPdf': 'Скачать резюме в PDF',
-    'cta.print': 'Печать / Сохранить в PDF',
     'cta.contact': 'Написать мне',
-    'cta.viewTimeline': 'Полное резюме',
     'cta.backToTop': 'Наверх',
     'footer.rights': 'Все права защищены.',
     'footer.updated': 'Обновлено',
-    'footer.builtWith': 'Разработано на Astro и Tailwind CSS',
     'site.name': 'Ансаган Исламгалиев',
     'contact.title': 'Контакты',
     'contact.location': 'Город:',
@@ -100,13 +119,7 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'contact.phone': 'Телефон:',
     'metrics.title': 'Ключевые результаты',
     'skills.title': 'Технологический стек',
-    'skills.backend': 'Backend и облачные платформы',
-    'skills.frontend': 'Frontend и визуализация',
-    'skills.architecture': 'Архитектура и практики',
     'projects.title': 'Проекты',
-    'projects.note': 'Названия проектов изменены в целях конфиденциальности.',
-    'projects.enterprise': 'КОРПОРАТИВНЫЙ',
-    'projects.impact': 'Результат:',
     'projects.github': 'GitHub',
     'projects.live': 'Живой проект',
     'cv.summary': 'Профессиональное резюме',
@@ -117,7 +130,6 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'cv.skillsArchitecture': 'Архитектура и практики:',
     'cv.skillsAi': 'AI:',
     'cv.experience': 'Опыт работы',
-    'cv.details': 'Подробности и результаты',
     'cv.honors': 'Корпоративные награды и признание',
     'cv.certs': 'Сертификаты и квалификации',
     'cv.verify': 'Проверить',
@@ -129,8 +141,23 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
   kk: {
     'site.title': 'Аңсаған Исламғалиев — Жоғары санатты Full-Stack әзірлеуші (.NET / React)',
     'site.description': 'Аңсаған Исламғалиевтің интерактивті өмірбаяны және инженерлік портфолиосы. ASP.NET Core, .NET 8, React және Azure кәсіпорындық жүйелері.',
-    'nav.overview': 'Шолу',
-    'nav.projects': 'Жобалар',
+    'nav.intro': 'Басты бет',
+    'nav.summary': 'Шолу',
+    'name.passport': 'Төлқұжаттағы аты-жөні:',
+    'intro.semey.title': 'Семей',
+    'intro.semey.text': 'Бәрі осы жерден, Ертіс жағасынан басталды. Семей геологоразведкалық колледжінде геологияны оқып, негізгі дағдыларымның көбін меңгердім.',
+    'intro.steppe.title': 'Дала',
+    'intro.steppe.text': 'Алғашқы жұмысым елдің батысында болды: тау жыныстарын зерттедім. Кейін код жаза бастадым да, қайтып оралмадым.',
+    'intro.almaty.title': 'Алматы',
+    'intro.almaty.text': 'Осында, таудың етегінде, код менің кәсібіме айналды. Бағдарламалаудағы мансабым осы қалада басталды.',
+    'intro.astana.title': 'Астана',
+    'intro.astana.text': 'Менің үйім және соңғы аялдама. Осы жерден Chevron мен Теңізшевройл үшін бағдарламалар әзірлеймін. Олардың неден тұратынын көру үшін әрі қарай айналдырыңыз.',
+    'intro.layer.interface': 'Интерфейс',
+    'intro.layer.services': 'Сервистер мен API',
+    'intro.layer.data': 'Деректер мен кезектер',
+    'intro.layer.cloud': 'Бұлт және CI/CD',
+    'intro.layer.agents': 'AI-агенттер',
+    'intro.stops': 'Орындар мен қабаттар',
     'nav.cv': 'CV',
     'theme.toggle': 'Көрініс тақырыбын ауыстыру',
     'theme.darkMode': 'Күңгірт тақырып',
@@ -140,13 +167,10 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'theme.dark': 'Күңгірт',
     'theme.light': 'Жарық',
     'cta.downloadPdf': 'PDF нұсқасын жүктеу',
-    'cta.print': 'Басып шығару / PDF етіп сақтау',
     'cta.contact': 'Маған жазу',
-    'cta.viewTimeline': 'Толық өмірбаян',
     'cta.backToTop': 'Жоғарыға',
     'footer.rights': 'Барлық құқықтар қорғалған.',
     'footer.updated': 'Жаңартылған',
-    'footer.builtWith': 'Astro және Tailwind CSS технологияларымен әзірленген',
     'site.name': 'Аңсаған Исламғалиев',
     'contact.title': 'Байланыс',
     'contact.location': 'Қала:',
@@ -154,13 +178,7 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'contact.phone': 'Телефон:',
     'metrics.title': 'Негізгі нәтижелер',
     'skills.title': 'Технологиялық стек',
-    'skills.backend': 'Backend және бұлттық платформалар',
-    'skills.frontend': 'Frontend және визуализация',
-    'skills.architecture': 'Архитектура және тәжірибелер',
     'projects.title': 'Жобалар',
-    'projects.note': 'Құпиялылық мақсатында жобалардың атаулары өзгертілген.',
-    'projects.enterprise': 'КӘСІПОРЫНДЫҚ',
-    'projects.impact': 'Нәтиже:',
     'projects.github': 'GitHub',
     'projects.live': 'Жұмыс істеп тұрған жоба',
     'cv.summary': 'Кәсіби түйіндеме',
@@ -171,7 +189,6 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'cv.skillsArchitecture': 'Архитектура және тәжірибелер:',
     'cv.skillsAi': 'AI:',
     'cv.experience': 'Жұмыс тәжірибесі',
-    'cv.details': 'Толық мәліметтер мен нәтижелер',
     'cv.honors': 'Кәсіпорындық марапаттар мен мойындау',
     'cv.certs': 'Сертификаттар мен біліктіліктер',
     'cv.verify': 'Тексеру',
@@ -250,5 +267,20 @@ export function getPdfCvFilename(locale: Locale): string {
  */
 export function getPdfCvPath(locale: Locale): string {
   return `/cv/${getPdfCvFilename(locale)}`;
+}
+
+/**
+ * Truncates text to maxLen characters at the last sentence or word boundary.
+ */
+export function truncateDescription(text: string, maxLen = 160): string {
+  if (text.length <= maxLen) return text;
+  const slice = text.slice(0, maxLen);
+  const lastSentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('.\n'));
+  if (lastSentenceEnd >= 80) {
+    return slice.slice(0, lastSentenceEnd + 1);
+  }
+  const safeSlice = text.slice(0, maxLen - 1);
+  const lastSpace = safeSlice.lastIndexOf(' ');
+  return (lastSpace > 0 ? safeSlice.slice(0, lastSpace) : safeSlice).replace(/[,;:–—-]+$/, '') + '…';
 }
 

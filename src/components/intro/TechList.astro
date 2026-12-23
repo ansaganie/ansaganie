@@ -1,0 +1,52 @@
+---
+import { TECH_ICONS, type TechIcon } from './tech-icons';
+
+interface Props {
+  items: { icon: TechIcon; name: string }[];
+  /** Tools that have no official logo of their own. */
+  more?: string;
+}
+
+const { items, more } = Astro.props;
+---
+
+<ul class="tech-list">
+  {items.map(({ icon, name }) => (
+    <li>
+      <svg viewBox={TECH_ICONS[icon].box} aria-hidden="true">
+        <path d={TECH_ICONS[icon].d} />
+      </svg>
+      {name}
+    </li>
+  ))}
+</ul>
+{more && <p class="layer-tech">{more}</p>}
+
+<style>
+  @layer components {
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+      font-size: 16px;
+      font-weight: 600;
+      color: #f3f7f8;
+    }
+
+    .tech-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tech-list svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      fill: #ecc15f;
+    }
+  }
+</style>
