@@ -1,14 +1,12 @@
 /* ==========================================================================
-   PRODUCTION PRINT-TO-PDF ENGINE (ATS & HIGH-FIDELITY PHYSICAL EXPORT)
-   Target Page Budget: Page 1 (Overview) = 1 Page; Page 2 (CV) = 2 Pages Max
+   PRODUCTION PRINT-TO-PDF ENGINE (ATS & HIGH-FIDELITY A4 EXPORT)
+   Target Page Budget: Summary = 2 Pages Max; CV = 2 Pages Max
    ========================================================================== */
 
 @page {
-  /* International standard A4 with calibrated margins */
   size: A4 portrait;
-  margin: 12mm 15mm 12mm 15mm;
+  margin: 10mm 13mm 10mm 13mm;
 
-  /* Suppress default browser header (URL) and footer (date/title) */
   @top-left { content: normal; }
   @top-center { content: normal; }
   @top-right { content: normal; }
@@ -16,55 +14,46 @@
   @bottom-right { content: normal; }
   @bottom-center {
     content: counter(page) " / " counter(pages);
-    font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", monospace;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 7pt;
-    color: #64748b;
+    color: #3d5665;
   }
 }
 
-/* Tighter top margin on the first sheet for optimal vertical packing */
 @page :first {
-  margin-top: 10mm;
+  margin-top: 8.5mm;
 }
 
 @media print {
-  /* 0. Paper is always light: reset every colour token to its light value so
-     printing from dark mode doesn't put pale text on white paper. The selectors
-     out-rank html.dark and the prefers-color-scheme fallback in global.css. */
+  /* Paper is always light: reset every token so printing from dark mode stays legible. */
   :root,
   :root.dark,
   :root:not(.light) {
     color-scheme: light;
-    --color-bg-canvas: #f8fafc;
-    --color-surface-1: #ffffff;
-    --color-surface-2: #f1f5f9;
-    --color-surface-3: #e2e8f0;
-    --color-surface-inset: #eef2f6;
-    --color-surface-overlay: rgba(15, 23, 42, 0.4);
+    --color-bg-canvas: #ffffff;
+    --color-surface-1: #eef5f8;
+    --color-surface-2: #e3eef3;
+    --color-surface-3: #d5e4ec;
+    --color-surface-inset: #eef5f8;
+    --color-surface-overlay: rgba(15, 42, 58, 0.45);
 
-    --color-border-hairline: #f1f5f9;
-    --color-border-subtle: #e2e8f0;
-    --color-border-default: #cbd5e1;
-    --color-border-strong: #94a3b8;
-    --color-border-control: #718096;
-    --color-border-focus: #0284c7;
+    --color-border-hairline: #dce7ed;
+    --color-border-subtle: #c9d9e1;
+    --color-border-default: #c9d9e1;
+    --color-border-strong: #7b98a8;
+    --color-border-control: #5d7b8c;
+    --color-border-focus: #0b6487;
 
-    --color-text-primary: #0f172a;
-    --color-text-secondary: #334155;
-    --color-text-tertiary: #607086;
-    --color-text-muted: #94a3b8;
-    --color-text-inverse: #f8fafc;
+    --color-text-primary: #0f2a3a;
+    --color-text-secondary: #3d5665;
+    --color-text-tertiary: #3d5665;
+    --color-text-inverse: #ffffff;
 
-    --color-accent-brand: #0369a1;
-    --color-accent-brand-bg: rgba(2, 132, 199, 0.07);
-
-    --color-status-success: #047857;
-    --color-status-success-bg: rgba(4, 120, 87, 0.07);
-    --color-status-warning: #b45309;
-    --color-status-warning-bg: rgba(180, 83, 9, 0.07);
-    --color-status-danger: #be123c;
-    --color-status-danger-bg: rgba(190, 18, 60, 0.07);
-    --color-status-info: #0e7490;
+    --color-accent-brand: #0b6487;
+    --color-accent-brand-hover: #084d69;
+    --color-accent-brand-bg: rgba(11, 100, 135, 0.08);
+    --color-accent-red: #a93a2b;
+    --color-accent-gold: #d99e2b;
   }
 
   /* 1. Global Reset & Color Accuracy */
@@ -81,31 +70,38 @@
   body {
     background-color: #ffffff !important;
     background-image: none !important;
-    color: #0f172a !important;
-    font-size: 9pt !important;
-    line-height: 1.3 !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    color: #0f2a3a !important;
+    font-size: 8.5pt !important;
+    line-height: 1.24 !important;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
   }
 
-  /* 2. Interactive & Navigational Elements Suppression */
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cv-page,
+  .summary-page {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* 2. Suppress navigation, ornament, and controls */
   nav,
   header.site-header,
   footer.site-footer,
   .site-nav,
   .no-print,
   .print-hide,
+  .syrmaq-band,
   .theme-toggle,
   .lang-switcher,
   .print-button,
-  .interactive-filter,
-  .filter-bar,
-  .modal-backdrop,
-  .expand-indicator,
-  .floating-action,
-  input,
   button {
     display: none !important;
     visibility: hidden !important;
@@ -114,29 +110,19 @@
     padding: 0 !important;
   }
 
-  /* 3. Reveal and Force-Expand All Hidden Disclosures */
+  /* 3. Reveal and Force-Expand Disclosures */
   details {
     display: block !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-    margin-bottom: 3mm !important;
+    margin-bottom: 2.5mm !important;
   }
 
   details > summary {
     display: none !important;
   }
 
-  details[hidden],
-  div[hidden="until-found"],
-  .role-content,
-  .role-details {
-    display: block !important;
-    visibility: visible !important;
-    height: auto !important;
-    opacity: 1 !important;
-  }
-
-  /* 4. Strict Page Break & Isolation Controls */
+  /* 4. Page Break & Isolation Controls */
   .page-break,
   .print-page-break {
     break-before: page !important;
@@ -145,116 +131,131 @@
 
   article,
   .experience-entry,
-  .role-card,
-  .metric-card,
   .highlight-card,
   .project-card,
-  .education-entry,
-  .honor-card,
-  .cert-badge,
-  .recommendation-card {
+  .project-row,
+  .education-entry {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
-    margin-bottom: 3.5mm !important;
   }
 
   h1, h2, h3, h4, h5, h6 {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
     break-after: avoid !important;
     page-break-after: avoid !important;
-    color: #0f172a !important;
+    color: #0f2a3a !important;
+    letter-spacing: -0.015em !important;
   }
 
-  p, li {
+  p, li, ul, dd {
     orphans: 3 !important;
     widows: 3 !important;
+    max-width: none !important;
   }
 
-  /* 5. Typography & Section Scale Calibration */
+  /* 5. Header & Typography Scale */
   header.candidate-header {
     border-bottom: none !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 1.5mm !important;
   }
 
   h1.candidate-name,
-  header.candidate-header h1 {
-    font-size: 18pt !important;
-    font-weight: 800 !important;
-    line-height: 1.1 !important;
-    margin-bottom: 1.5mm !important;
+  header.candidate-header h1,
+  #summary-name {
+    font-size: 16.5pt !important;
+    font-weight: 600 !important;
+    line-height: 1.08 !important;
+    margin: 0 0 0.8mm !important;
     text-transform: uppercase;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em !important;
+    border: none !important;
+    text-decoration: none !important;
+    padding-bottom: 0 !important;
   }
 
   .role-title {
-    font-size: 11pt !important;
+    font-size: 9.8pt !important;
     font-weight: 600 !important;
-    color: #1e3a8a !important;
-    margin-bottom: 2mm !important;
+    color: #0b6487 !important;
+    margin: 0 0 1mm !important;
+    padding: 0 !important;
   }
 
   address.contact-info {
     font-style: normal !important;
-    font-size: 8pt !important;
-    color: #475569 !important;
-    border-bottom: 0.5pt solid #cbd5e1 !important;
-    padding-bottom: 1.5mm !important;
-    margin-bottom: 2mm !important;
+    font-size: 8.3pt !important;
+    color: #3d5665 !important;
+    border-bottom: 0.5pt solid #c9d9e1 !important;
+    padding: 0 0 1.2mm !important;
+    margin: 0 0 1.5mm !important;
+    display: block !important;
+  }
+
+  address.contact-info > div {
     display: block !important;
   }
 
   address.contact-info .contact-separator {
     display: inline !important;
-    margin: 0 0.4rem !important;
+    margin: 0 0.35rem !important;
   }
 
   address.contact-info .contact-row-github {
     display: block !important;
-    margin-top: 0.5mm !important;
+    margin-top: 0.4mm !important;
   }
 
   h2 {
-    font-size: 11pt !important;
-    font-weight: 700 !important;
+    font-size: 10.2pt !important;
+    font-weight: 600 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
-    border-bottom: 0.75pt solid #0f172a !important;
-    padding-bottom: 1mm !important;
+    letter-spacing: 0.04em !important;
+    border-bottom: 0.6pt solid #0f2a3a !important;
+    padding-bottom: 0.6mm !important;
     margin-top: 3mm !important;
-    margin-bottom: 2mm !important;
+    margin-bottom: 1.2mm !important;
   }
 
   h3 {
-    font-size: 10pt !important;
-    font-weight: 700 !important;
-    margin-bottom: 0.5mm !important;
+    font-size: 9.8pt !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
   }
 
   .company-context {
-    font-size: 8.5pt !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
-    margin-bottom: 1mm !important;
+    font-size: 8.6pt !important;
+    font-weight: 500 !important;
+    color: #0b6487 !important;
+    margin: 0.2mm 0 0.5mm !important;
   }
 
   .date-range {
-    font-size: 8pt !important;
+    font-size: 8.3pt !important;
     font-weight: 500 !important;
-    color: #64748b !important;
-    font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", monospace !important;
+    color: #3d5665 !important;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
   }
 
-  /* 6. High-Density List Formatting */
+  /* 6. List Formatting */
   ul {
-    margin-top: 1mm !important;
-    margin-bottom: 2.5mm !important;
-    padding-left: 4.5mm !important;
+    margin-top: 0.6mm !important;
+    margin-bottom: 1.2mm !important;
+    padding-left: 4mm !important;
   }
 
   li {
-    margin-bottom: 0.6mm !important;
-    font-size: 8.25pt !important;
-    line-height: 1.25 !important;
+    margin-bottom: 0.5mm !important;
+    font-size: 8.7pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .role-overview {
+    font-size: 8.7pt !important;
+    line-height: 1.32 !important;
+    margin: 0.3mm 0 0.5mm !important;
   }
 
   /* 7. Hyperlink Fidelity */
@@ -265,8 +266,8 @@
 
   a.print-url::after {
     content: " (" attr(href) ")";
-    font-size: 7pt !important;
-    color: #64748b !important;
+    font-size: 6.7pt !important;
+    color: #3d5665 !important;
     font-weight: normal !important;
     word-break: break-all !important;
   }
@@ -279,163 +280,252 @@
     content: none !important;
   }
 
-  /* 8. Grid Flattening & Compact Multi-Column Rules */
-  .grid,
-  .grid-cols-2,
-  .grid-cols-4 {
+  /* 8. Compact single-column print flow for ATS + 2-page budget */
+  .cv-grid-entry,
+  .cv-record-row,
+  .cv-skill-row,
+  .summary-hero-grid,
+  .summary-featured-grid,
+  .summary-project-row,
+  .summary-highlights-grid,
+  .summary-stack-row,
+  .cv-header-grid {
     display: block !important;
   }
 
-  .grid-cols-3 {
-    display: block !important;
-    margin-bottom: 2mm !important;
+  /* Position experience dates cleanly top-right of each entry */
+  .cv-grid-entry {
+    position: relative !important;
+    padding: 0 !important;
+    margin-bottom: 2.6mm !important;
+    border: none !important;
   }
 
-  .grid-cols-3 > * {
-    display: inline-block !important;
-    width: 31.5% !important;
-    vertical-align: top !important;
-    margin-right: 2% !important;
-    margin-bottom: 1.5mm !important;
-    box-sizing: border-box !important;
+  .cv-entry-aside {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: right !important;
   }
 
-  .grid-cols-3 > *:last-child {
-    margin-right: 0 !important;
+  .cv-entry-loc,
+  .cv-entry-client {
+    display: none !important;
   }
 
-  .metric-card,
-  .highlight-card,
+  .cv-inline-client,
+  .cv-inline-loc {
+    display: inline !important;
+  }
+
+  .cv-entry-head > div {
+    padding-right: 32mm !important;
+  }
+
+  .cv-languages-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 1.5rem !important;
+  }
+
+  .cv-languages-grid > * {
+    border-left: none !important;
+    padding-left: 0 !important;
+  }
+
   .project-card,
-  .cert-badge {
-    display: inline-block !important;
-    width: 48.5% !important;
-    vertical-align: top !important;
-    border: 0.5pt solid #e2e8f0 !important;
-    border-radius: 2pt !important;
-    padding: 2mm !important;
-    margin-right: 1.5% !important;
-    margin-bottom: 2mm !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 9. Multilingual Cyrillic Print Scaling Override */
-  :lang(ru),
-  :lang(kk),
-  html[lang="ru"],
-  html[lang="kk"] {
-    font-size: 8.75pt !important;
-    line-height: 1.28 !important;
-  }
-
-  :lang(ru) article,
-  :lang(kk) article,
-  :lang(ru) .experience-entry,
-  :lang(kk) .experience-entry,
-  :lang(ru) .role-card,
-  :lang(kk) .role-card {
-    margin-bottom: 2mm !important;
-  }
-
-  :lang(ru) li,
-  :lang(kk) li {
-    font-size: 8pt !important;
-    line-height: 1.25 !important;
-    margin-bottom: 0.6mm !important;
-  }
-
-  :lang(ru) ul,
-  :lang(kk) ul {
-    margin-top: 0.5mm !important;
-    margin-bottom: 1.5mm !important;
-  }
-
-  /* 10. Density pass: strip screen chrome (cards, padding, tall stacks) so
-     Overview fits 1 A4 sheet and the CV fits 2. */
-  .card-container,
+  .project-row,
+  .highlight-card,
   .experience-entry,
   .education-entry,
   .honors-list > li,
   .certs-list > li,
-  .metric-card,
-  .highlight-card,
-  .project-card,
-  main section > div > div {
+  .cert-featured-band {
     background: transparent !important;
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-
-  .experience-entry,
-  .education-entry,
-  .honors-list > li,
-  .certs-list > li {
     border: none !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+    border-left: none !important;
+    padding: 0 !important;
   }
 
-  /* The print budget was tuned against Tailwind 3's space-y-*, which spaced
-     siblings with margin-top. Tailwind 4 uses margin-block-end instead, so a
-     print rule like `li { margin-bottom }` replaces the gap rather than adding
-     to it. Restore the Tailwind 3 scheme in print: drop the v4 bottom margin
-     (:where() keeps specificity at 0, so explicit print margins still win) and
-     re-add the v3 top margins for every step the site uses. */
+  .project-card,
+  .project-row {
+    margin-bottom: 2mm !important;
+  }
+
+  .summary-hero-aside {
+    border-left: none !important;
+    padding-left: 0 !important;
+    margin-top: 1.5mm !important;
+  }
+
+  .summary-hero-aside dl {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.15rem 1rem !important;
+  }
+
+  .summary-hero-aside dl > div {
+    display: inline-flex !important;
+    gap: 0.25rem !important;
+  }
+
+  .role-tech {
+    font-size: 8pt !important;
+    line-height: 1.3 !important;
+    color: #3d5665 !important;
+    margin-top: 0.4mm !important;
+  }
+
+  .resume-section {
+    margin-top: 1.8mm !important;
+  }
+
+  .cv-record-list > li,
+  .education-entry {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 0.8rem !important;
+    padding: 0 !important;
+    margin-bottom: 0.8mm !important;
+    border: none !important;
+    font-size: 8.6pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .cv-record-aside {
+    order: 2 !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+
+  .cv-record-body {
+    order: 1 !important;
+    flex: 1 !important;
+  }
+
+  /* The full URL sits under the title so neither has to wrap. */
+  .certs-list .cv-record-body {
+    display: block !important;
+  }
+
+  .cv-record-body p,
+  .cv-record-body strong,
+  .cv-record-body span,
+  .cv-record-body h3 {
+    font-size: 8.6pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .cv-skill-row {
+    padding: 0 !important;
+    margin-bottom: 0.8mm !important;
+    font-size: 8.6pt !important;
+    line-height: 1.32 !important;
+    border: none !important;
+  }
+
+  .cv-skill-row dt,
+  .cv-skill-row dd {
+    display: inline !important;
+    font-size: 8.6pt !important;
+    line-height: 1.32 !important;
+  }
+
+  .cv-skill-row dt::after {
+    content: " ";
+  }
+
+  .divide-y > :not(:first-child) {
+    border-top: none !important;
+  }
+
+  /* Restore compact Tailwind 3 vertical spacing in print */
   :where([class*='space-y-']) > :where(:not(:last-child)) {
     margin-block-end: 0 !important;
   }
 
-  .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
-  .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
-  .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
-  .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+  .space-y-1 > * + *,
+  .space-y-1\.5 > * + *,
+  .space-y-2 > * + *,
+  .space-y-2\.5 > * + * {
+    margin-top: 0.4mm !important;
+  }
 
+  .space-y-16 > * + *,
   .space-y-12 > * + *,
   .space-y-10 > * + *,
-  .space-y-6 > * + * {
-    margin-top: 2.5mm !important;
-  }
-
+  .space-y-8 > * + *,
+  .space-y-6 > * + *,
+  .space-y-5 > * + *,
   .space-y-4 > * + *,
   .space-y-3 > * + * {
-    margin-top: 1.5mm !important;
+    margin-top: 1.2mm !important;
   }
 
-  .animate-pulse {
-    animation: none !important;
+  /* 9. Intro: text only, in dark ink; the artwork and the tall scroll track are for screens. */
+  .intro-header,
+  .pano-svg,
+  .layer-art,
+  .hero-actions,
+  .intro-end-actions,
+  .pano-track::after {
+    display: none !important;
   }
 
-  /* 11. Cyrillic CV squeeze: +7% text expansion must still fit 2 sheets. */
-  :lang(ru) .space-y-10 > * + *,
-  :lang(kk) .space-y-10 > * + *,
-  :lang(ru) .space-y-6 > * + *,
-  :lang(kk) .space-y-6 > * + * {
-    margin-top: 1.5mm !important;
+  .intro-main,
+  .intro-main * {
+    background: none !important;
+    color: #0f2a3a !important;
   }
 
-  :lang(ru) h2,
-  :lang(kk) h2 {
-    margin-top: 2.5mm !important;
-    margin-bottom: 1.5mm !important;
+  .panorama-scroll,
+  .panorama-stage,
+  .pano-track,
+  .pano-copy-layer,
+  .pano-place {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
   }
 
+  .intro-main .layer,
+  .intro-main .intro-end,
+  .intro-main .layer-inner,
+  .intro-main .layer-copy,
+  .intro-main .intro-end-inner {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .intro-main .hero-name {
+    font-size: 16.5pt !important;
+  }
+
+  .intro-main p,
+  .intro-main .tech-list li {
+    font-size: 9.5pt !important;
+  }
+
+  .tech-list svg {
+    width: 4mm !important;
+    height: 4mm !important;
+    fill: #0b6487 !important;
+  }
+
+  /* Russian and Kazakh run longer than English; slightly smaller text keeps them on 2 A4 sheets. */
   :lang(ru) li,
   :lang(kk) li,
   :lang(ru) .role-overview,
   :lang(kk) .role-overview {
-    font-size: 7.75pt !important;
-    line-height: 1.22 !important;
-  }
-
-  :lang(ru) .experience-entry,
-  :lang(kk) .experience-entry,
-  :lang(ru) .education-entry,
-  :lang(kk) .education-entry {
-    margin-bottom: 1mm !important;
-  }
-
-  :lang(ru) .role-tech,
-  :lang(kk) .role-tech {
-    display: none !important;
+    font-size: 8.3pt !important;
+    line-height: 1.27 !important;
   }
 }

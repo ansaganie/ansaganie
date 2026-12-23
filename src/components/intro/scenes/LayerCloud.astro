@@ -1,0 +1,107 @@
+---
+// Cloud & CI/CD cutaway illustration: delivery line from commit graph -> automated PR / scan gate
+// -> ribbed Docker containers -> running Azure service cluster.
+---
+
+<svg class="layer-svg" viewBox="0 0 600 340" aria-hidden="true">
+  <defs>
+    <linearGradient id="cld-track" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6cc0de" />
+      <stop offset="50%" stop-color="#ecc15f" />
+      <stop offset="100%" stop-color="#e07f6c" />
+    </linearGradient>
+    <linearGradient id="cld-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c6078" />
+      <stop offset="100%" stop-color="#17384a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Continuous CI/CD pipeline delivery rail -->
+  <path d="M24 228 H564" stroke="#423632" stroke-width="16" stroke-linecap="round" />
+  <path d="M24 228 H564" stroke="url(#cld-track)" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Stage 1 (left): Git commit branch graph -->
+  <g transform="translate(22 108)">
+    <rect width="128" height="106" rx="4" fill="#1e1917" stroke="#5c4b43" stroke-width="2" />
+    <rect width="128" height="18" rx="4" fill="#362b26" />
+    <rect y="14" width="128" height="4" fill="#362b26" />
+    <!-- Branch paths -->
+    <g fill="none" stroke-width="2.6" stroke-linecap="round">
+      <line x1="22" y1="80" x2="106" y2="80" stroke="#6cc0de" />
+      <path d="M36 80 C48 80 48 48 64 48 H84 C96 48 96 80 106 80" stroke="#ecc15f" />
+    </g>
+    <!-- Commit nodes -->
+    <circle cx="24" cy="80" r="6" fill="#6cc0de" stroke="#1e1917" stroke-width="2" />
+    <circle cx="64" cy="48" r="6" fill="#ecc15f" stroke="#1e1917" stroke-width="2" />
+    <circle cx="84" cy="48" r="6" fill="#ecc15f" stroke="#1e1917" stroke-width="2" />
+    <circle cx="106" cy="80" r="7" fill="#e07f6c" stroke="#f3f7f8" stroke-width="1.6" />
+    <!-- Drop connector to delivery rail -->
+    <line x1="64" y1="106" x2="64" y2="120" stroke="#6cc0de" stroke-width="2.5" />
+    <circle cx="64" cy="120" r="5" fill="#6cc0de" />
+  </g>
+
+  <!-- Stage 2 (mid-left): Automated PR & SonarQube quality scan gate -->
+  <g transform="translate(174 88)">
+    <rect x="6" y="6" width="84" height="126" rx="4" fill="#130f0d" opacity="0.65" />
+    <rect width="84" height="126" rx="4" fill="#2c2320" stroke="#ecc15f" stroke-width="2.2" />
+    <!-- Gate arch / scanner beam -->
+    <rect x="16" y="16" width="52" height="58" rx="3" fill="#162d38" stroke="#6cc0de" stroke-width="1.5" />
+    <path d="M42 28 L58 35 V48 C58 59 50 66 42 69 C34 66 26 59 26 48 V35 Z" fill="#1f4e63" stroke="#ecc15f" stroke-width="1.8" />
+    <path d="M35 48 L40 53 L50 42" fill="none" stroke="#ecc15f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Green/gold quality meter bars -->
+    <rect x="16" y="88" width="52" height="6" rx="1" fill="#191311" />
+    <rect x="16" y="88" width="46" height="6" rx="1" fill="#6cc0de" />
+    <rect x="16" y="102" width="52" height="6" rx="1" fill="#191311" />
+    <rect x="16" y="102" width="38" height="6" rx="1" fill="#ecc15f" />
+    <line x1="42" y1="126" x2="42" y2="140" stroke="#ecc15f" stroke-width="2.5" />
+    <circle cx="42" cy="140" r="5" fill="#ecc15f" />
+  </g>
+
+  <!-- Stage 3 (mid-right): Docker shipping container stack -->
+  <g transform="translate(284 114)">
+    <!-- Bottom container (deep teal) -->
+    <rect x="0" y="56" width="114" height="44" rx="2" fill="#16526b" stroke="#6cc0de" stroke-width="1.8" />
+    <g stroke="#0e3647" stroke-width="3">
+      <line x1="16" y1="62" x2="16" y2="94" /><line x1="30" y1="62" x2="30" y2="94" /><line x1="44" y1="62" x2="44" y2="94" />
+      <line x1="58" y1="62" x2="58" y2="94" /><line x1="72" y1="62" x2="72" y2="94" /><line x1="86" y1="62" x2="86" y2="94" /><line x1="100" y1="62" x2="100" y2="94" />
+    </g>
+    <!-- Top container (felt red) -->
+    <rect x="14" y="6" width="88" height="44" rx="2" fill="#a93a2b" stroke="#f0a899" stroke-width="1.6" />
+    <g stroke="#752419" stroke-width="3">
+      <line x1="28" y1="12" x2="28" y2="44" /><line x1="42" y1="12" x2="42" y2="44" /><line x1="56" y1="12" x2="56" y2="44" /><line x1="70" y1="12" x2="70" y2="44" /><line x1="84" y1="12" x2="84" y2="44" />
+    </g>
+    <!-- Corner crane lift tie -->
+    <line x1="57" y1="100" x2="57" y2="114" stroke="#ecc15f" stroke-width="2.5" />
+    <circle cx="57" cy="114" r="5" fill="#ecc15f" />
+  </g>
+
+  <!-- Stage 4 (right): Cloud infrastructure running live services -->
+  <g transform="translate(422 46)">
+    <!-- Clean poster geometric cloud silhouette (flat architectural, not puffy stock) -->
+    <path d="M30 132 H142 A30 30 0 0 0 142 72 A38 38 0 0 0 74 52 A32 32 0 0 0 26 78 A27 27 0 0 0 30 132 Z" fill="url(#cld-cloud)" stroke="#6cc0de" stroke-width="2.2" />
+    <!-- Running service rack blades inside cloud -->
+    <g transform="translate(36 74)">
+      <rect width="98" height="16" rx="2" fill="#0d2331" stroke="#3c738c" stroke-width="1.2" />
+      <rect x="8" y="6" width="52" height="4" fill="#6cc0de" />
+      <circle cx="84" cy="8" r="3.5" fill="#ecc15f" />
+    </g>
+    <g transform="translate(36 98)">
+      <rect width="98" height="16" rx="2" fill="#0d2331" stroke="#3c738c" stroke-width="1.2" />
+      <rect x="8" y="6" width="44" height="4" fill="#e07f6c" />
+      <circle cx="84" cy="8" r="3.5" fill="#6cc0de" />
+    </g>
+    <!-- Vertical deploy uplink from rail to cloud cluster -->
+    <line x1="86" y1="132" x2="86" y2="182" stroke="#e07f6c" stroke-width="3" />
+    <polygon points="86,136 79,148 93,148" fill="#e07f6c" />
+    <circle cx="86" cy="182" r="6" fill="#e07f6c" />
+  </g>
+
+  <!-- Foundation support piers holding delivery line onto bedrock -->
+  <g stroke="#4f403b" stroke-width="4">
+    <line x1="86" y1="236" x2="86" y2="296" />
+    <line x1="216" y1="236" x2="216" y2="296" />
+    <line x1="341" y1="236" x2="341" y2="296" />
+    <line x1="508" y1="236" x2="508" y2="296" />
+  </g>
+  <rect x="16" y="294" width="564" height="10" rx="2" fill="#3a2f2b" />
+</svg>

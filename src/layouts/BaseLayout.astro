@@ -1,7 +1,14 @@
 ---
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
-import { LOCALES, DEFAULT_LOCALE, getLocaleFromUrl, getLocalizedUrl, useTranslations, type Locale } from '../utils/i18n';
+import {
+  LOCALES,
+  DEFAULT_LOCALE,
+  getLocaleFromUrl,
+  getLocalizedUrl,
+  useTranslations,
+  type Locale,
+} from '../utils/i18n';
 import { getCandidateProfile } from '../utils/data';
 import '../styles/global.css';
 import '../styles/print.css';
@@ -12,11 +19,18 @@ interface Props {
   locale?: Locale;
   /** The 404 page: noindex, and no canonical, hreflang or structured data. */
   notFound?: boolean;
+  /** The Intro page: brings its own header and <main>, and has no footer. */
+  intro?: boolean;
 }
 
-const { notFound = false } = Astro.props;
+const { notFound = false, intro = false } = Astro.props;
 const currentLocale = Astro.props.locale || getLocaleFromUrl(Astro.url);
 const t = useTranslations(currentLocale);
+
+const firaFont = 'Fira+Sans+Extra+Condensed:wght@700;800';
+const notoFont = 'Noto+Sans:wdth,wght@62.5,700..800';
+// The 404 page shows its message in all three languages, so it needs both heading fonts.
+const displayFonts = notFound ? `${firaFont}&family=${notoFont}` : currentLocale === 'en' ? firaFont : notoFont;
 
 const pageTitle = Astro.props.title || t('site.title');
 const pageDescription = Astro.props.description || t('site.description');
@@ -51,9 +65,9 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: canonical.name,
-      // Former and Cyrillic spellings (D4, D8)
+      // Everyday, former and Cyrillic spellings
       alternateName: [
-        'Angsagan Islyamgaliyev',
+        'Ansagan Islamgaliev',
         'Ansagan Islamgali',
         'Ансаган Исламгалиев',
         'Аңсаған Исламғалиев',
@@ -72,12 +86,11 @@ const jsonLd = {
         addressCountry,
       },
       knowsLanguage: ['en', 'ru', 'kk'],
-      alumniOf: [
-        {
-          '@type': 'EducationalOrganization',
-          name: 'Satbayev University',
-        },
-      ],
+      // The Intro tells the Semey story only; Summary and CV list both schools.
+      alumniOf: ['Semey Geological Prospecting College', ...(intro ? [] : ['Satbayev University'])].map((name) => ({
+        '@type': 'EducationalOrganization',
+        name,
+      })),
     },
     {
       '@type': 'WebSite',
@@ -154,11 +167,11 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Typography: Google Fonts with Mandatory cyrillic & cyrillic-ext Subsets -->
+    <!-- Typography: Fira Sans Extra Condensed (headings, Noto Sans on Russian and Kazakh pages) & Golos Text (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href={`https://fonts.googleapis.com/css2?family=${displayFonts}&family=Golos+Text:wght@400;500;600&display=swap`}
       rel="stylesheet"
     />
 
@@ -187,23 +200,27 @@ const jsonLd = {
   <body id="top" class="min-h-screen flex flex-col bg-canvas text-content-primary">
     <a
       href="#main"
-      class="no-print sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded focus:bg-surface-1 focus:text-content-primary focus:border focus:border-border-focus focus:text-sm focus:font-medium"
+      class="no-print sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-[2px] focus:bg-canvas focus:text-content-primary focus:border-2 focus:border-border-focus focus:text-sm focus:font-medium"
     >
       {t('a11y.skipToContent')}
     </a>
 
-    <!-- Header Navigation -->
-    <Header notFound={notFound} />
+    {!intro && <Header notFound={notFound} />}
 
-    <!-- Main Content Area -->
-    <main id="main" tabindex="-1" class="flex-1 focus:outline-none w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    {intro ? (
       <slot />
-    </main>
+    ) : (
+      <main
+        id="main"
+        tabindex="-1"
+        class="flex-1 focus:outline-none w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+      >
+        <slot />
+      </main>
+    )}
 
-    <!-- Footer -->
-    <Footer />
+    {!intro && <Footer />}
 
-    <!-- WebKit <details> Print Expansion Hook -->
     <script is:inline>
       if (typeof window !== 'undefined') {
         window.addEventListener('beforeprint', () => {

@@ -1,0 +1,127 @@
+---
+// Services & APIs cutaway illustration: connected modules with curved routed conduits,
+// live requests traveling between nodes, policy-auth shield, and SignalR broadcast arcs.
+---
+
+<svg class="layer-svg" viewBox="0 0 600 340" aria-hidden="true">
+  <defs>
+    <linearGradient id="srv-pipe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e07f6c" />
+      <stop offset="100%" stop-color="#ecc15f" />
+    </linearGradient>
+    <linearGradient id="srv-mod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#473125" />
+      <stop offset="100%" stop-color="#2a1d16" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle warm strata contour lines behind modules -->
+  <g fill="none" stroke="#ecc15f" stroke-opacity="0.08" stroke-width="1.5">
+    <path d="M0 90 Q180 72 340 96 T600 84" />
+    <path d="M0 198 Q160 222 360 186 T600 212" />
+    <path d="M0 290 Q220 272 410 300 T600 284" />
+  </g>
+
+  <!-- Thick routed service conduits / request pipes -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 118 H186 Q204 118 204 136 V152 Q204 170 222 170 H262" stroke="#6c4532" stroke-width="12" />
+    <path d="M98 118 H186 Q204 118 204 136 V152 Q204 170 222 170 H262" stroke="url(#srv-pipe)" stroke-width="3" />
+
+    <path d="M98 228 H186 Q204 228 204 210 V192 Q204 170 222 170 H262" stroke="#593a2c" stroke-width="10" />
+    <path d="M98 228 H186 Q204 228 204 210 V192 Q204 170 222 170 H262" stroke="#6cc0de" stroke-width="2.6" />
+
+    <path d="M352 170 H402 Q420 170 420 144 V104 Q420 88 438 88 H472" stroke="#634030" stroke-width="12" />
+    <path d="M352 170 H402 Q420 170 420 144 V104 Q420 88 438 88 H472" stroke="#ecc15f" stroke-width="2.8" />
+
+    <path d="M352 170 H468" stroke="#634030" stroke-width="12" />
+    <path d="M352 170 H468" stroke="#e07f6c" stroke-width="2.8" />
+
+    <path d="M352 170 H402 Q420 170 420 198 V238 Q420 256 438 256 H472" stroke="#593a2c" stroke-width="10" />
+    <path d="M352 170 H402 Q420 170 420 198 V238 Q420 256 438 256 H472" stroke="#6cc0de" stroke-width="2.6" />
+  </g>
+
+  <!-- Request packets traveling along routes (subtle transform animation in intro.css) -->
+  <g class="srv-packets">
+    <circle cx="152" cy="118" r="6" fill="#ecc15f" />
+    <circle cx="152" cy="118" r="10" fill="#ecc15f" opacity="0.24" />
+    <circle cx="176" cy="228" r="5" fill="#6cc0de" />
+    <circle cx="420" cy="122" r="5.5" fill="#ecc15f" />
+    <circle cx="412" cy="170" r="6" fill="#e07f6c" />
+    <circle cx="444" cy="256" r="5" fill="#6cc0de" />
+  </g>
+
+  <!-- Left Client / Edge Entry Modules -->
+  <g transform="translate(22 76)">
+    <rect x="6" y="6" width="84" height="84" rx="4" fill="#170f0b" opacity="0.65" />
+    <rect width="84" height="84" rx="4" fill="url(#srv-mod)" stroke="#ecc15f" stroke-width="2" />
+    <rect x="14" y="16" width="56" height="10" rx="2" fill="#d99e2b" opacity="0.85" />
+    <rect x="14" y="36" width="44" height="5" fill="#f3f7f8" opacity="0.72" />
+    <rect x="14" y="48" width="54" height="5" fill="#b4c7d1" opacity="0.45" />
+    <circle cx="22" cy="66" r="5" fill="#e07f6c" />
+    <circle cx="38" cy="66" r="5" fill="#ecc15f" />
+    <circle cx="54" cy="66" r="5" fill="#6cc0de" />
+  </g>
+
+  <g transform="translate(22 186)">
+    <rect x="6" y="6" width="84" height="84" rx="4" fill="#170f0b" opacity="0.65" />
+    <rect width="84" height="84" rx="4" fill="url(#srv-mod)" stroke="#6cc0de" stroke-width="2" />
+    <!-- Mobile/field SignalR broadcast icon inside module -->
+    <circle cx="42" cy="46" r="8" fill="#6cc0de" />
+    <path d="M28 46 A14 14 0 0 1 56 46" fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.72" />
+    <path d="M18 46 A24 24 0 0 1 66 46" fill="none" stroke="#6cc0de" stroke-width="1.6" opacity="0.44" />
+    <rect x="24" y="64" width="36" height="5" rx="1" fill="#f3f7f8" opacity="0.72" />
+  </g>
+
+  <!-- Central API Gateway / Policy-Auth Hub -->
+  <g transform="translate(254 102)">
+    <!-- Soft outer ring showing real-time orchestration -->
+    <circle cx="52" cy="68" r="76" fill="none" stroke="#ecc15f" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.34" />
+    <rect x="8" y="8" width="104" height="136" rx="6" fill="#120b08" opacity="0.72" />
+    <rect width="104" height="136" rx="6" fill="#3a261d" stroke="#ecc15f" stroke-width="2.6" />
+    <rect x="0" y="0" width="104" height="24" rx="6" fill="#a93a2b" />
+    <rect x="0" y="18" width="104" height="6" fill="#a93a2b" />
+    <!-- Policy shield glyph -->
+    <path d="M52 40 L74 49 V68 C74 84 64 96 52 102 C40 96 30 84 30 68 V49 Z" fill="#1f3440" stroke="#ecc15f" stroke-width="2.2" />
+    <path d="M43 70 L50 77 L62 62" fill="none" stroke="#ecc15f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Health bar slots -->
+    <rect x="16" y="114" width="72" height="5" rx="1" fill="#1b120d" />
+    <rect x="16" y="114" width="58" height="5" rx="1" fill="#6cc0de" />
+    <rect x="16" y="124" width="44" height="4" rx="1" fill="#ecc15f" opacity="0.75" />
+  </g>
+
+  <!-- Right Downstream Microservices -->
+  <g transform="translate(468 44)">
+    <rect x="6" y="6" width="110" height="78" rx="4" fill="#170f0b" opacity="0.65" />
+    <rect width="110" height="78" rx="4" fill="url(#srv-mod)" stroke="#ecc15f" stroke-width="2" />
+    <rect x="14" y="14" width="18" height="18" rx="2" fill="#ecc15f" />
+    <rect x="40" y="17" width="54" height="5" fill="#f3f7f8" opacity="0.86" />
+    <rect x="40" y="27" width="38" height="4" fill="#b4c7d1" opacity="0.52" />
+    <rect x="14" y="46" width="82" height="5" fill="#5e4032" />
+    <rect x="14" y="46" width="64" height="5" fill="#e07f6c" />
+    <rect x="14" y="58" width="52" height="4" fill="#b4c7d1" opacity="0.45" />
+  </g>
+
+  <g transform="translate(468 134)">
+    <rect x="6" y="6" width="110" height="78" rx="4" fill="#170f0b" opacity="0.65" />
+    <rect width="110" height="78" rx="4" fill="url(#srv-mod)" stroke="#e07f6c" stroke-width="2" />
+    <!-- Live SignalR rings -->
+    <circle cx="28" cy="39" r="6" fill="#e07f6c" />
+    <circle cx="28" cy="39" r="13" fill="none" stroke="#e07f6c" stroke-width="1.6" opacity="0.72" />
+    <circle cx="28" cy="39" r="20" fill="none" stroke="#e07f6c" stroke-width="1.2" opacity="0.4" />
+    <rect x="56" y="24" width="42" height="5" fill="#f3f7f8" opacity="0.85" />
+    <rect x="56" y="36" width="34" height="4" fill="#ecc15f" opacity="0.72" />
+    <rect x="56" y="48" width="40" height="4" fill="#b4c7d1" opacity="0.5" />
+  </g>
+
+  <g transform="translate(468 224)">
+    <rect x="6" y="6" width="110" height="78" rx="4" fill="#170f0b" opacity="0.65" />
+    <rect width="110" height="78" rx="4" fill="url(#srv-mod)" stroke="#6cc0de" stroke-width="2" />
+    <!-- Structured service endpoints list -->
+    <rect x="14" y="16" width="14" height="8" rx="1" fill="#6cc0de" />
+    <rect x="34" y="18" width="60" height="4" fill="#f3f7f8" opacity="0.75" />
+    <rect x="14" y="35" width="14" height="8" rx="1" fill="#ecc15f" />
+    <rect x="34" y="37" width="48" height="4" fill="#f3f7f8" opacity="0.7" />
+    <rect x="14" y="54" width="14" height="8" rx="1" fill="#e07f6c" />
+    <rect x="34" y="56" width="56" height="4" fill="#b4c7d1" opacity="0.58" />
+  </g>
+</svg>

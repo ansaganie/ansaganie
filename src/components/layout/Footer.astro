@@ -1,31 +1,44 @@
 ---
-import { getLocaleFromUrl, useTranslations } from '../../utils/i18n';
+import { getLocaleFromUrl, getLocalizedPath, useTranslations } from '../../utils/i18n';
 import { getCandidateProfile } from '../../utils/data';
 
 const locale = getLocaleFromUrl(Astro.url);
 const profile = getCandidateProfile(locale);
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
+
+const introPath = getLocalizedPath('/', locale);
+const summaryPath = getLocalizedPath('/summary', locale);
+const cvPath = getLocalizedPath('/cv', locale);
 ---
 
-<footer class="site-footer no-print w-full border-t border-border-hairline bg-surface-1 py-8 mt-auto text-xs text-content-tertiary transition-colors">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left tabular-nums">
+<footer class="site-footer no-print w-full border-t border-border-subtle bg-canvas py-8 mt-auto text-sm text-content-secondary">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
       <span>© {year} {t('site.name')}. {t('footer.rights')}</span>
       {profile.updatedAt && (
         <>
-          <span class="hidden sm:inline text-border-default" aria-hidden="true">•</span>
+          <span class="hidden sm:inline text-content-secondary" aria-hidden="true">·</span>
           <span>{t('footer.updated')}: {profile.updatedAt}</span>
         </>
       )}
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+      <a href={introPath} class="hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-border-focus">
+        {t('nav.intro')}
+      </a>
+      <a href={summaryPath} class="hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-border-focus">
+        {t('nav.summary')}
+      </a>
+      <a href={cvPath} class="hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-border-focus">
+        {t('nav.cv')}
+      </a>
       <a
         href="https://github.com/ansaganie"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center min-h-[32px] px-1 hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
         GitHub
       </a>
@@ -33,13 +46,13 @@ const year = new Date().getFullYear();
         href="https://linkedin.com/in/ansaganie"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center min-h-[32px] px-1 hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
         LinkedIn
       </a>
       <a
         href="#top"
-        class="inline-flex items-center gap-1 min-h-[32px] px-1 hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="inline-flex items-center gap-1 hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
         <span aria-hidden="true">↑</span>
         <span>{t('cta.backToTop')}</span>

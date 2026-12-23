@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SummaryContent from '../components/summary/SummaryContent.astro';
+import { getCandidateProfile } from '../utils/data';
+import { truncateDescription, useTranslations } from '../utils/i18n';
+
+const locale = 'en';
+const profile = getCandidateProfile(locale);
+const t = useTranslations(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${profile.name} — ${t('nav.summary')}`}
+  description={truncateDescription(profile.summary, 160)}
+>
+  <SummaryContent profile={profile} locale={locale} />
+</BaseLayout>

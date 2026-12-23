@@ -13,181 +13,172 @@ const pdfFilename = getPdfCvFilename(locale);
 const pdfHref = getPdfCvPath(locale);
 ---
 
-<div class="space-y-10 max-w-4xl mx-auto">
-  <!-- ATS & Screen Candidate Header -->
-  <header class="candidate-header border-b border-border-subtle pb-4 space-y-3">
-    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
-      <div>
-        <h1 class="candidate-name text-3xl sm:text-4xl font-semibold tracking-tight text-content-primary" itemprop="name">
+<div class="cv-page space-y-10">
+  <!-- Candidate Header -->
+  <header class="candidate-header border-b-2 border-content-primary pb-5 space-y-4">
+    <div class="cv-header-grid flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-1">
+        <h1 itemprop="name" class="candidate-name text-[clamp(2.5rem,6vw,3.75rem)] font-extrabold leading-[0.98] tracking-[var(--tracking-display)] text-content-primary">
           {profile.name}
         </h1>
-        <p class="role-title text-base sm:text-lg font-medium text-brand mt-0.5" itemprop="jobTitle">
+        <p class="sr-only no-print">{t('name.everyday')}</p>
+        <p class="role-title text-lg sm:text-xl font-medium text-brand pt-0.5" itemprop="jobTitle">
           {profile.title}
         </p>
       </div>
 
-      <!-- PDF Download Action (Hidden in Print) -->
       <a
         href={pdfHref}
         download={pdfFilename}
-        class="no-print self-start inline-flex items-center gap-2 min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-lg border border-border-control bg-surface-2 hover:bg-surface-3 hover:border-brand text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="no-print self-start sm:self-end inline-flex items-center gap-2 min-h-[42px] px-4 py-2 text-sm font-medium rounded-[2px] bg-brand hover:bg-brand-hover text-content-inverse transition-colors focus-visible:outline-2 focus-visible:outline-border-focus whitespace-nowrap"
       >
-        <svg class="w-4 h-4 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
         </svg>
         <span>{t('cta.downloadPdf')}</span>
       </a>
     </div>
 
-    <!-- Contact Info (Linearized for ATS Scrapers) -->
-    <address class="contact-info text-xs text-content-tertiary not-italic flex flex-col gap-y-1">
-      <div class="flex flex-wrap items-center">
+    <!-- Linearized contact info for ATS parsing -->
+    <address class="contact-info text-sm text-content-secondary not-italic flex flex-col gap-y-1 pt-1">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-0.5">
         <span itemprop="address">{profile.contact.location}</span>
-        {" "}<span class="contact-separator text-border-default mx-2.5 select-none" aria-hidden="true">|</span>{" "}
+        {' '}<span class="contact-separator hidden sm:inline text-border-strong mx-2.5 select-none" aria-hidden="true">|</span>{' '}
         <span class="whitespace-nowrap">
-          {t('contact.phone')} <a href={`tel:${profile.contact.phone.replaceAll(' ', '')}`} itemprop="telephone" class="text-content-secondary hover:text-brand">{profile.contact.phone}</a>
+          {t('contact.phone')} <a href={`tel:${profile.contact.phone.replaceAll(' ', '')}`} itemprop="telephone" class="text-content-primary hover:text-brand hover:underline tabular-nums">{profile.contact.phone}</a>
         </span>
-        {" "}<span class="contact-separator text-border-default mx-2.5 select-none" aria-hidden="true">|</span>{" "}
+        {' '}<span class="contact-separator hidden sm:inline text-border-strong mx-2.5 select-none" aria-hidden="true">|</span>{' '}
         <span class="whitespace-nowrap">
-          {t('contact.email')} <a href={`mailto:${profile.contact.email}`} itemprop="email" class="text-content-secondary hover:text-brand">{profile.contact.email}</a>
+          {t('contact.email')} <a href={`mailto:${profile.contact.email}`} itemprop="email" class="text-content-primary hover:text-brand hover:underline">{profile.contact.email}</a>
         </span>
-        {" "}<span class="contact-separator text-border-default mx-2.5 select-none" aria-hidden="true">|</span>{" "}
+        {' '}<span class="contact-separator hidden sm:inline text-border-strong mx-2.5 select-none" aria-hidden="true">|</span>{' '}
         <span class="whitespace-nowrap">
-          LinkedIn: <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" class="text-content-secondary hover:text-brand">linkedin.com/in/ansaganie</a>
+          LinkedIn: <a href={profile.contact.linkedin} target="_blank" rel="noopener noreferrer" class="text-content-primary hover:text-brand hover:underline">linkedin.com/in/ansaganie</a>
         </span>
       </div>
       <div class="contact-row-github w-full">
         <span class="whitespace-nowrap">
-          GitHub: <a href={profile.contact.github} target="_blank" rel="noopener noreferrer" class="text-content-secondary hover:text-brand">github.com/ansaganie</a>
+          GitHub: <a href={profile.contact.github} target="_blank" rel="noopener noreferrer" class="text-content-primary hover:text-brand hover:underline">github.com/ansaganie</a>
         </span>
       </div>
     </address>
   </header>
 
-  <!-- Professional Summary -->
-  <section class="resume-section space-y-2.5" aria-labelledby="summary-heading">
-    <h2 id="summary-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
+  <!-- Summary -->
+  <section class="resume-section space-y-4" aria-labelledby="summary-heading">
+    <h2 id="summary-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.summary')}
     </h2>
-    <p class="text-sm text-content-secondary leading-relaxed" itemprop="description">
+    <p class="text-base text-content-secondary leading-relaxed max-w-[68ch]" itemprop="description">
       {profile.summary}
     </p>
   </section>
 
-  <!-- Technical Skills (Categorized List, Zero Tables) -->
-  <section class="resume-section space-y-2.5" aria-labelledby="skills-heading">
-    <h2 id="skills-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
-      {t('cv.skills')}
-    </h2>
-    <ul class="skills-list space-y-1.5 text-sm text-content-secondary">
-      <li>
-        <strong class="font-medium text-content-primary">{t('cv.skillsPrimary')}</strong> {profile.skills.primary.join(', ')}
-      </li>
-      <li>
-        <strong class="font-medium text-content-primary">{t('cv.skillsFrontend')}</strong> {profile.skills.frontend.join(', ')}
-      </li>
-      <li>
-        <strong class="font-medium text-content-primary">{t('cv.skillsBackend')}</strong> {[...profile.skills.backend, ...profile.skills.cloudDevops].join(', ')}
-      </li>
-      <li>
-        <strong class="font-medium text-content-primary">{t('cv.skillsArchitecture')}</strong> {profile.skills.architecture.join(', ')}
-      </li>
-      <li>
-        <strong class="font-medium text-content-primary">{t('cv.skillsAi')}</strong> {profile.skills.ai.join('; ')}
-      </li>
-    </ul>
-  </section>
-
-  <!-- Work Experience Timeline -->
+  <!-- Work Experience (dates in own column on wide screens) -->
   <section class="resume-section space-y-5" aria-labelledby="experience-heading">
-    <h2 id="experience-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
+    <h2 id="experience-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.experience')}
     </h2>
 
     <div class="divide-y divide-border-subtle">
       {profile.experience.map((role) => (
-        <article class="experience-entry py-5 first:pt-0 last:pb-0 space-y-3" itemscope itemtype="https://schema.org/OrganizationRole">
-          <header class="entry-header flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <div>
-              <h3 class="text-base font-semibold text-content-primary" itemprop="roleName">
-                {role.roleTitle}
-              </h3>
-              <p class="company-context text-xs font-medium text-brand">
-                <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization">
-                  <span itemprop="name">{role.company}</span>
-                </span>
-                {role.client && <span class="text-content-tertiary font-normal"> · {role.client}</span>}
-                <span class="text-content-tertiary font-normal"> · {role.location}</span>
-              </p>
-            </div>
-            <p class="date-range text-xs font-mono tabular-nums text-content-tertiary shrink-0">
+        <article class="experience-entry cv-grid-entry py-6 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-2 md:gap-8" itemscope itemtype="https://schema.org/OrganizationRole">
+          <div class="cv-entry-aside space-y-1 md:pt-[3px]">
+            <p class="date-range text-sm font-medium tabular-nums text-content-primary">
               <time datetime={role.period.start} itemprop="startDate">{role.period.display}</time>
             </p>
-          </header>
+            <p class="cv-entry-loc text-sm text-content-secondary">{role.location}</p>
+            {role.client && (
+              <p class="cv-entry-client text-sm text-content-secondary hidden md:block">{role.client}</p>
+            )}
+          </div>
 
-          <div class="role-content space-y-2.5 text-sm text-content-secondary leading-relaxed">
-            <p class="role-overview text-content-secondary">
+          <div class="role-content space-y-2.5 min-w-0">
+            <header class="cv-entry-head space-y-0.5">
+              <div>
+                <h3 class="text-xl font-bold leading-tight text-content-primary" itemprop="roleName">
+                  {role.roleTitle}
+                </h3>
+                <p class="company-context text-sm font-medium text-brand">
+                  <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization">
+                    <span itemprop="name">{role.company}</span>
+                  </span>
+                  {role.client && <span class="cv-inline-client text-content-secondary font-normal md:hidden"> · {role.client}</span>}
+                  <span class="cv-inline-loc hidden text-content-secondary font-normal"> · {role.location}</span>
+                </p>
+              </div>
+            </header>
+
+            <p class="role-overview text-base text-content-secondary leading-relaxed max-w-[68ch]">
               {role.summary}
             </p>
-            <ul class="achievement-bullets space-y-1.5 list-disc pl-4 text-sm text-content-secondary">
+
+            <ul class="achievement-bullets space-y-1.5 list-disc pl-5 text-base text-content-secondary leading-relaxed max-w-[68ch]">
               {role.achievements.map((ach) => (
                 <li>{ach}</li>
               ))}
             </ul>
-            <div class="role-tech flex flex-wrap gap-1.5 pt-1">
-              {role.technologies.map((tech) => (
-                <span class="text-xs px-2 py-0.5 rounded bg-surface-2 text-content-tertiary">
-                  {tech}
-                </span>
-              ))}
-            </div>
+
+            <p class="role-tech text-sm text-content-secondary pt-0.5 leading-relaxed max-w-[68ch]">
+              {role.technologies.join(', ')}
+            </p>
           </div>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- Honors & Corporate Awards -->
-  <section class="resume-section space-y-3" aria-labelledby="honors-heading">
-    <h2 id="honors-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
-      {t('cv.honors')}
+  <!-- Technical Skills -->
+  <section class="resume-section space-y-4" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
+      {t('cv.skills')}
     </h2>
-    <ul class="honors-list divide-y divide-border-subtle text-sm text-content-secondary">
-      {profile.honors.map((honor) => (
-        <li class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-          <div>
-            <strong class="text-content-primary font-medium">{honor.title}</strong>
-            <span class="text-content-tertiary text-xs"> ({honor.organization})</span>
-            <p class="text-content-secondary text-xs mt-0.5">{honor.citation}</p>
-          </div>
-          <span class="font-mono tabular-nums text-xs text-content-tertiary shrink-0">{honor.year}</span>
-        </li>
-      ))}
-    </ul>
+    <dl class="skills-list divide-y divide-border-subtle text-base">
+      <div class="cv-skill-row py-2.5 first:pt-0 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+        <dt class="font-semibold text-content-primary">{t('cv.skillsPrimary')}</dt>
+        <dd class="text-content-secondary leading-relaxed max-w-[68ch]">{profile.skills.primary.join(', ')}</dd>
+      </div>
+      <div class="cv-skill-row py-2.5 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+        <dt class="font-semibold text-content-primary">{t('cv.skillsFrontend')}</dt>
+        <dd class="text-content-secondary leading-relaxed max-w-[68ch]">{profile.skills.frontend.join(', ')}</dd>
+      </div>
+      <div class="cv-skill-row py-2.5 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+        <dt class="font-semibold text-content-primary">{t('cv.skillsBackend')}</dt>
+        <dd class="text-content-secondary leading-relaxed max-w-[68ch]">{[...profile.skills.backend, ...profile.skills.cloudDevops].join(', ')}</dd>
+      </div>
+      <div class="cv-skill-row py-2.5 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+        <dt class="font-semibold text-content-primary">{t('cv.skillsArchitecture')}</dt>
+        <dd class="text-content-secondary leading-relaxed max-w-[68ch]">{profile.skills.architecture.join(', ')}</dd>
+      </div>
+      <div class="cv-skill-row py-2.5 last:pb-0 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+        <dt class="font-semibold text-content-primary">{t('cv.skillsAi')}</dt>
+        <dd class="text-content-secondary leading-relaxed max-w-[68ch]">{profile.skills.ai.join('; ')}</dd>
+      </div>
+    </dl>
   </section>
 
-  <!-- Industry Certifications -->
-  <section class="resume-section space-y-3" aria-labelledby="certs-heading">
-    <h2 id="certs-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
+  <!-- Certifications -->
+  <section id="certifications" class="resume-section space-y-4" aria-labelledby="certs-heading">
+    <h2 id="certs-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.certs')}
     </h2>
-    <ul class="certs-list divide-y divide-border-subtle text-sm text-content-secondary">
+    <ul class="certs-list cv-record-list divide-y divide-border-subtle text-sm">
       {profile.certifications.map((cert) => (
-        <li class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-          <div>
-            <strong class="text-content-primary font-medium">{cert.title}</strong>
-            <span class="text-content-tertiary text-xs"> · {cert.issuer}</span>
-            {cert.credentialId && (
-              <span class="font-mono tabular-nums text-xs text-content-tertiary block mt-0.5">ID: {cert.credentialId}</span>
-            )}
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span class="font-mono tabular-nums text-xs text-content-tertiary">{cert.issueDate}</span>
+        <li class="cv-record-row py-3 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+          <span class="cv-record-aside date-range text-sm tabular-nums text-content-secondary">{cert.issueDate}</span>
+          <div class="cv-record-body flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <div>
+              <strong class="text-content-primary font-semibold text-sm sm:text-base">{cert.title}</strong>
+              <span class="text-content-secondary"> · {cert.issuer}</span>
+              {cert.credentialId && (
+                <span class="text-xs text-content-secondary tabular-nums block mt-0.5">ID: {cert.credentialId}</span>
+              )}
+            </div>
             <a
               href={cert.verificationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-0.5 py-1 text-brand hover:underline font-mono text-xs"
+              class="inline-flex items-center gap-0.5 text-brand hover:underline text-sm font-medium shrink-0 print-url"
             >
               <span>{t('cv.verify')}</span>
               <span aria-hidden="true">↗</span>
@@ -198,42 +189,61 @@ const pdfHref = getPdfCvPath(locale);
     </ul>
   </section>
 
+  <!-- Honors -->
+  <section class="resume-section space-y-4" aria-labelledby="honors-heading">
+    <h2 id="honors-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
+      {t('cv.honors')}
+    </h2>
+    <ul class="honors-list cv-record-list divide-y divide-border-subtle text-sm">
+      {profile.honors.map((honor) => (
+        <li class="cv-record-row py-3 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline">
+          <span class="cv-record-aside date-range text-sm tabular-nums text-content-secondary">{honor.year}</span>
+          <div class="cv-record-body space-y-0.5">
+            <p>
+              <strong class="text-content-primary font-semibold text-sm sm:text-base">{honor.title}</strong>
+              <span class="text-content-secondary"> ({honor.organization})</span>
+            </p>
+            <p class="text-content-secondary text-sm leading-relaxed max-w-[68ch]">{honor.citation}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <!-- Education -->
-  <section class="resume-section space-y-3" aria-labelledby="education-heading">
-    <h2 id="education-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
+  <section class="resume-section space-y-4" aria-labelledby="education-heading">
+    <h2 id="education-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.education')}
     </h2>
     <div class="divide-y divide-border-subtle">
       {profile.education.map((edu) => (
-        <article class="education-entry py-3 first:pt-0 last:pb-0 space-y-1" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
-          <header class="entry-header flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-            <div>
-              <h3 class="text-sm font-semibold text-content-primary" itemprop="credentialCategory">
-                {edu.degree} · {edu.field}
-              </h3>
-              <p class="text-xs text-brand font-medium" itemprop="recognizedBy">
-                {edu.institution} <span class="text-content-tertiary font-normal">· {edu.location}</span>
-              </p>
-            </div>
-            <p class="text-xs font-mono tabular-nums text-content-tertiary shrink-0">
-              {edu.period}
+        <article class="education-entry cv-record-row py-3 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-[180px_minmax(0,1fr)] gap-1 md:gap-8 items-baseline" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
+          <p class="cv-record-aside date-range text-sm tabular-nums text-content-secondary">
+            {edu.period}
+          </p>
+          <div class="cv-record-body space-y-0.5">
+            <h3 class="text-base font-bold text-content-primary" itemprop="credentialCategory">
+              {edu.degree} · {edu.field}
+            </h3>
+            <p class="text-sm text-brand font-medium" itemprop="recognizedBy">
+              {edu.institution} <span class="text-content-secondary font-normal">· {edu.location}</span>
             </p>
-          </header>
+          </div>
         </article>
       ))}
     </div>
   </section>
 
   <!-- Languages -->
-  <section class="resume-section space-y-2.5" aria-labelledby="languages-heading">
-    <h2 id="languages-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
+  <section class="resume-section space-y-4" aria-labelledby="languages-heading">
+    <h2 id="languages-heading" class="text-2xl sm:text-[1.75rem] font-bold leading-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.languages')}
     </h2>
-    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-content-secondary">
+    <div class="cv-languages-grid grid grid-cols-1 sm:grid-cols-3 gap-5">
       {profile.languages.map((lang) => (
-        <div class="flex items-center gap-1.5">
-          <strong class="font-medium text-content-primary">{lang.language}:</strong>
-          <span class="text-content-tertiary">{lang.proficiency}</span>
+        <div class="space-y-0.5">
+          <p class="font-semibold text-content-primary text-sm sm:text-base">{lang.language}</p>
+          <p class="text-sm text-content-secondary">{lang.proficiency}</p>
         </div>
       ))}
     </div>

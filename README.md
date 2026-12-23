@@ -1,4 +1,4 @@
-# Ansagan Islamgaliev
+# Angsagan Islyamgaliyev
 
 **Senior Full-Stack Developer** at Tengizchevroil / Chevron · Astana, Kazakhstan
 
@@ -28,8 +28,6 @@ Website: <https://ansaganie.dev> (English, Russian, Kazakh; downloadable PDF CV)
 | Security Incident Management System | Brings incident reporting and handling together, with a mobile app for staff on site. Teams update, escalate and close incidents, and discuss them by text, audio, photo and video. |
 | Operating Limits and Integrity Alerts | Checks equipment readings against safe limits and alerts engineers by email and in Salesforce. |
 | Production Economics and Capacity Planning Tools | Compares development options and helps match well output to facility capacity, so neither sits idle. |
-
-Project names are changed for confidentiality.
 
 ## Tech stack
 

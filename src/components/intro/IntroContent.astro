@@ -1,0 +1,649 @@
+---
+import type { CandidateProfile, ProjectItem } from '../../schemas/cv';
+import { getLocalizedPath, useTranslations, type Locale } from '../../utils/i18n';
+import LanguageSwitcher from '../layout/LanguageSwitcher.astro';
+import SyrmaqBand from '../common/SyrmaqBand.astro';
+import PanoramaScene from './scenes/PanoramaScene.astro';
+import PanoramaMobile from './scenes/PanoramaMobile.astro';
+import LayerInterface from './scenes/LayerInterface.astro';
+import LayerServices from './scenes/LayerServices.astro';
+import LayerData from './scenes/LayerData.astro';
+import LayerCloud from './scenes/LayerCloud.astro';
+import LayerAgents from './scenes/LayerAgents.astro';
+import TechList from './TechList.astro';
+import './intro.css';
+
+interface Props {
+  profile: CandidateProfile;
+  locale: Locale;
+}
+
+const { profile, locale } = Astro.props;
+const t = useTranslations(locale);
+
+const summaryHref = getLocalizedPath('/summary', locale);
+const cvHref = getLocalizedPath('/cv', locale);
+const projectsRedirectHref = `${summaryHref}#projects`;
+
+const projectById = (id: string): ProjectItem | undefined =>
+  profile.projects.find((p) => p.id === id);
+
+const formatProject = (project: ProjectItem | undefined) => {
+  if (!project) return null;
+  return { title: project.title, detail: project.impact || project.summary };
+};
+
+const uiProj = formatProject(projectById('project-turnaround'));
+const srvProj = formatProject(projectById('project-security'));
+const dataProj = formatProject(projectById('project-lifting'));
+const cloudProj = formatProject(projectById('project-economics'));
+
+const featuredCert = profile.certifications.find((c) => c.featured);
+// The first skill and MCP are already named next to their logos.
+const otherAiSkills = profile.skills.ai.slice(1).filter((skill) => skill !== 'MCP').join(', ');
+
+const stops = [
+  { id: 'semey', label: t('intro.semey.title'), isPano: true },
+  { id: 'steppe', label: t('intro.steppe.title'), isPano: true },
+  { id: 'almaty', label: t('intro.almaty.title'), isPano: true },
+  { id: 'astana', label: t('intro.astana.title'), isPano: true },
+  { id: 'interface', label: t('intro.layer.interface'), isPano: false },
+  { id: 'services', label: t('intro.layer.services'), isPano: false },
+  { id: 'data', label: t('intro.layer.data'), isPano: false },
+  { id: 'cloud', label: t('intro.layer.cloud'), isPano: false },
+  { id: 'agents', label: t('intro.layer.agents'), isPano: false },
+];
+
+const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} — ${t('intro.almaty.title')} — ${t('intro.astana.title')}`;
+---
+
+<div class="intro-main" data-projects-redirect={projectsRedirectHref}>
+  <!-- Header over sky; turns solid once scrolled past the panorama -->
+  <header class="intro-header" id="intro-header">
+    <a class="intro-brand" href="#top" aria-label={profile.name}>
+      <!-- A shanyraq (the crown of a yurt: three slats crossing three) between code brackets.
+           Nothing may stick out past its rim, or it reads as a ship's wheel. -->
+      <svg
+        class="intro-brand-mark"
+        viewBox="0 0 56 32"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path stroke-width="2.8" d="M7 7.5 2 16l5 8.5M49 7.5 54 16l-5 8.5" />
+        <circle cx="28" cy="16" r="13.2" stroke-width="3" />
+        <path
+          stroke-width="1.4"
+          transform="rotate(45 28 16)"
+          d="M24.6 3.2v25.6M28 2.8v26.4M31.4 3.2v25.6M15.2 12.6h25.6M14.8 16h26.4M15.2 19.4h25.6"
+        />
+      </svg>
+      <span class="intro-brand-name">{profile.name}</span>
+    </a>
+
+    <nav class="intro-nav" aria-label={t('a11y.mainNav')}>
+      <div class="intro-nav-links">
+        <a href={summaryHref}>{t('nav.summary')}</a>
+        <a href={cvHref}>{t('nav.cv')}</a>
+      </div>
+      <LanguageSwitcher path="/" />
+    </nav>
+  </header>
+
+  <!-- Minimal borderless desktop-only stops list -->
+  <nav class="intro-stops" aria-label={t('intro.stops')}>
+    <ul>
+      {stops.map((stop, idx) => (
+        <li>
+          <a
+            href={`#${stop.id}`}
+            class:list={['stop-link', idx === 0 && 'is-active']}
+            aria-current={idx === 0 ? 'location' : undefined}
+            data-pano-stop={stop.isPano ? stop.id : undefined}
+          >
+            <span class="stop-label">{stop.label}</span>
+            <span class="stop-dot" aria-hidden="true"></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <main id="main" tabindex="-1" class="focus:outline-none">
+  <!-- Single unified panorama markup: sticky vertical travel with JS + motion, native horizontal scroll otherwise -->
+  <section class="panorama-scroll" id="panorama" aria-label={panoAriaLabel}>
+    <div id="semey" class="pano-anchor" aria-hidden="true"></div>
+    <div id="steppe" class="pano-anchor" aria-hidden="true"></div>
+    <div id="almaty" class="pano-anchor" aria-hidden="true"></div>
+    <div id="astana" class="pano-anchor" aria-hidden="true"></div>
+
+    <div
+      class="panorama-stage"
+      id="panorama-stage"
+      role="region"
+      aria-label={panoAriaLabel}
+      tabindex="0"
+    >
+      <div class="pano-track" id="pano-track">
+        <PanoramaScene />
+        <PanoramaMobile />
+
+        <div class="pano-copy-layer">
+          <div class="pano-place pano-place--semey" data-pano-place="semey">
+            <div class="hero-copy">
+              <h1 class="hero-name">{profile.name}</h1>
+              <p class="sr-only no-print">{t('name.everyday')}</p>
+              <p class="hero-title">{profile.title}</p>
+              {profile.contact.availability && (
+                <p class="hero-availability">{profile.contact.availability}</p>
+              )}
+              <div class="hero-actions">
+                <a class="intro-btn intro-btn--primary" href={summaryHref}>{t('nav.summary')}</a>
+                <a class="intro-btn intro-btn--secondary" href={cvHref}>{t('nav.cv')}</a>
+              </div>
+            </div>
+
+            <div class="place-copy place-copy--semey">
+              <h2>{t('intro.semey.title')}</h2>
+              <p>{t('intro.semey.text')}</p>
+            </div>
+          </div>
+
+          <div class="pano-place pano-place--steppe" data-pano-place="steppe">
+            <div class="place-copy place-copy--steppe">
+              <h2>{t('intro.steppe.title')}</h2>
+              <p>{t('intro.steppe.text')}</p>
+            </div>
+          </div>
+
+          <div class="pano-place pano-place--almaty" data-pano-place="almaty">
+            <div class="place-copy place-copy--almaty">
+              <h2>{t('intro.almaty.title')}</h2>
+              <p>{t('intro.almaty.text')}</p>
+            </div>
+          </div>
+
+          <div class="pano-place pano-place--astana" data-pano-place="astana">
+            <div class="place-copy place-copy--astana">
+              <h2>{t('intro.astana.title')}</h2>
+              <p>{t('intro.astana.text')}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Underground cutaway using the single shared SyrmaqBand with distinct colors & alternating flip -->
+  <div class="cutaway">
+    <SyrmaqBand
+      id="intro-band-embankment"
+      responsive
+      field="#103242"
+      horn="#f1e6cf"
+      accent="#a93a2b"
+      trim="#d99e2b"
+    />
+
+    <!-- Layer 1: Interface -->
+    <section id="interface" class="layer layer--interface" data-stop="interface">
+      <div class="layer-inner">
+        <div class="layer-copy">
+          <h2>{t('intro.layer.interface')}</h2>
+          <TechList
+            items={[
+              { icon: 'react', name: 'React, React Native' },
+              { icon: 'typescript', name: 'TypeScript' },
+              { icon: 'angular', name: 'Angular' },
+              { icon: 'vue', name: 'Vue.js' },
+              { icon: 'next', name: 'Next.js' },
+            ]}
+          />
+          {uiProj && (
+            <p class="layer-project">
+              <strong>{uiProj.title}</strong>
+              <span>{uiProj.detail}</span>
+            </p>
+          )}
+        </div>
+        <div class="layer-art" data-layer-parallax="0.05">
+          <LayerInterface />
+        </div>
+      </div>
+    </section>
+
+    <SyrmaqBand
+      id="intro-band-ui-srv"
+      responsive
+      flip
+      field="#32231b"
+      horn="#ecc15f"
+      accent="#0f5c7a"
+      trim="#d99e2b"
+    />
+
+    <!-- Layer 2: Services and APIs -->
+    <section id="services" class="layer layer--services" data-stop="services">
+      <div class="layer-inner">
+        <div class="layer-copy">
+          <h2>{t('intro.layer.services')}</h2>
+          <TechList
+            items={[
+              { icon: 'csharp', name: 'C#' },
+              { icon: 'dotnet', name: '.NET 8, .NET 10' },
+            ]}
+            more="ASP.NET Core, EF Core, SignalR"
+          />
+          {srvProj && (
+            <p class="layer-project">
+              <strong>{srvProj.title}</strong>
+              <span>{srvProj.detail}</span>
+            </p>
+          )}
+        </div>
+        <div class="layer-art" data-layer-parallax="0.05">
+          <LayerServices />
+        </div>
+      </div>
+    </section>
+
+    <SyrmaqBand
+      id="intro-band-srv-data"
+      responsive
+      field="#132e38"
+      horn="#6cc0de"
+      accent="#a93a2b"
+      trim="#ecc15f"
+    />
+
+    <!-- Layer 3: Data and queues -->
+    <section id="data" class="layer layer--data" data-stop="data">
+      <div class="layer-inner">
+        <div class="layer-copy">
+          <h2>{t('intro.layer.data')}</h2>
+          <TechList
+            items={[
+              { icon: 'sqlserver', name: 'SQL Server' },
+              { icon: 'azure', name: 'Azure Service Bus, Logic Apps, Synapse' },
+            ]}
+            more="IndexedDB"
+          />
+          {dataProj && (
+            <p class="layer-project">
+              <strong>{dataProj.title}</strong>
+              <span>{dataProj.detail}</span>
+            </p>
+          )}
+        </div>
+        <div class="layer-art" data-layer-parallax="0.05">
+          <LayerData />
+        </div>
+      </div>
+    </section>
+
+    <SyrmaqBand
+      id="intro-band-data-cloud"
+      responsive
+      flip
+      field="#2a221f"
+      horn="#f1e6cf"
+      accent="#1c5f78"
+      trim="#d99e2b"
+    />
+
+    <!-- Layer 4: Cloud and CI/CD -->
+    <section id="cloud" class="layer layer--cloud" data-stop="cloud">
+      <div class="layer-inner">
+        <div class="layer-copy">
+          <h2>{t('intro.layer.cloud')}</h2>
+          <TechList
+            items={[
+              { icon: 'azure', name: 'Microsoft Azure' },
+              { icon: 'azuredevops', name: 'Azure DevOps' },
+              { icon: 'docker', name: 'Docker' },
+              { icon: 'sonarqube', name: 'SonarQube' },
+            ]}
+          />
+          {cloudProj && (
+            <p class="layer-project">
+              <strong>{cloudProj.title}</strong>
+              <span>{cloudProj.detail}</span>
+            </p>
+          )}
+        </div>
+        <div class="layer-art" data-layer-parallax="0.05">
+          <LayerCloud />
+        </div>
+      </div>
+    </section>
+
+    <SyrmaqBand
+      id="intro-band-cloud-agents"
+      responsive
+      field="#0e1f2a"
+      horn="#ecc15f"
+      accent="#a93a2b"
+      trim="#d99e2b"
+    />
+
+    <!-- Layer 5: AI agents -->
+    <section id="agents" class="layer layer--agents" data-stop="agents">
+      <div class="layer-inner">
+        <div class="layer-copy">
+          <h2>{t('intro.layer.agents')}</h2>
+          <TechList
+            items={[
+              { icon: 'claudecode', name: 'Claude Code' },
+              { icon: 'copilot', name: 'GitHub Copilot' },
+              { icon: 'antigravity', name: 'Google Antigravity' },
+              { icon: 'mcp', name: 'MCP' },
+            ]}
+            more={otherAiSkills}
+          />
+          {featuredCert && (
+            <p class="layer-cert">
+              <a href={featuredCert.verificationUrl} target="_blank" rel="noopener noreferrer">
+                {featuredCert.title}
+              </a>
+              {' '}({featuredCert.issuer}, {featuredCert.issueDate})
+            </p>
+          )}
+        </div>
+        <div class="layer-art" data-layer-parallax="0.04">
+          <LayerAgents />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact -->
+  <SyrmaqBand
+    id="intro-band-closing"
+    responsive
+    flip
+    field="#0d2331"
+    horn="#b4d5e3"
+    accent="#a93a2b"
+    trim="#d99e2b"
+  />
+
+  <section class="intro-end" aria-labelledby="intro-contact-heading">
+    <div class="intro-end-inner">
+      <div class="intro-end-text">
+        <h2 id="intro-contact-heading">{t('contact.title')}</h2>
+        <p class="intro-end-email">
+          <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+        </p>
+      </div>
+      <div class="intro-end-actions">
+        <a class="intro-btn intro-btn--primary" href={summaryHref}>{t('nav.summary')}</a>
+        <a class="intro-btn intro-btn--secondary" href={cvHref}>{t('nav.cv')}</a>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.intro-main');
+  if (root && window.location.hash === '#projects') {
+    const target = root.dataset.projectsRedirect;
+    if (target) {
+      window.location.replace(target);
+    }
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.getElementById('intro-header');
+  const pano = document.getElementById('panorama');
+  const stage = document.getElementById('panorama-stage');
+  const track = document.getElementById('pano-track');
+  const stopLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.stop-link'));
+  const layerSections = Array.from(document.querySelectorAll<HTMLElement>('[data-stop]'));
+  const layerArt = Array.from(document.querySelectorAll<HTMLElement>('[data-layer-parallax]')).map((el) => ({
+    el,
+    host: el.closest<HTMLElement>('.layer'),
+    speed: parseFloat(el.dataset.layerParallax || '0') || 0,
+  }));
+
+  function setActiveStop(id: string) {
+    for (const link of stopLinks) {
+      const match = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', match);
+      if (match) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  if (pano && stage && track) {
+    const places = Array.from(track.querySelectorAll<HTMLElement>('[data-pano-place]')).map((el) => ({
+      id: el.dataset.panoPlace || '',
+      el,
+      progress: 0,
+    }));
+
+    const measurePlaces = (maxPan: number) => {
+      const origin = places[0]?.el.offsetLeft ?? 0;
+      const denom = Math.max(1, maxPan);
+      places.forEach((pl, i) => {
+        if (i === 0) pl.progress = 0;
+        else if (i === places.length - 1) pl.progress = 1;
+        else pl.progress = Math.max(0, Math.min(1, (pl.el.offsetLeft - origin) / denom));
+        // The browser's own jump to #place must land on the measured spot.
+        const anchor = document.getElementById(pl.id);
+        if (anchor) anchor.style.top = `calc((100% - 100svh) * ${pl.progress})`;
+      });
+    };
+
+    const findPlace = (id: string) => places.find((pl) => pl.id === id);
+    // On reload and Back the browser restores the scroll position itself.
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const restoresScroll = navigation?.type === 'reload' || navigation?.type === 'back_forward';
+    // Keyboard focus only: moving the page on a mouse press would slide the link away before the click lands.
+    const keyboardFocusedPlace = (e: FocusEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.matches(':focus-visible')) return undefined;
+      return findPlace(target.closest<HTMLElement>('[data-pano-place]')?.dataset.panoPlace || '');
+    };
+    const nearestPlace = (p: number) =>
+      places.reduce((best, pl) =>
+        Math.abs(pl.progress - p) < Math.abs(best.progress - p) ? pl : best
+      );
+
+    const updateHeader = () => {
+      if (header) header.classList.toggle('is-scrolled', pano.getBoundingClientRect().bottom <= 72);
+    };
+
+    if (reducedMotion) {
+      const measureStatic = () => measurePlaces(Math.max(0, stage.scrollWidth - stage.clientWidth));
+
+      const scrollStageTo = (progress: number, instant = false) => {
+        const maxLeft = Math.max(0, stage.scrollWidth - stage.clientWidth);
+        stage.scrollTo({ left: maxLeft * progress, behavior: instant ? 'instant' : 'smooth' });
+      };
+
+      const syncStaticHash = () => {
+        const pl = findPlace(window.location.hash.slice(1));
+        if (!pl) return;
+        measureStatic();
+        scrollStageTo(pl.progress, true);
+        setActiveStop(pl.id);
+      };
+
+      for (const link of stopLinks) {
+        const id = link.dataset.panoStop;
+        if (!id) continue;
+        link.addEventListener('click', (e) => {
+          const pl = findPlace(id);
+          if (!pl) return;
+          e.preventDefault();
+          measureStatic();
+          history.pushState(null, '', `#${id}`);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          scrollStageTo(pl.progress);
+          setActiveStop(id);
+        });
+      }
+
+      track.addEventListener('focusin', (e) => {
+        const pl = keyboardFocusedPlace(e);
+        if (!pl) return;
+        measureStatic();
+        scrollStageTo(pl.progress, true);
+      });
+
+      stage.addEventListener('scroll', () => {
+        const maxLeft = Math.max(1, stage.scrollWidth - stage.clientWidth);
+        if (pano.getBoundingClientRect().bottom > window.innerHeight * 0.35) {
+          setActiveStop(nearestPlace(stage.scrollLeft / maxLeft).id);
+        }
+      }, { passive: true });
+
+      window.addEventListener('hashchange', syncStaticHash);
+      window.addEventListener('resize', measureStatic, { passive: true });
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      measureStatic();
+      if (!restoresScroll) syncStaticHash();
+      updateHeader();
+    } else {
+      const farLayers = Array.from(track.querySelectorAll<SVGGElement>('.pano-layer-far'));
+      const midLayers = Array.from(track.querySelectorAll<SVGGElement>('.pano-layer-mid'));
+      const trainDesk = track.querySelector<SVGGElement>('.pano-train-group');
+      const trainMob = track.querySelector<SVGGElement>('.pano-train-group-m');
+
+      // Same condition as the phone artwork in intro.css.
+      const phoneArt = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
+
+      let rafId: number | null = null;
+      let hidden = document.hidden;
+      let maxScroll = 1;
+      let maxPanX = 0;
+
+      const measure = () => {
+        // The stage is 100svh, so this stays put when a phone's address bar hides or shows.
+        maxScroll = Math.max(1, pano.offsetHeight - stage.offsetHeight);
+        maxPanX = Math.max(0, track.offsetWidth - window.innerWidth);
+        measurePlaces(maxPanX);
+      };
+
+      const getProgress = () => {
+        const rect = pano.getBoundingClientRect();
+        return Math.max(0, Math.min(1, -rect.top / maxScroll));
+      };
+
+      const render = () => {
+        rafId = null;
+        if (hidden) return;
+
+        const p = getProgress();
+        track.style.transform = `translate3d(${(-p * maxPanX).toFixed(1)}px, 0, 0)`;
+
+        const isMobile = phoneArt.matches;
+        const scaleToSvg = (isMobile ? 2296 : 6000) / Math.max(1, track.offsetWidth);
+        const farLag = (p * maxPanX * 0.24 * scaleToSvg).toFixed(1);
+        const midLag = (p * maxPanX * 0.12 * scaleToSvg).toFixed(1);
+
+        for (const el of farLayers) el.style.transform = `translate3d(${farLag}px, 0, 0)`;
+        for (const el of midLayers) el.style.transform = `translate3d(${midLag}px, 0, 0)`;
+
+        if (trainDesk) trainDesk.style.transform = `translate3d(${(p * 3400).toFixed(1)}px, 0, 0)`;
+        // On phones the train runs ahead and waits at the station, or it would leave the narrow screen before Almaty.
+        if (trainMob) trainMob.style.transform = `translate3d(${Math.min(p * 1700, 1340).toFixed(1)}px, 0, 0)`;
+
+        updateHeader();
+
+        if (pano.getBoundingClientRect().bottom > window.innerHeight * 0.35 && places.length) {
+          setActiveStop(nearestPlace(p).id);
+        }
+
+        const vh = window.innerHeight || 900;
+        for (const item of layerArt) {
+          if (!item.host) continue;
+          const rect = item.host.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) continue;
+          const delta = vh * 0.5 - (rect.top + rect.height * 0.5);
+          item.el.style.transform = `translate3d(0, ${Math.max(-28, Math.min(28, delta * item.speed)).toFixed(1)}px, 0)`;
+        }
+      };
+
+      const schedule = () => {
+        if (hidden || rafId !== null) return;
+        rafId = window.requestAnimationFrame(render);
+      };
+
+      const scrollToPanoProgress = (progress: number, instant = false) => {
+        measure();
+        const targetY = pano.getBoundingClientRect().top + window.scrollY + progress * maxScroll;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: instant ? 'instant' : 'smooth' });
+      };
+
+      for (const link of stopLinks) {
+        const id = link.dataset.panoStop;
+        if (!id) continue;
+        link.addEventListener('click', (e) => {
+          const pl = findPlace(id);
+          if (!pl) return;
+          e.preventDefault();
+          measure();
+          history.pushState(null, '', `#${id}`);
+          scrollToPanoProgress(pl.progress);
+        });
+      }
+
+      track.addEventListener('focusin', (e) => {
+        const pl = keyboardFocusedPlace(e);
+        if (!pl) return;
+        measure();
+        scrollToPanoProgress(pl.progress, true);
+      });
+
+      const syncHash = () => {
+        const pl = findPlace(window.location.hash.slice(1));
+        if (!pl) return;
+        measure();
+        scrollToPanoProgress(pl.progress, true);
+      };
+
+      window.addEventListener('hashchange', syncHash);
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', () => {
+        const p = getProgress();
+        measure();
+        schedule();
+        if (p > 0 && p < 1) {
+          const nextY = pano.getBoundingClientRect().top + window.scrollY + p * maxScroll;
+          if (Math.abs(window.scrollY - nextY) > 4) window.scrollTo({ top: nextY, behavior: 'instant' });
+        }
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        hidden = document.hidden;
+        document.documentElement.classList.toggle('intro-tab-hidden', hidden);
+        if (!hidden) schedule();
+      });
+
+      measure();
+      if (!restoresScroll) syncHash();
+      render();
+    }
+  }
+
+  if ('IntersectionObserver' in window && layerSections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        let best: IntersectionObserverEntry | null = null;
+        for (const entry of entries) {
+          if (entry.isIntersecting && (!best || entry.intersectionRatio > best.intersectionRatio)) {
+            best = entry;
+          }
+        }
+        if (best) setActiveStop((best.target as HTMLElement).id);
+      },
+      { rootMargin: '-28% 0px -44% 0px', threshold: [0, 0.25, 0.5] }
+    );
+    for (const s of layerSections) observer.observe(s);
+  }
+</script>

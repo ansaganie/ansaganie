@@ -26,21 +26,16 @@ export default {
           primary: 'var(--color-text-primary)',
           secondary: 'var(--color-text-secondary)',
           tertiary: 'var(--color-text-tertiary)',
-          muted: 'var(--color-text-muted)',
           inverse: 'var(--color-text-inverse)',
         },
         brand: {
           DEFAULT: 'var(--color-accent-brand)',
+          hover: 'var(--color-accent-brand-hover)',
           bg: 'var(--color-accent-brand-bg)',
         },
-        status: {
-          success: 'var(--color-status-success)',
-          'success-bg': 'var(--color-status-success-bg)',
-          warning: 'var(--color-status-warning)',
-          'warning-bg': 'var(--color-status-warning-bg)',
-          danger: 'var(--color-status-danger)',
-          'danger-bg': 'var(--color-status-danger-bg)',
-          info: 'var(--color-status-info)',
+        accent: {
+          red: 'var(--color-accent-red)',
+          gold: 'var(--color-accent-gold)',
         },
       },
       // Tailwind 3 font-size / line-height pairs. Tailwind 4 switched to unitless
@@ -58,9 +53,8 @@ export default {
         '5xl': ['3rem', { lineHeight: '1' }],
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-        serif: ['Georgia', 'serif'],
+        display: ['var(--font-display)'],
+        sans: ['"Golos Text"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
     },
   },

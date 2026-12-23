@@ -6,55 +6,59 @@
    beat every utility. */
 
 /* ==========================================================================
-   DESIGN TOKENS & SURFACE ELEVATION (WCAG 2.1 AAA / AA CERTIFIED)
+   DESIGN TOKENS
+   Light: #ffffff page, #eef5f8 soft surface, #0f2a3a ink, #3d5665 secondary,
+          #c9d9e1 line, #0b6487 primary/link, #a93a2b felt red, #d99e2b gold.
+   Dark:  #0d2331 page, #143142 surface, #f3f7f8 ink, #b4c7d1 secondary,
+          #2b4a5c line, #6cc0de primary/link, #e07f6c red, #ecc15f gold.
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
   /* Surfaces & Canvas */
-  --color-bg-canvas: #f8fafc;
-  --color-surface-1: #ffffff;
-  --color-surface-2: #f1f5f9;
-  --color-surface-3: #e2e8f0;
-  --color-surface-inset: #eef2f6;
-  --color-surface-overlay: rgba(15, 23, 42, 0.4);
+  --color-bg-canvas: #ffffff;
+  --color-surface-1: #eef5f8;
+  --color-surface-2: #e3eef3;
+  --color-surface-3: #d5e4ec;
+  --color-surface-inset: #eef5f8;
+  --color-surface-overlay: rgba(15, 42, 58, 0.45);
 
   /* Hairlines & Borders */
-  --color-border-hairline: #f1f5f9;
-  --color-border-subtle: #e2e8f0;
-  --color-border-default: #cbd5e1;
-  --color-border-strong: #94a3b8;
-  --color-border-control: #718096;
-  --color-border-focus: #0284c7;
+  --color-border-hairline: #dce7ed;
+  --color-border-subtle: #c9d9e1;
+  --color-border-default: #c9d9e1;
+  --color-border-strong: #7b98a8;
+  --color-border-control: #5d7b8c;
+  --color-border-focus: #0b6487;
 
   /* Typography */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-tertiary: #607086;
-  --color-text-muted: #94a3b8;
-  --color-text-inverse: #f8fafc;
+  --color-text-primary: #0f2a3a;
+  --color-text-secondary: #3d5665;
+  --color-text-tertiary: #3d5665;
+  --color-text-inverse: #ffffff;
 
-  /* Accents */
-  --color-accent-brand: #0369a1;
-  --color-accent-brand-bg: rgba(2, 132, 199, 0.07);
+  /* Accents (gold is never used as text on white) */
+  --color-accent-brand: #0b6487;
+  --color-accent-brand-hover: #084d69;
+  --color-accent-brand-bg: rgba(11, 100, 135, 0.08);
+  --color-accent-red: #a93a2b;
+  --color-accent-gold: #d99e2b;
 
-  /* Status Colors */
-  --color-status-success: #047857;
-  --color-status-success-bg: rgba(4, 120, 87, 0.07);
-  --color-status-warning: #b45309;
-  --color-status-warning-bg: rgba(180, 83, 9, 0.07);
-  --color-status-danger: #be123c;
-  --color-status-danger-bg: rgba(190, 18, 60, 0.07);
-  --color-status-info: #0e7490;
+  /* Ornament palette (solid interlocking syrmaq felt) */
+  --syrmaq-field: #0b6487;
+  --syrmaq-horn: #eef5f8;
+  --syrmaq-accent: #a93a2b;
+  --syrmaq-trim: #d99e2b;
 
   /* Fonts */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Typography metrics */
-  --lh-body: 1.55;
-  --tracking-normal: -0.011em;
+  --lh-body: 1.58;
+  --tracking-normal: 0;
+  --tracking-display: -0.015em;
 }
 
 html.light {
@@ -63,70 +67,68 @@ html.light {
 
 html.dark {
   color-scheme: dark;
-  --color-bg-canvas: #0b0f19;
-  --color-surface-1: #111622;
-  --color-surface-2: #1a2233;
-  --color-surface-3: #242f45;
-  --color-surface-inset: #070a10;
-  --color-surface-overlay: rgba(0, 0, 0, 0.8);
+  --color-bg-canvas: #0d2331;
+  --color-surface-1: #143142;
+  --color-surface-2: #1c3f54;
+  --color-surface-3: #244f68;
+  --color-surface-inset: #143142;
+  --color-surface-overlay: rgba(5, 14, 20, 0.78);
 
-  --color-border-hairline: #171f2e;
-  --color-border-subtle: #1f293d;
-  --color-border-default: #2b3850;
-  --color-border-strong: #475569;
-  --color-border-control: #6e82a0;
-  --color-border-focus: #38bdf8;
+  --color-border-hairline: #203c4d;
+  --color-border-subtle: #2b4a5c;
+  --color-border-default: #2b4a5c;
+  --color-border-strong: #4d7389;
+  --color-border-control: #658ea6;
+  --color-border-focus: #6cc0de;
 
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #a2b2c8;
-  --color-text-tertiary: #8393a7;
-  --color-text-muted: #516175;
-  --color-text-inverse: #0f172a;
+  --color-text-primary: #f3f7f8;
+  --color-text-secondary: #b4c7d1;
+  --color-text-tertiary: #b4c7d1;
+  --color-text-inverse: #0d2331;
 
-  --color-accent-brand: #38bdf8;
-  --color-accent-brand-bg: rgba(56, 189, 248, 0.08);
+  --color-accent-brand: #6cc0de;
+  --color-accent-brand-hover: #8dd0e7;
+  --color-accent-brand-bg: rgba(108, 192, 222, 0.12);
+  --color-accent-red: #e07f6c;
+  --color-accent-gold: #ecc15f;
 
-  --color-status-success: #34d399;
-  --color-status-success-bg: rgba(52, 211, 153, 0.08);
-  --color-status-warning: #fbbf24;
-  --color-status-warning-bg: rgba(251, 191, 36, 0.08);
-  --color-status-danger: #fb7185;
-  --color-status-danger-bg: rgba(251, 113, 133, 0.08);
-  --color-status-info: #22d3ee;
+  --syrmaq-field: #143142;
+  --syrmaq-horn: #6cc0de;
+  --syrmaq-accent: #e07f6c;
+  --syrmaq-trim: #ecc15f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --color-bg-canvas: #0b0f19;
-    --color-surface-1: #111622;
-    --color-surface-2: #1a2233;
-    --color-surface-3: #242f45;
-    --color-surface-inset: #070a10;
-    --color-surface-overlay: rgba(0, 0, 0, 0.8);
+    --color-bg-canvas: #0d2331;
+    --color-surface-1: #143142;
+    --color-surface-2: #1c3f54;
+    --color-surface-3: #244f68;
+    --color-surface-inset: #143142;
+    --color-surface-overlay: rgba(5, 14, 20, 0.78);
 
-    --color-border-hairline: #171f2e;
-    --color-border-subtle: #1f293d;
-    --color-border-default: #2b3850;
-    --color-border-strong: #475569;
-    --color-border-control: #6e82a0;
-    --color-border-focus: #38bdf8;
+    --color-border-hairline: #203c4d;
+    --color-border-subtle: #2b4a5c;
+    --color-border-default: #2b4a5c;
+    --color-border-strong: #4d7389;
+    --color-border-control: #658ea6;
+    --color-border-focus: #6cc0de;
 
-    --color-text-primary: #f8fafc;
-    --color-text-secondary: #a2b2c8;
-    --color-text-tertiary: #8393a7;
-    --color-text-muted: #516175;
-    --color-text-inverse: #0f172a;
+    --color-text-primary: #f3f7f8;
+    --color-text-secondary: #b4c7d1;
+    --color-text-tertiary: #b4c7d1;
+    --color-text-inverse: #0d2331;
 
-    --color-accent-brand: #38bdf8;
-    --color-accent-brand-bg: rgba(56, 189, 248, 0.08);
+    --color-accent-brand: #6cc0de;
+    --color-accent-brand-hover: #8dd0e7;
+    --color-accent-brand-bg: rgba(108, 192, 222, 0.12);
+    --color-accent-red: #e07f6c;
+    --color-accent-gold: #ecc15f;
 
-    --color-status-success: #34d399;
-    --color-status-success-bg: rgba(52, 211, 153, 0.08);
-    --color-status-warning: #fbbf24;
-    --color-status-warning-bg: rgba(251, 191, 36, 0.08);
-    --color-status-danger: #fb7185;
-    --color-status-danger-bg: rgba(251, 113, 133, 0.08);
-    --color-status-info: #22d3ee;
+    --syrmaq-field: #143142;
+    --syrmaq-horn: #6cc0de;
+    --syrmaq-accent: #e07f6c;
+    --syrmaq-trim: #ecc15f;
   }
 }
 
@@ -135,7 +137,6 @@ html.dark {
    ========================================================================== */
 
 @layer base {
-  /* Default border color uses the active theme token rather than light-only gray-200. */
   *,
   ::after,
   ::before,
@@ -153,7 +154,6 @@ html.dark {
     font-family: var(--font-sans);
     background-color: var(--color-bg-canvas);
     color: var(--color-text-primary);
-    font-size-adjust: from-font;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -175,34 +175,34 @@ html.dark {
     letter-spacing: var(--tracking-normal);
   }
 
-  /* Focus indicator */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
   }
 
-  /* ==========================================================================
-     LOCALE MICRO-TYPOGRAPHY OPTICAL COMPENSATION
-     ========================================================================== */
-
+  /* Locale micro-typography for Cyrillic scripts */
   :lang(ru),
   :lang(kk),
   html[lang='ru'],
   html[lang='kk'] {
     --lh-body: 1.62;
-    --tracking-normal: 0.005em;
+    /* Fira's bold Kazakh letters (ң, ғ) run into their neighbors; Noto Sans draws them cleanly.
+       Russian pages need it too, because the name is spelled with those letters. */
+    --font-display: 'Noto Sans', 'Arial Narrow', sans-serif;
+    --tracking-display: 0;
     hyphens: auto;
     hyphenate-limit-chars: 6 3 3;
   }
-
-  :lang(kk) .tag-pill,
-  :lang(kk) .badge,
-  :lang(kk) .btn {
-    padding-block-end: calc(0.25rem + 1.5px);
-  }
 }
 
-/* Controls that only work with scripts (print, theme toggle) stay hidden
+/* Controls that only work with scripts (theme toggle) stay hidden
    until the theme init script in BaseLayout marks <html class="js">. */
 html:not(.js) .js-only {
   display: none !important;
