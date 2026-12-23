@@ -56,6 +56,7 @@ export const certificationSchema = z.object({
   credentialId: z.string().optional(),
   verificationUrl: z.url(),
   iconName: z.string(),
+  featured: z.boolean().default(false),
 });
 
 export const honorSchema = z.object({
@@ -107,6 +108,7 @@ export const candidateProfileSchema = z.object({
     backend: z.array(z.string()),
     cloudDevops: z.array(z.string()),
     architecture: z.array(z.string()),
+    ai: z.array(z.string()),
   }),
   experience: z.array(experienceSchema),
   projects: z.array(projectSchema),

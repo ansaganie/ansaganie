@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer no-print w-full border-t border-border-hairline bg-surface-1 py-8 mt-auto text-xs text-content-tertiary transition-colors">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left tabular-nums">
       <span>© {year} {t('site.name')}. {t('footer.rights')}</span>
       {profile.updatedAt && (
         <>
@@ -25,7 +25,7 @@ const year = new Date().getFullYear();
         href="https://github.com/ansaganie"
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="inline-flex items-center min-h-[32px] px-1 hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
         GitHub
       </a>
@@ -33,15 +33,16 @@ const year = new Date().getFullYear();
         href="https://linkedin.com/in/ansaganie"
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="inline-flex items-center min-h-[32px] px-1 hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
         LinkedIn
       </a>
       <a
         href="#top"
-        class="hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="inline-flex items-center gap-1 min-h-[32px] px-1 hover:text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
-        <span aria-hidden="true">↑</span> {t('cta.backToTop')}
+        <span aria-hidden="true">↑</span>
+        <span>{t('cta.backToTop')}</span>
       </a>
     </div>
   </div>

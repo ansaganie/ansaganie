@@ -15,13 +15,13 @@ const pdfHref = getPdfCvPath(locale);
 
 <div class="space-y-10 max-w-4xl mx-auto">
   <!-- ATS & Screen Candidate Header -->
-  <header class="candidate-header border-b border-border-hairline pb-3 space-y-3">
-    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+  <header class="candidate-header border-b border-border-subtle pb-4 space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
       <div>
-        <h1 class="candidate-name text-3xl sm:text-4xl font-extrabold tracking-tight text-content-primary" itemprop="name">
+        <h1 class="candidate-name text-3xl sm:text-4xl font-semibold tracking-tight text-content-primary" itemprop="name">
           {profile.name}
         </h1>
-        <p class="role-title text-base sm:text-lg font-semibold text-brand mt-0.5" itemprop="jobTitle">
+        <p class="role-title text-base sm:text-lg font-medium text-brand mt-0.5" itemprop="jobTitle">
           {profile.title}
         </p>
       </div>
@@ -30,9 +30,9 @@ const pdfHref = getPdfCvPath(locale);
       <a
         href={pdfHref}
         download={pdfFilename}
-        class="no-print self-start inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono font-medium rounded border border-border-control bg-surface-2 hover:bg-surface-3 hover:border-brand text-content-primary transition shadow-xs focus-visible:outline-2 focus-visible:outline-border-focus"
+        class="no-print self-start inline-flex items-center gap-2 min-h-[36px] px-3.5 py-1.5 text-xs font-medium rounded-lg border border-border-control bg-surface-2 hover:bg-surface-3 hover:border-brand text-content-primary transition-colors focus-visible:outline-2 focus-visible:outline-border-focus"
       >
-        <svg class="w-3.5 h-3.5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="w-4 h-4 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
         </svg>
         <span>{t('cta.downloadPdf')}</span>
@@ -65,8 +65,8 @@ const pdfHref = getPdfCvPath(locale);
   </header>
 
   <!-- Professional Summary -->
-  <section class="resume-section space-y-2" aria-labelledby="summary-heading">
-    <h2 id="summary-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+  <section class="resume-section space-y-2.5" aria-labelledby="summary-heading">
+    <h2 id="summary-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.summary')}
     </h2>
     <p class="text-sm text-content-secondary leading-relaxed" itemprop="description">
@@ -75,38 +75,41 @@ const pdfHref = getPdfCvPath(locale);
   </section>
 
   <!-- Technical Skills (Categorized List, Zero Tables) -->
-  <section class="resume-section space-y-2" aria-labelledby="skills-heading">
-    <h2 id="skills-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+  <section class="resume-section space-y-2.5" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.skills')}
     </h2>
-    <ul class="skills-list space-y-1.5 text-xs text-content-secondary">
+    <ul class="skills-list space-y-1.5 text-sm text-content-secondary">
       <li>
-        <strong class="text-content-primary">{t('cv.skillsPrimary')}</strong> {profile.skills.primary.join(', ')}
+        <strong class="font-medium text-content-primary">{t('cv.skillsPrimary')}</strong> {profile.skills.primary.join(', ')}
       </li>
       <li>
-        <strong class="text-content-primary">{t('cv.skillsFrontend')}</strong> {profile.skills.frontend.join(', ')}
+        <strong class="font-medium text-content-primary">{t('cv.skillsFrontend')}</strong> {profile.skills.frontend.join(', ')}
       </li>
       <li>
-        <strong class="text-content-primary">{t('cv.skillsBackend')}</strong> {[...profile.skills.backend, ...profile.skills.cloudDevops].join(', ')}
+        <strong class="font-medium text-content-primary">{t('cv.skillsBackend')}</strong> {[...profile.skills.backend, ...profile.skills.cloudDevops].join(', ')}
       </li>
       <li>
-        <strong class="text-content-primary">{t('cv.skillsArchitecture')}</strong> {profile.skills.architecture.join(', ')}
+        <strong class="font-medium text-content-primary">{t('cv.skillsArchitecture')}</strong> {profile.skills.architecture.join(', ')}
+      </li>
+      <li>
+        <strong class="font-medium text-content-primary">{t('cv.skillsAi')}</strong> {profile.skills.ai.join('; ')}
       </li>
     </ul>
   </section>
 
   <!-- Work Experience Timeline -->
-  <section class="resume-section space-y-6" aria-labelledby="experience-heading">
-    <h2 id="experience-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+  <section class="resume-section space-y-5" aria-labelledby="experience-heading">
+    <h2 id="experience-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.experience')}
     </h2>
 
-    <div class="space-y-6">
+    <div class="divide-y divide-border-subtle">
       {profile.experience.map((role) => (
-        <article class="experience-entry p-4 sm:p-5 rounded-lg bg-surface-1 border border-border-subtle space-y-3" itemscope itemtype="https://schema.org/OrganizationRole">
-          <header class="entry-header flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-border-hairline pb-2">
+        <article class="experience-entry py-5 first:pt-0 last:pb-0 space-y-3" itemscope itemtype="https://schema.org/OrganizationRole">
+          <header class="entry-header flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <div>
-              <h3 class="text-base font-bold text-content-primary" itemprop="roleName">
+              <h3 class="text-base font-semibold text-content-primary" itemprop="roleName">
                 {role.roleTitle}
               </h3>
               <p class="company-context text-xs font-medium text-brand">
@@ -114,36 +117,31 @@ const pdfHref = getPdfCvPath(locale);
                   <span itemprop="name">{role.company}</span>
                 </span>
                 {role.client && <span class="text-content-tertiary font-normal"> ({role.client})</span>}
-                <span class="text-content-tertiary font-normal"> — {role.location}</span>
+                <span class="text-content-tertiary font-normal"> · {role.location}</span>
               </p>
             </div>
-            <p class="date-range text-xs font-mono text-content-tertiary shrink-0">
+            <p class="date-range text-xs font-mono tabular-nums text-content-tertiary shrink-0">
               <time datetime={role.period.start} itemprop="startDate">{role.period.display}</time>
             </p>
           </header>
 
-          <details class="role-details" open>
-            <summary class="no-print text-xs font-mono text-content-tertiary cursor-pointer hover:text-brand mb-2 select-none">
-              {t('cv.details')}
-            </summary>
-            <div class="role-content space-y-3 text-sm text-content-secondary leading-relaxed">
-              <p class="role-overview text-content-secondary font-medium">
-                {role.summary}
-              </p>
-              <ul class="achievement-bullets space-y-1.5 list-disc pl-4 text-sm text-content-secondary">
-                {role.achievements.map((ach) => (
-                  <li>{ach}</li>
-                ))}
-              </ul>
-              <div class="role-tech flex flex-wrap gap-1 pt-2">
-                {role.technologies.map((tech) => (
-                  <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-surface-2 text-content-tertiary border border-border-hairline">
-                    {tech}
-                  </span>
-                ))}
-              </div>
+          <div class="role-content space-y-2.5 text-sm text-content-secondary leading-relaxed">
+            <p class="role-overview text-content-secondary">
+              {role.summary}
+            </p>
+            <ul class="achievement-bullets space-y-1.5 list-disc pl-4 text-sm text-content-secondary">
+              {role.achievements.map((ach) => (
+                <li>{ach}</li>
+              ))}
+            </ul>
+            <div class="role-tech flex flex-wrap gap-1.5 pt-1">
+              {role.technologies.map((tech) => (
+                <span class="text-xs px-2 py-0.5 rounded bg-surface-2 text-content-tertiary">
+                  {tech}
+                </span>
+              ))}
             </div>
-          </details>
+          </div>
         </article>
       ))}
     </div>
@@ -151,18 +149,18 @@ const pdfHref = getPdfCvPath(locale);
 
   <!-- Honors & Corporate Awards -->
   <section class="resume-section space-y-3" aria-labelledby="honors-heading">
-    <h2 id="honors-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+    <h2 id="honors-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.honors')}
     </h2>
-    <ul class="honors-list space-y-2 text-xs text-content-secondary">
+    <ul class="honors-list divide-y divide-border-subtle text-sm text-content-secondary">
       {profile.honors.map((honor) => (
-        <li class="p-3 rounded bg-surface-1 border border-border-subtle flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+        <li class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
           <div>
-            <strong class="text-content-primary font-semibold">{honor.title}</strong>
-            <span class="text-content-tertiary"> ({honor.organization})</span>
-            <p class="text-content-secondary mt-0.5">{honor.citation}</p>
+            <strong class="text-content-primary font-medium">{honor.title}</strong>
+            <span class="text-content-tertiary text-xs"> ({honor.organization})</span>
+            <p class="text-content-secondary text-xs mt-0.5">{honor.citation}</p>
           </div>
-          <span class="font-mono text-content-tertiary shrink-0">{honor.year}</span>
+          <span class="font-mono tabular-nums text-xs text-content-tertiary shrink-0">{honor.year}</span>
         </li>
       ))}
     </ul>
@@ -170,26 +168,26 @@ const pdfHref = getPdfCvPath(locale);
 
   <!-- Industry Certifications -->
   <section class="resume-section space-y-3" aria-labelledby="certs-heading">
-    <h2 id="certs-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+    <h2 id="certs-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.certs')}
     </h2>
-    <ul class="certs-list space-y-2 text-xs text-content-secondary">
+    <ul class="certs-list divide-y divide-border-subtle text-sm text-content-secondary">
       {profile.certifications.map((cert) => (
-        <li class="p-3 rounded bg-surface-1 border border-border-subtle flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+        <li class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
           <div>
-            <strong class="text-content-primary font-semibold">{cert.title}</strong>
-            <span class="text-content-tertiary"> — {cert.issuer}</span>
+            <strong class="text-content-primary font-medium">{cert.title}</strong>
+            <span class="text-content-tertiary text-xs"> · {cert.issuer}</span>
             {cert.credentialId && (
-              <span class="font-mono text-[11px] text-content-tertiary block mt-0.5">ID: {cert.credentialId}</span>
+              <span class="font-mono tabular-nums text-xs text-content-tertiary block mt-0.5">ID: {cert.credentialId}</span>
             )}
           </div>
           <div class="flex items-center gap-3 shrink-0">
-            <span class="font-mono text-content-tertiary">{cert.issueDate}</span>
+            <span class="font-mono tabular-nums text-xs text-content-tertiary">{cert.issueDate}</span>
             <a
               href={cert.verificationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-brand hover:underline font-mono text-[11px] flex items-center gap-0.5"
+              class="inline-flex items-center gap-0.5 py-1 text-brand hover:underline font-mono text-xs"
             >
               <span>{t('cv.verify')}</span>
               <span aria-hidden="true">↗</span>
@@ -202,22 +200,22 @@ const pdfHref = getPdfCvPath(locale);
 
   <!-- Education -->
   <section class="resume-section space-y-3" aria-labelledby="education-heading">
-    <h2 id="education-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+    <h2 id="education-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.education')}
     </h2>
-    <div class="space-y-3">
+    <div class="divide-y divide-border-subtle">
       {profile.education.map((edu) => (
-        <article class="education-entry p-3 rounded bg-surface-1 border border-border-subtle space-y-1" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
+        <article class="education-entry py-3 first:pt-0 last:pb-0 space-y-1" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
           <header class="entry-header flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <div>
-              <h3 class="text-sm font-bold text-content-primary" itemprop="credentialCategory">
-                {edu.degree} — {edu.field}
+              <h3 class="text-sm font-semibold text-content-primary" itemprop="credentialCategory">
+                {edu.degree} · {edu.field}
               </h3>
               <p class="text-xs text-brand font-medium" itemprop="recognizedBy">
                 {edu.institution} <span class="text-content-tertiary font-normal">({edu.location})</span>
               </p>
             </div>
-            <p class="text-xs font-mono text-content-tertiary shrink-0">
+            <p class="text-xs font-mono tabular-nums text-content-tertiary shrink-0">
               {edu.period}
             </p>
           </header>
@@ -227,14 +225,14 @@ const pdfHref = getPdfCvPath(locale);
   </section>
 
   <!-- Languages -->
-  <section class="resume-section space-y-2" aria-labelledby="languages-heading">
-    <h2 id="languages-heading" class="text-base font-semibold text-content-primary border-b border-border-hairline pb-1">
+  <section class="resume-section space-y-2.5" aria-labelledby="languages-heading">
+    <h2 id="languages-heading" class="text-lg font-semibold tracking-tight text-content-primary border-b border-border-subtle pb-1.5">
       {t('cv.languages')}
     </h2>
-    <div class="flex flex-wrap gap-4 text-xs text-content-secondary">
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-content-secondary">
       {profile.languages.map((lang) => (
         <div class="flex items-center gap-1.5">
-          <strong class="text-content-primary">{lang.language}:</strong>
+          <strong class="font-medium text-content-primary">{lang.language}:</strong>
           <span class="text-content-tertiary">{lang.proficiency}</span>
         </div>
       ))}
