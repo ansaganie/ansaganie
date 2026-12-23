@@ -1,4 +1,4 @@
-# Ansagan Islamgaliev
+# Angsagan Islyamgaliyev
 
 **Senior Full-Stack Developer** at Tengizchevroil / Chevron · Astana, Kazakhstan
 

@@ -91,7 +91,7 @@
     margin: 0 !important;
   }
 
-  /* 2. Suppress navigation, ornament, tooltip, passport line, and controls */
+  /* 2. Suppress navigation, ornament, and controls */
   nav,
   header.site-header,
   footer.site-footer,
@@ -99,8 +99,6 @@
   .no-print,
   .print-hide,
   .syrmaq-band,
-  .passport-tooltip,
-  .passport-line,
   .theme-toggle,
   .lang-switcher,
   .print-button,

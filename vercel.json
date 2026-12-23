@@ -4,6 +4,11 @@
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/cv/Ansagan_Islamgaliev_CV.pdf", "destination": "/cv/Angsagan_Islyamgaliyev_CV.pdf", "permanent": true },
+    { "source": "/cv/Ansagan_Islamgaliev_CV_RU.pdf", "destination": "/cv/Angsagan_Islyamgaliyev_CV_RU.pdf", "permanent": true },
+    { "source": "/cv/Ansagan_Islamgaliev_CV_KK.pdf", "destination": "/cv/Angsagan_Islyamgaliyev_CV_KK.pdf", "permanent": true }
+  ],
   "git": {
     "deploymentEnabled": false
   }

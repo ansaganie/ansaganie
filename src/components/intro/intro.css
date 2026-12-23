@@ -430,11 +430,11 @@
   }
 
   .hero-name {
-    margin: 0 0 8px;
+    margin: 0 0 0.14em;
     font-family: var(--intro-display);
     font-size: clamp(50px, 8.6vw, 118px);
     font-weight: 800;
-    line-height: 0.9;
+    line-height: 0.94;
     letter-spacing: var(--tracking-display);
     color: #fdf9f0;
   }
@@ -839,7 +839,7 @@
     }
 
     .hero-name {
-      font-size: 5.6vw;
+      font-size: 5vw;
       white-space: nowrap;
     }
   }
@@ -889,7 +889,8 @@
     }
   }
 
-  @media (max-width: 374px) {
+  /* The name and the menu don't fit side by side here; the headline already shows the name. */
+  @media (max-width: 409px) {
     .intro-brand-name {
       display: none;
     }

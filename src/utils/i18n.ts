@@ -5,8 +5,6 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
-export const PASSPORT_NAME = 'Angsagan Islyamgaliyev';
-
 export const LOCALE_LABELS: Record<Locale, string> = {
   en: 'EN',
   ru: 'RU',
@@ -21,11 +19,11 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 
 export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
   en: {
-    'site.title': 'Ansagan Islamgaliev — Senior Full-Stack .NET & React Engineer',
-    'site.description': 'Live CV and engineering portfolio for Ansagan Islamgaliev. Specialized in ASP.NET Core, .NET 8, React, and Azure enterprise systems.',
+    'site.title': 'Angsagan Islyamgaliyev — Senior Full-Stack .NET & React Engineer',
+    'site.description': 'Live CV and engineering portfolio for Angsagan Islyamgaliyev. Specialized in ASP.NET Core, .NET 8, React, and Azure enterprise systems.',
     'nav.intro': 'Intro',
     'nav.summary': 'Summary',
-    'name.passport': 'Passport name:',
+    'name.everyday': 'Also known as Ansagan Islamgaliev',
     'intro.semey.title': 'Semey',
     'intro.semey.text': 'It all began here, by the Irtysh. I studied geology at the Semey Geological Prospecting College and picked up most of my fundamental skills.',
     'intro.steppe.title': 'The steppe',
@@ -53,7 +51,7 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'cta.backToTop': 'Back to top',
     'footer.rights': 'All rights reserved.',
     'footer.updated': 'Updated',
-    'site.name': 'Ansagan Islamgaliev',
+    'site.name': 'Angsagan Islyamgaliyev',
     'contact.title': 'Contact',
     'contact.location': 'Location:',
     'contact.email': 'Email:',
@@ -80,11 +78,11 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'notFound.body': 'This page does not exist or has moved.',
   },
   ru: {
-    'site.title': 'Ансаган Исламгалиев — Ведущий Full-Stack разработчик (.NET / React)',
-    'site.description': 'Интерактивное резюме и инженерное портфолио Ансагана Исламгалиева. Специализация: ASP.NET Core, .NET 8, React и корпоративные системы Azure.',
+    'site.title': 'Аңсаған Ислямғалиев — Ведущий Full-Stack разработчик (.NET / React)',
+    'site.description': 'Аңсаған Ислямғалиев: интерактивное резюме и инженерное портфолио. Специализация: ASP.NET Core, .NET 8, React и корпоративные системы Azure.',
     'nav.intro': 'Главная',
     'nav.summary': 'Обзор',
-    'name.passport': 'Имя по паспорту:',
+    'name.everyday': 'Другое написание имени: Ансаган Исламгалиев',
     'intro.semey.title': 'Семей',
     'intro.semey.text': 'Всё началось здесь, у Иртыша. В Семипалатинском геологоразведочном колледже (СГРК) я изучал геологию и получил большую часть базовых навыков.',
     'intro.steppe.title': 'Степь',
@@ -112,7 +110,7 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'cta.backToTop': 'Наверх',
     'footer.rights': 'Все права защищены.',
     'footer.updated': 'Обновлено',
-    'site.name': 'Ансаган Исламгалиев',
+    'site.name': 'Аңсаған Ислямғалиев',
     'contact.title': 'Контакты',
     'contact.location': 'Город:',
     'contact.email': 'Email:',
@@ -139,11 +137,11 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'notFound.body': 'Такой страницы нет, или она была перемещена.',
   },
   kk: {
-    'site.title': 'Аңсаған Исламғалиев — Жоғары санатты Full-Stack әзірлеуші (.NET / React)',
-    'site.description': 'Аңсаған Исламғалиевтің интерактивті өмірбаяны және инженерлік портфолиосы. ASP.NET Core, .NET 8, React және Azure кәсіпорындық жүйелері.',
+    'site.title': 'Аңсаған Ислямғалиев — Жоғары санатты Full-Stack әзірлеуші (.NET / React)',
+    'site.description': 'Аңсаған Ислямғалиевтің интерактивті өмірбаяны және инженерлік портфолиосы. ASP.NET Core, .NET 8, React және Azure кәсіпорындық жүйелері.',
     'nav.intro': 'Басты бет',
     'nav.summary': 'Шолу',
-    'name.passport': 'Төлқұжаттағы аты-жөні:',
+    'name.everyday': 'Есімнің басқа жазылуы: Аңсаған Исламғалиев',
     'intro.semey.title': 'Семей',
     'intro.semey.text': 'Бәрі осы жерден, Ертіс жағасынан басталды. Семей геологоразведкалық колледжінде геологияны оқып, негізгі дағдыларымның көбін меңгердім.',
     'intro.steppe.title': 'Дала',
@@ -171,7 +169,7 @@ export const UI_TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'cta.backToTop': 'Жоғарыға',
     'footer.rights': 'Барлық құқықтар қорғалған.',
     'footer.updated': 'Жаңартылған',
-    'site.name': 'Аңсаған Исламғалиев',
+    'site.name': 'Аңсаған Ислямғалиев',
     'contact.title': 'Байланыс',
     'contact.location': 'Қала:',
     'contact.email': 'Email:',
@@ -257,9 +255,9 @@ export function useTranslations(locale: Locale) {
  * Returns canonical PDF CV filename per locale
  */
 export function getPdfCvFilename(locale: Locale): string {
-  if (locale === 'ru') return 'Ansagan_Islamgaliev_CV_RU.pdf';
-  if (locale === 'kk') return 'Ansagan_Islamgaliev_CV_KK.pdf';
-  return 'Ansagan_Islamgaliev_CV.pdf';
+  if (locale === 'ru') return 'Angsagan_Islyamgaliyev_CV_RU.pdf';
+  if (locale === 'kk') return 'Angsagan_Islyamgaliyev_CV_KK.pdf';
+  return 'Angsagan_Islyamgaliyev_CV.pdf';
 }
 
 /**

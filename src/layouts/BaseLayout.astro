@@ -4,7 +4,6 @@ import Footer from '../components/layout/Footer.astro';
 import {
   LOCALES,
   DEFAULT_LOCALE,
-  PASSPORT_NAME,
   getLocaleFromUrl,
   getLocalizedUrl,
   useTranslations,
@@ -31,7 +30,7 @@ const t = useTranslations(currentLocale);
 const firaFont = 'Fira+Sans+Extra+Condensed:wght@700;800';
 const notoFont = 'Noto+Sans:wdth,wght@62.5,700..800';
 // The 404 page shows its message in all three languages, so it needs both heading fonts.
-const displayFonts = notFound ? `${firaFont}&family=${notoFont}` : currentLocale === 'kk' ? notoFont : firaFont;
+const displayFonts = notFound ? `${firaFont}&family=${notoFont}` : currentLocale === 'en' ? firaFont : notoFont;
 
 const pageTitle = Astro.props.title || t('site.title');
 const pageDescription = Astro.props.description || t('site.description');
@@ -66,9 +65,9 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: canonical.name,
-      // Former and Cyrillic spellings (D4, D8)
+      // Everyday, former and Cyrillic spellings
       alternateName: [
-        PASSPORT_NAME,
+        'Ansagan Islamgaliev',
         'Ansagan Islamgali',
         'Ансаган Исламгалиев',
         'Аңсаған Исламғалиев',
@@ -168,7 +167,7 @@ const jsonLd = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Typography: Fira Sans Extra Condensed (headings, Noto Sans on Kazakh pages) & Golos Text (body) -->
+    <!-- Typography: Fira Sans Extra Condensed (headings, Noto Sans on Russian and Kazakh pages) & Golos Text (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

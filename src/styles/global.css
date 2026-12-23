@@ -193,15 +193,12 @@ html.dark {
   html[lang='ru'],
   html[lang='kk'] {
     --lh-body: 1.62;
-    --tracking-display: 0.005em;
-    hyphens: auto;
-    hyphenate-limit-chars: 6 3 3;
-  }
-
-  /* Fira's bold Kazakh letters (ң, ғ) run into their neighbors; Noto Sans draws them cleanly. */
-  :lang(kk) {
+    /* Fira's bold Kazakh letters (ң, ғ) run into their neighbors; Noto Sans draws them cleanly.
+       Russian pages need it too, because the name is spelled with those letters. */
     --font-display: 'Noto Sans', 'Arial Narrow', sans-serif;
     --tracking-display: 0;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
   }
 }
 

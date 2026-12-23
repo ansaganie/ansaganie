@@ -1,7 +1,6 @@
 ---
 import type { CandidateProfile } from '../../schemas/cv';
-import { PASSPORT_NAME, useTranslations, type Locale, getPdfCvFilename, getPdfCvPath } from '../../utils/i18n';
-import NameWithTooltip from '../common/NameWithTooltip.astro';
+import { useTranslations, type Locale, getPdfCvFilename, getPdfCvPath } from '../../utils/i18n';
 
 interface Props {
   profile: CandidateProfile;
@@ -19,16 +18,10 @@ const pdfHref = getPdfCvPath(locale);
   <header class="candidate-header border-b-2 border-content-primary pb-5 space-y-4">
     <div class="cv-header-grid flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div class="space-y-1">
-        <NameWithTooltip
-          name={profile.name}
-          locale={locale}
-          idPrefix="cv"
-          itemprop="name"
-          headingClass="candidate-name text-[clamp(2.5rem,6vw,3.75rem)] font-extrabold leading-[0.98] tracking-[var(--tracking-display)] text-content-primary"
-        />
-        <p class="passport-line no-print text-sm sm:text-base text-content-secondary pt-1.5">
-          {t('name.passport')} {PASSPORT_NAME}
-        </p>
+        <h1 itemprop="name" class="candidate-name text-[clamp(2.5rem,6vw,3.75rem)] font-extrabold leading-[0.98] tracking-[var(--tracking-display)] text-content-primary">
+          {profile.name}
+        </h1>
+        <p class="sr-only no-print">{t('name.everyday')}</p>
         <p class="role-title text-lg sm:text-xl font-medium text-brand pt-0.5" itemprop="jobTitle">
           {profile.title}
         </p>
