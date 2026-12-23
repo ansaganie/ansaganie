@@ -1,8 +1,8 @@
 // Renders the share card, LinkedIn banner and favicon rasters with headless Chrome:
 //   scripts/og-image.html + src/data/cv-en.json -> public/og-image.png (1200×630)
-//   scripts/linkedin-banner.html -> assets/linkedin-banner.png (1584×396, not part of the site)
+//   scripts/linkedin-banner.html + linkedin-banner-base.png -> assets/linkedin-banner.png (1584×396, not part of the site)
 //   public/favicon.svg -> public/apple-touch-icon.png (180×180), public/favicon.ico (16 + 32)
-// The card and banner reuse the Astana landmarks from PanoramaScene.astro.
+// The card reuses the Astana landmarks from PanoramaScene.astro.
 // Rerun after changing the name or title in cv-en.json, the landmarks, or the favicon.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,7 +87,9 @@ function generateImages() {
     const bannerHtmlFile = path.join(tempDir, 'linkedin-banner.html');
     fs.writeFileSync(
       bannerHtmlFile,
-      fs.readFileSync(path.resolve('scripts/linkedin-banner.html'), 'utf8').replace('{{astanaDefs}}', astanaDefs),
+      fs
+        .readFileSync(path.resolve('scripts/linkedin-banner.html'), 'utf8')
+        .replace('{{base}}', pathToFileURL(path.resolve('scripts/linkedin-banner-base.png')).href),
       'utf8'
     );
     screenshot(chromePath, bannerHtmlFile, path.resolve('assets/linkedin-banner.png'), 1584, 396);

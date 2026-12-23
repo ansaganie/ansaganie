@@ -13,7 +13,7 @@ The toolchain is Bun (ADR 0005, superseding ADR 0003), pinned in `.bun-version`.
 - `bun run build`: static build to `dist/`
 - `bun run check`: `astro-check` type-check. Together with `build`, this is the only verification gate. There are no tests or linter.
 - `bun run generate:pdf`: runs `build`, then uses headless Chrome/Edge to print `dist/{,ru/,kk/}cv/index.html` into `public/cv/*.pdf`. If the browser isn't found, set `CHROME_PATH`.
-- `bun run generate:images`: uses the same browser to render `public/og-image.png` (from `scripts/og-image.html` and `cv-en.json`), `assets/linkedin-banner.png` (from `scripts/linkedin-banner.html`; uploaded to LinkedIn by hand, not served by the site), `public/apple-touch-icon.png` and `public/favicon.ico` (from `public/favicon.svg`). The card and the banner reuse the Astana landmarks in `PanoramaScene.astro`. Rerun it and commit the output after changing the EN name or title, those landmarks, or the favicon.
+- `bun run generate:images`: uses the same browser to render `public/og-image.png` (from `scripts/og-image.html` and `cv-en.json`), `assets/linkedin-banner.png` (from `scripts/linkedin-banner.html` over the painted `scripts/linkedin-banner-base.png`; uploaded to LinkedIn by hand, not served by the site), `public/apple-touch-icon.png` and `public/favicon.ico` (from `public/favicon.svg`). The card reuses the Astana landmarks in `PanoramaScene.astro`. Rerun it and commit the output after changing the EN name or title, those landmarks, or the favicon.
 
 ## Architecture
 

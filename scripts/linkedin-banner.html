@@ -1,7 +1,6 @@
 <!doctype html>
-<!-- Source of assets/linkedin-banner.png (1584×396). scripts/generate-images.mjs fills the placeholder with the defs of PanoramaScene.astro.
-     LinkedIn lays the profile photo over the lower left, so x < 400 stays empty.
-     Everything seasonal sits in the .festive groups; delete them for a year-round banner. -->
+<!-- Source of assets/linkedin-banner.png (1584×396). scripts/generate-images.mjs fills the placeholder with scripts/linkedin-banner-base.png.
+     LinkedIn lays the profile photo over the lower left, so x < 400 stays empty. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -20,72 +19,9 @@
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396">
-      {{astanaDefs}}
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#0d2331" />
-          <stop offset="45%" stop-color="#143356" />
-          <stop offset="100%" stop-color="#1b2042" />
-        </linearGradient>
-        <radialGradient id="glow" cx="74%" cy="86%" r="40%">
-          <stop offset="0%" stop-color="#f2a252" stop-opacity="0.6" />
-          <stop offset="45%" stop-color="#c96b4e" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#222850" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="snow-ground" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dfeaf0" />
-          <stop offset="100%" stop-color="#8fabbd" />
-        </linearGradient>
-        <g id="fir">
-          <rect x="-3" y="-10" width="6" height="12" fill="#3a2a22" />
-          <path d="M0 -92 L18 -58 H-18 Z M0 -72 L25 -32 H-25 Z M0 -48 L32 -8 H-32 Z" fill="#1d4644" />
-          <path d="M0 -92 L9 -75 Q0 -70 -9 -75 Z" fill="#e8f1f5" />
-        </g>
-      </defs>
-
-      <rect width="1584" height="396" fill="url(#sky)" />
-      <rect width="1584" height="396" fill="url(#glow)" />
-
-      <g class="festive" id="snow" fill="#f3f7f8"></g>
-
-      <!-- Panorama units: ground at y=698, landmarks span x 4676-5908 -->
-      <g transform="translate(-2119 -98) scale(0.62)">
-        <use href="#astana-landmarks-geo" />
-        <g class="festive">
-          <use href="#fir" transform="translate(5070 702) scale(0.9)" />
-          <use href="#fir" transform="translate(5128 702) scale(1.25)" />
-          <use href="#fir" transform="translate(5190 702) scale(0.8)" />
-          <use href="#fir" transform="translate(5668 702) scale(1)" />
-          <g transform="translate(4676 382)">
-            <g fill="none" stroke="#ffd36b" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 17">
-              <path d="M170 124 Q202 134 224 126" />
-              <path d="M134 182 Q196 198 250 186" />
-              <path d="M88 238 Q182 256 280 242" />
-              <path d="M36 288 Q166 308 308 290" />
-            </g>
-            <path
-              transform="translate(224 14)"
-              d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z"
-              fill="#ffe3a0"
-            />
-          </g>
-        </g>
-      </g>
-
-      <path d="M0 356 Q300 322 640 336 T1160 334 T1584 332 V396 H0 Z" fill="url(#snow-ground)" />
-
-      <text x="440" y="150" fill="#fff8f0" font-family="Fira Sans Extra Condensed" font-weight="800" font-size="58">.NET · React · Azure</text>
-      <text x="441" y="192" fill="#ecc15f" font-family="Golos Text" font-weight="500" font-size="26">ansaganie.dev</text>
+      <image href="{{base}}" width="1584" height="396" />
+      <text x="440" y="160" fill="#fff8f0" font-family="Fira Sans Extra Condensed" font-weight="800" font-size="58">.NET · React · Azure</text>
+      <text x="441" y="202" fill="#ecc15f" font-family="Golos Text" font-weight="500" font-size="26">ansaganie.dev</text>
     </svg>
-    <script>
-      // Seeded, so every render gives the same snow.
-      let seed = 23;
-      const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      document.getElementById('snow').innerHTML = Array.from(
-        { length: 110 },
-        () =>
-          `<circle cx="${rand() * 1584}" cy="${rand() * 330}" r="${0.8 + rand() * 1.8}" opacity="${0.25 + rand() * 0.5}"/>`
-      ).join('');
-    </script>
   </body>
 </html>

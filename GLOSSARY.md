@@ -48,7 +48,7 @@ _Avoid_: Verify link (when it only points at the issuer's homepage)
 The repository's root `README.md` displayed publicly on the user's GitHub profile (`github.com/ansaganie`), a short overview whose facts match the **CV Page** and which leaves work history to it.
 
 **LinkedIn Banner**:
-The wide background image behind the photo on the owner's LinkedIn profile, drawn in the site's Astana style.
+The wide background image behind the photo on the owner's LinkedIn profile, showing Astana with the owner's main stack and site address.
 _Avoid_: Wallpaper, cover, header image
 
 **Locale**:
