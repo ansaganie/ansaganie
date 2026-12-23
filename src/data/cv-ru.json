@@ -2,7 +2,7 @@
   "locale": "ru",
   "name": "Ансаган Исламгалиев",
   "title": "Ведущий Full-Stack инженер (.NET, React)",
-  "elevatorPitch": "Модернизирую устаревшие корпоративные системы на .NET и React, сейчас для Chevron и Тенгизшевройл.",
+  "elevatorPitch": "Проектирую и создаю быстрые, поддерживаемые и масштабируемые full-stack веб-приложения на .NET, React и TypeScript.",
   "summary": "Старший full-stack разработчик, более 4 лет создаю корпоративное ПО на C#, .NET, ASP.NET Core, React, Angular и Azure, сейчас для Chevron и Тенгизшевройл. Модернизирую устаревшие приложения: перевожу сервисы с .NET Framework на .NET 8, заменяю модели Excel веб-системами, обеспечиваю офлайн-работу для 500+ полевых сотрудников и ускоряю релизные пайплайны. Ежедневно применяю агентную AI-разработку, имею сертификат Claude Certified Architect – Foundations. До IT 6 лет работал на промысле в нефтегазовой отрасли.",
   "updatedAt": "Декабрь 2026",
   "contact": {
@@ -11,8 +11,7 @@
     "telegram": "https://t.me/ansaganie",
     "linkedin": "https://linkedin.com/in/ansaganie",
     "github": "https://github.com/ansaganie",
-    "location": "Астана, Казахстан",
-    "availability": "Открыт к удалённым ролям · UTC+5"
+    "location": "Астана, Казахстан"
   },
   "metrics": [
     {

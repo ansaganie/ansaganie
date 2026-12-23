@@ -283,7 +283,7 @@ export const metricSchema = z.object({
   headline: z.string(), // e.g. "30m ➔ 1.5s"
   label: z.string(), // e.g. "Page Load Optimization"
   impact: z.string(), // e.g. "1200x Latency Reduction"
-  project: z.string(), // e.g. "TA Pro / TO Notes (Chevron Turnaround)"
+  project: z.string(), // e.g. "Turnaround Suite (Chevron Turnaround)"
   details: z.string(),
   technologies: z.array(z.string()),
 });
@@ -321,17 +321,17 @@ export const collections = {
 The content model incorporates 100% authentic, verified career facts extracted from primary source records:
 
 1. **Enterprise Impact Metric 1**: `30m ➔ 1.5s` (1200x speedup)  
-   *Context*: Tengizchevroil / Chevron TA Pro (Turnaround Progress) & TO Notes. Slashed turnaround operational screen load bottlenecks from 30 minutes to 1.5 seconds via .NET 8 / EF Core 8 query optimization and IndexedDB local client caching.
+   *Context*: Tengizchevroil / Chevron Turnaround Suite. Slashed turnaround operational screen load bottlenecks from 30 minutes to 1.5 seconds via .NET 8 / EF Core 8 query optimization and IndexedDB local client caching.
 2. **Enterprise Impact Metric 2**: `90m ➔ 15m` (6x CI/CD pipeline acceleration)  
-   *Context*: Tengizchevroil TEA-RECS (Wombat). Optimized Azure DevOps deployment pipelines, integrated automated PR test suites, and Docker container packaging.
+   *Context*: Tengizchevroil Economics Tools. Optimized Azure DevOps deployment pipelines, integrated automated PR test suites, and Docker container packaging.
 3. **Enterprise Impact Metric 3**: `1–3h ➔ Minutes` (Primavera ERP Integration)  
    *Context*: Turnaround plant synchronization. Re-architected synchronization between Primavera and field applications using Azure Service Bus, Logic Apps, and WebJobs.
 4. **Enterprise Impact Metric 4**: `WebSQL ➔ IndexedDB Dexie.js` (Offline PWA Modernization)  
    *Context*: Replaced deprecated browser WebSQL with Dexie.js IndexedDB storage for 500+ field workers, guaranteeing zero data loss during plant turnarounds.
 5. **Corporate Honors**:
-   - **Chevron Surface Digital Platform (SDP) Challenge Coin (2024)**: *"Invaluable contribution to the upgrade of the TA Pro and TO Notes applications to Progressive Web Apps"*.
+   - **Chevron Surface Digital Platform (SDP) Challenge Coin (2024)**: *"Invaluable contribution to the upgrade of the Turnaround Suite applications to Progressive Web Apps"*.
    - **Tengizchevroil Recognition Certificate (2024)**: *"Excellent Performance in Turnaround Digitalization"*.
-   - **Tengizchevroil Recognition Certificate (2023)**: *"Development of the TEA-RECS applications as a key tool for Integrated Business Planning (IBP)"*.
+   - **Tengizchevroil Recognition Certificate (2023)**: *"Development of the Economics Tools applications as a key tool for Integrated Business Planning (IBP)"*.
 6. **Industry Certifications**:
    - Certified SAFe® 6 Practitioner (Scaled Agile Framework)
    - HTML Academy Intensive Career Track: Profession "React Developer"
@@ -371,7 +371,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 |  | 30m ➔ 1.5s              | | 90m ➔ 15m              | | 1-3 hrs ➔ Minutes       | | WebSQL ➔ IndexedDB      |     |
 |  | PAGE LOAD OPTIMIZATION  | | CI/CD ACCELERATION      | | ENTERPRISE ERP SYNC     | | OFFLINE STORAGE UPGRADE |     |
 |  | ----------------------- | | ----------------------- | | ----------------------- | | ----------------------- |     |
-|  | TA Pro Turnaround App   | | Automated .NET WebApp   | | Primavera project sync  | | Migrated field storage  |     |
+|  | Turnaround Suite App    | | Automated .NET WebApp   | | Primavera project sync  | | Migrated field storage  |     |
 |  | Bottleneck query tuning | | deployment pipeline on  | | using Azure Service Bus | | to Dexie.js with zero   |     |
 |  | and IndexedDB caching.  | | Azure DevOps & Docker.  | | and Logic Apps WebJobs. | | data loss for 500+ PWAs.|     |
 |  | [Chevron SDP Award]     | | [6x Deployment Velocity]| | [TCO Integrated Plan]   | | [Browser Standard Ready]|     |
@@ -393,7 +393,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 |  FEATURED CASE STUDIES & ENGINEERING IMPACT                                                                          |
 |  ------------------------------------------------------------------------------------------------------------------  |
 |  +-------------------------------------------------------------------+ +-----------------------------------------+  |
-|  | TA Pro & TO Notes: Chevron Turnaround Digitalization & PWA        | | TEA-RECS (Wombat): Capital Economics     |  |
+|  | Turnaround Suite: Chevron Turnaround Digitalization & PWA         | | Economics Tools: Capital Economics       |  |
 |  | ----------------------------------------------------------------- | | --------------------------------------- |  |
 |  | Re-engineered mission-critical plant turnaround tracking platform | | High-density financial modeling tool    |  |
 |  | from ASP.NET 4.8 to .NET 8, implementing IndexedDB local storage  | | with dual-axis virtualized data grids   |  |
@@ -425,7 +425,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 |                                      |
 | [ 30m ➔ 1.5s ]                       |
 | Page Load Optimization (99.9%)       |
-| TA Pro Turnaround PWA @ Chevron      |
+| Turnaround Suite PWA @ Chevron       |
 |                                      |
 | [ 90m ➔ 15m ]                        |
 | CI/CD Pipeline Velocity (6x)         |
@@ -451,8 +451,8 @@ The content model incorporates 100% authentic, verified career facts extracted f
 +--------------------------------------+
 | FEATURED CASE STUDIES                |
 |                                      |
-| * TA Pro & TO Notes (Chevron PWA)    |
-| * TEA-RECS Economics Modeling (TCO)  |
+| * Turnaround Suite (Chevron PWA)     |
+| * Economics Tools Modeling (TCO)     |
 | * Aviata Monolith-to-SPA Migration   |
 +--------------------------------------+
 | [ View Full CV Timeline ➔ ]          |
@@ -479,7 +479,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 |  |     AtyrauTechInvest LLP / Tengizchevroil (Chevron Central Team) -- Atyrau, Kazakhstan                         |  |
 |  |     Department: TCO Digital Department | Surface Digital Platform                                              |  |
 |  |     ---------------------------------------------------------------------------------------------------------- |  |
-|  |     * Spearheaded turnaround digital transformation (TA Pro and TO Notes) deployed to 500+ field engineers.   |  |
+|  |     * Spearheaded turnaround digital transformation (Turnaround Suite) deployed to 500+ field engineers.      |  |
 |  |     * Slashed worst-case application load times from 30 minutes to 1.5 seconds via IndexedDB caching.          |  |
 |  |     * Executed backend migration from ASP.NET 4.8 / EF6 to .NET 8 / EF Core 8 with custom policy auth.         |  |
 |  |     * Architected Primavera project sync reducing sync delays from 1-3 hours down to minutes with Azure Bus.   |  |
@@ -487,7 +487,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 |  |                                                                                                                |  |
 |  | [▶] SEP 2022 — JAN 2024 | SOFTWARE DEVELOPER                                                                   |  |
 |  |     Norsec Delta Projects / Tengizchevroil (TCO Digital Department) -- Atyrau, Kazakhstan                      |  |
-|  |     Key: Built TEA-RECS (Wombat) & VISI tools; virtualized TanStack tables; 90m -> 15m CI/CD speedup.          |  |
+|  |     Key: Built Economics and Capacity Tools;       virtualized TanStack tables; 90m -> 15m CI/CD speedup.      |  |
 |  |     Tags: [React] [TypeScript] [Visx] [TanStack Table] [React Flow] [Azure DevOps] [CI/CD]                     |  |
 |  |                                                                                                                |  |
 |  | [▶] FEB 2022 — SEP 2022 | FRONTEND DEVELOPER                                                                   |  |
@@ -504,19 +504,19 @@ The content model incorporates 100% authentic, verified career facts extracted f
 |  +-- VERIFIABLE CERTIFICATIONS --------------+ +-- HONORS & RECOGNITIONS ------------+ +-- EDUCATION ----------------+  |
 |  | [🛡 SAFe 6 Practitioner]                  | | [🎖 Chevron SDP Challenge Coin (2024)]| | Satbayev University (2016-19)      |  |
 |  |   Scaled Agile Inc. | ID: SAFE-883921     | |   Surface Digital Platform Award for  | | Bachelor of Science,               |  |
-|  |   [Verify Credential ↗]                   | |   TA Pro / TO Notes PWA Upgrade.      | | Petroleum Engineering              |  |
+|  |   [Verify Credential ↗]                   | |   Turnaround Suite PWA Upgrade.       | | Petroleum Engineering              |  |
 |  |                                           | |                                       | |                                    |  |
 |  | [🛡 HTML Academy: React Developer]         | | [🎖 TCO Turnaround Excellence (2024)] | | Semey Geological College (2011-15) |  |
 |  |   Professional React Developer Program    | |   Recognition for turnaround digital  | | Associate of Science, Exploration  |  |
 |  |   [Verify Credential ↗]                   | |   transformation delivery.            | |                                    |  |
 |  |                                           | |                                       | | HTML Academy (2021-2022)           |  |
-|  | [🛡 HackerRank Verified]                  | | [🎖 TCO TEA-RECS IBP Award (2023)]    | | Profession React Developer         |  |
+|  | [🛡 HackerRank Verified]                  | | [🎖 TCO Economics Tools IBP Award (2023)] | | Profession React Developer         |  |
 |  |   Problem Solving (Adv), C#, React        | |   Key tool for Integrated Business    | |                                    |  |
 |  |   [Verify Credential ↗]                   | |   Planning (IBP 2023).                | | Languages: KK (Nat), RU (Flu), EN  |  |
 |  +-------------------------------------------+ +---------------------------------------+ +----------------------------+  |
 |                                                                                                                      |
 |  +-- PEER RECOMMENDATIONS & ENDORSEMENTS -------------------------------------------------------------------------+  |
-|  | "Angsagan demonstrated exceptional architectural clarity during the TA Pro turnaround migration. His            |  |
+|  | "Angsagan demonstrated exceptional architectural clarity during the Turnaround Suite turnaround migration. His  |  |
 |  | optimization slashed critical screen load times from 30 minutes to instantaneous response, directly             |  |
 |  | safeguarding operational continuity for our field crews." -- Lead Technical Architect, Tengizchevroil           |  |
 |  +----------------------------------------------------------------------------------------------------------------+  |
@@ -536,7 +536,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 | [▼] JAN 2024 — PRESENT               |
 | Senior Software Developer            |
 | Tengizchevroil / AtyrauTechInvest    |
-| • 30m -> 1.5s TA Pro optimization    |
+| • 30m -> 1.5s Turnaround Suite optimization |
 | • WebSQL to IndexedDB (Dexie) PWA    |
 | • .NET 8 / EF Core 8 migration       |
 | • Primavera sync via Azure Bus       |
@@ -545,7 +545,7 @@ The content model incorporates 100% authentic, verified career facts extracted f
 | [▶] SEP 2022 — JAN 2024              |
 | Software Developer                   |
 | Tengizchevroil / Norsec Delta        |
-| • TEA-RECS capital planning app      |
+| • Economics Tools capital planning app |
 | • TanStack Table + Visx charts       |
 | • 90m -> 15m CI/CD pipeline          |
 | [React] [TypeScript] [Visx] [CI/CD]  |
@@ -977,7 +977,7 @@ Applicant Tracking Systems (Workday, Greenhouse, Lever, Taleo, iCIMS) consume ca
           <summary class="no-print">Role Details & Impact</summary>
           <div class="role-content">
             <ul class="achievement-bullets">
-              <li>Engineered Tengizchevroil Economics Acceleration via Rapid Evaluation Cycle Solution (TEA-RECS / Wombat) and Visual Inspection of Shut-Ins (VISI).</li>
+              <li>Engineered economic evaluation and well shut-in analysis tools for Tengizchevroil.</li>
               <li>Developed dual-axis virtualized smart data grids combining TanStack Table with React Window and React Context state distribution.</li>
               <li>Implemented dynamic telemetry charts using Airbnb Visx and interactive oil plant topology flowcharts in React Flow.</li>
               <li>Optimized .NET WebApp CI/CD deployment pipelines on Azure DevOps, reducing build and release duration from ~90 minutes to ~15 minutes.</li>
@@ -1039,9 +1039,9 @@ Applicant Tracking Systems (Workday, Greenhouse, Lever, Taleo, iCIMS) consume ca
     <section class="resume-section" aria-labelledby="honors-heading">
       <h2 id="honors-heading">Honors & Enterprise Recognitions</h2>
       <ul class="honors-list">
-        <li><strong>Chevron Surface Digital Platform (SDP) Challenge Coin (2024):</strong> Invaluable contribution to upgrading the TA Pro and TO Notes applications to Progressive Web Apps.</li>
+        <li><strong>Chevron Surface Digital Platform (SDP) Challenge Coin (2024):</strong> Invaluable contribution to upgrading the Turnaround Suite applications to Progressive Web Apps.</li>
         <li><strong>Tengizchevroil Recognition Certificate (2024):</strong> Excellent Performance in Turnaround Digitalization.</li>
-        <li><strong>Tengizchevroil Recognition Certificate (2023):</strong> Development of TEA-RECS applications as a key tool for Integrated Business Planning (IBP).</li>
+        <li><strong>Tengizchevroil Recognition Certificate (2023):</strong> Development of Economics Tools applications as a key tool for Integrated Business Planning (IBP).</li>
       </ul>
     </section>
 
@@ -1609,6 +1609,6 @@ Emulates a tactile master engineering dossier, physical parchment, and architect
    - Lever Resume Extraction Specifications
 5. **Candidate Primary Source Records**:
    - `source/Angsagan's CV.txt` — Turnaround digitalization, load latency optimization, Primavera integration
-   - `source/FrontendAngsaganCV-0001.txt` — TEA-RECS, CI/CD pipeline acceleration, virtualized tables, Visx
+   - `source/FrontendAngsaganCV-0001.txt` — Economics Tools, CI/CD pipeline acceleration, virtualized tables, Visx
    - `source/Profile.pdf` — LinkedIn enterprise trajectory, educational history, Slb/KPO energy domain records
    - `source/angsagan_portfolio_ai_html.html` — Interactive component prototype

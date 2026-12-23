@@ -22,7 +22,7 @@ This deliverable establishes the structured, typed multilingual dataset for Angs
 3. Commercial travel platform experience at **Aviata.kz / Chocotravel.com**.
 4. Previous geological engineering career foundation at **Karachaganak Petroleum Operating (KPO)** and **Schlumberger (SLB Logelco Inc)**.
 5. GitHub repositories including `ansaganie/prices-monitor` (serverless real estate intelligence), `ansaganie/next-geo-exp` (Next.js 15 commercial corporate site), and `ansaganie/powerbi-visuals-*` (D3 custom visuals suite).
-6. Verifiable certifications (SAFe® 6 Practitioner, HTML Academy React Profession, HackerRank C# & Problem Solving) and enterprise honors (Chevron SDP Challenge Coin, TCO Turnaround Digitalization Certificate, TCO TEA-RECS Certificate).
+6. Verifiable certifications (SAFe® 6 Practitioner, HTML Academy React Profession, HackerRank C# & Problem Solving) and enterprise honors (Chevron SDP Challenge Coin, TCO Turnaround Digitalization Certificate, TCO Economics Tools Certificate).
 
 ---
 
@@ -103,10 +103,10 @@ export const projectSchema = z.object({
 
 | ID | Headline | EN Label & Project | RU Label & Project | KK Label & Project | Tech Stack |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `page-load-optimization` | **30m ➔ 1.5s** | Operational Page Load Optimization (*TA Pro & TO Notes*) | Оптимизация загрузки критических страниц (*TA Pro & TO Notes*) | Маңызды беттердің жүктелуін оңтайландыру (*TA Pro & TO Notes*) | `.NET 8`, `EF Core 8`, `IndexedDB`, `Dexie.js`, `React` |
-| `cicd-acceleration` | **90m ➔ 15m** | CI/CD Build & Deployment Velocity (*TEA-RECS*) | Ускорение CI/CD сборки и развертывания (*TEA-RECS*) | CI/CD құрастыру мен орналастыруды жеделдету (*TEA-RECS*) | `Azure DevOps`, `Docker`, `SonarQube`, `CI/CD Pipelines` |
+| `page-load-optimization` | **30m ➔ 1.5s** | Operational Page Load Optimization (*Turnaround Suite*) | Оптимизация загрузки критических страниц (*Turnaround Suite*) | Маңызды беттердің жүктелуін оңтайландыру (*Turnaround Suite*) | `.NET 8`, `EF Core 8`, `IndexedDB`, `Dexie.js`, `React` |
+| `cicd-acceleration` | **90m ➔ 15m** | CI/CD Build & Deployment Velocity (*Economics Tools*) | Ускорение CI/CD сборки и развертывания (*Economics Tools*) | CI/CD құрастыру мен орналастыруды жеделдету (*Economics Tools*) | `Azure DevOps`, `Docker`, `SonarQube`, `CI/CD Pipelines` |
 | `erp-sync-acceleration` | **1–3h ➔ Minutes** | Primavera Enterprise Synchronization (*Chevron Turnaround*) | Корпоративная интеграция с Primavera ERP (*Капремонт Chevron*) | Primavera ERP жүйесімен корпоративтік интеграция (*Күрделі жөндеу*) | `Azure Service Bus`, `Logic Apps`, `Azure WebJobs`, `Oracle Primavera` |
-| `offline-pwa-storage` | **WebSQL ➔ Dexie** | Offline-First Storage Modernization (*TA Pro PWA*) | Модернизация автономного хранилища (*TA Pro PWA*) | Дербес жергілікті жадты жаңғырту (*TA Pro PWA*) | `IndexedDB`, `Dexie.js`, `PWA`, `TypeScript`, `Service Workers` |
+| `offline-pwa-storage` | **WebSQL ➔ Dexie** | Offline-First Storage Modernization (*Turnaround Suite PWA*) | Модернизация автономного хранилища (*Turnaround Suite PWA*) | Дербес жергілікті жадты жаңғырту (*Turnaround Suite PWA*) | `IndexedDB`, `Dexie.js`, `PWA`, `TypeScript`, `Service Workers` |
 
 ### 3.3 Work Experience (Timeline Page)
 
@@ -114,12 +114,12 @@ export const projectSchema = z.object({
    - **EN**: Senior Software Developer (Chevron Central Agile Team)
    - **RU**: Ведущий разработчик ПО (Центральная Agile-команда Chevron)
    - **KK**: Жетекші бағдарламалық қамтамасыз ету әзірлеушісі (Chevron Орталық Agile тобы)
-   - *Key Impact*: Turnaround Progress (TA Pro) & Turnover Notes (TO Notes) digitalization; 30m ➔ 1.5s page speedup; offline PWA with Dexie.js; ASP.NET 4.8 to .NET 8 migration; Primavera integration.
+   - *Key Impact*: Turnaround Suite digitalization; 30m ➔ 1.5s page speedup; offline PWA with Dexie.js; ASP.NET 4.8 to .NET 8 migration; Primavera integration.
 2. **Tengizchevroil / Norsec Delta Projects** (`2022-09` — `2024-01`)
    - **EN**: Software Developer (TCO Digital Department)
    - **RU**: Разработчик программного обеспечения (Цифровой департамент ТШО)
    - **KK**: Бағдарламалық қамтамасыз ету әзірлеушісі (ТШО Сандық департаменті)
-   - *Key Impact*: TEA-RECS (Wombat) economic evaluation; VISI plant shut-in inspection; 90m ➔ 15m CI/CD pipeline speedup; TanStack Table dual-axis virtualization; Visx charts; React Flow topology diagrams.
+   - *Key Impact*: Economics Tools economic evaluation; plant shut-in inspection; 90m ➔ 15m CI/CD pipeline speedup; TanStack Table dual-axis virtualization; Visx charts; React Flow topology diagrams.
 3. **Aviata.kz** (`2022-02` — `2022-09`)
    - **EN**: Frontend Developer (Almaty, Kazakhstan)
    - **RU**: Frontend-разработчик (Алматы, Казахстан)
@@ -138,8 +138,8 @@ export const projectSchema = z.object({
 
 ### 3.4 Featured Projects
 
-1. `project-turnaround`: **Turnaround Digitalization: TA Pro & TO Notes** (Enterprise, Chevron / Tengizchevroil)
-2. `project-tea-recs`: **TEA-RECS & VISI** (Enterprise, Tengizchevroil)
+1. `project-turnaround`: **Turnaround Digitalization: Turnaround Suite** (Enterprise, Chevron / Tengizchevroil)
+2. `project-economics`: **Economics and Capacity Tools** (Enterprise, Tengizchevroil)
 3. `project-prices-monitor`: **Prices Monitor** (Open Source / Automation, GitHub: `ansaganie/prices-monitor`)
 4. `project-geo-exp`: **GeoExploration Platform** (Commercial, Next.js 15, Live: `geoexploration.kz`, GitHub: `ansaganie/next-geo-exp`)
 5. `project-powerbi-visuals`: **Power BI Custom Visuals Suite** (Open Source, GitHub: `ansaganie/powerbi-visuals-dotplot`)
@@ -152,7 +152,7 @@ export const projectSchema = z.object({
 - **HackerRank: Problem Solving (Advanced) & C#** (2023)
 - **Chevron Surface Digital Platform (SDP) Challenge Coin** (2024)
 - **Tengizchevroil Turnaround Digitalization Certificate** (2024)
-- **Tengizchevroil TEA-RECS / IBP Certificate** (2023)
+- **Tengizchevroil Economics Tools / IBP Certificate** (2023)
 
 ---
 

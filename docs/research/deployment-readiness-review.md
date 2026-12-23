@@ -80,7 +80,7 @@ A script flattened all three datasets and compared key paths, value types and st
 
 - **0 missing or extra keys** in RU and KK compared with EN. **0 type differences.** IDs, dates, enums, flags and URLs are identical; only `locale` differs.
 - All three files parse with `candidateProfileSchema` (the build calls `.parse()` in `src/utils/data.ts:8-10`).
-- Strings left identical to EN in RU/KK are proper nouns only, e.g. `"Karachaganak Petroleum Operating B.V. (KPO)"`, `"Scaled Agile, Inc."`, `"HTML Academy"`, `"TA Pro Mobile & Web PWA"`. RU also keeps `"Chevron Surface Digital Platform (SDP) Challenge Coin"` in English. No untranslated prose was found.
+- Strings left identical to EN in RU/KK are proper nouns only, e.g. `"Karachaganak Petroleum Operating B.V. (KPO)"`, `"Scaled Agile, Inc."`, `"HTML Academy"`, `"Turnaround Suite Mobile & Web PWA"`. RU also keeps `"Chevron Surface Digital Platform (SDP) Challenge Coin"` in English. No untranslated prose was found.
 - The UI dictionary in `src/utils/i18n.ts:18-166` has the same 48 keys in each locale.
 
 ---
