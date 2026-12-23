@@ -1,93 +1,50 @@
 <!doctype html>
-<!-- Source of public/og-image.png. scripts/generate-images.mjs fills the {{placeholders}} from src/data/cv-en.json. -->
+<!-- Source of public/og-image.png. scripts/generate-images.mjs fills the {{placeholders}} from src/data/cv-en.json and PanoramaScene.astro. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=JetBrains+Mono:wght@500&display=block"
+      href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&family=Golos+Text:wght@500&display=block"
       rel="stylesheet"
     />
     <style>
       * {
-        box-sizing: border-box;
         margin: 0;
       }
-      html,
-      body {
-        width: 1200px;
-        height: 630px;
-        overflow: hidden;
-      }
-      body {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 72px 80px 64px;
-        background: #f8fafc;
-        border-left: 16px solid #0369a1;
-        color: #0f172a;
-        font-family: 'Inter', sans-serif;
-        letter-spacing: -0.011em;
-      }
-      .mark {
-        width: 64px;
-        height: 64px;
-      }
-      h1 {
-        font-size: 80px;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1.05;
-      }
-      .title {
-        margin-top: 16px;
-        font-size: 40px;
-        font-weight: 600;
-        color: #0369a1;
-      }
-      .stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 36px;
-      }
-      .stack span {
-        padding: 6px 12px;
-        border: 2px solid #cbd5e1;
-        border-radius: 8px;
-        background: #ffffff;
-        color: #334155;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 20px;
-        font-weight: 500;
-      }
-      footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 32px;
-        font-size: 22px;
-        font-weight: 500;
-        color: #334155;
-        white-space: nowrap;
-      }
-      .url {
-        font-family: 'JetBrains Mono', monospace;
-        color: #0f172a;
+      svg {
+        display: block;
       }
     </style>
   </head>
   <body>
-    <div>
-      <img class="mark" src="{{favicon}}" alt="" />
-    </div>
-    <main>
-      <h1>{{name}}</h1>
-      <p class="title">{{title}}</p>
-      <div class="stack">{{stack}}</div>
-    </main>
-    <footer>
-      <span class="url">{{host}}</span>
-    </footer>
+    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+      {{astanaDefs}}
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#0d2331" />
+          <stop offset="45%" stop-color="#143356" />
+          <stop offset="100%" stop-color="#1b2042" />
+        </linearGradient>
+        <radialGradient id="glow" cx="65%" cy="84%" r="45%">
+          <stop offset="0%" stop-color="#f2a252" stop-opacity="0.6" />
+          <stop offset="45%" stop-color="#c96b4e" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#222850" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect width="1200" height="630" fill="url(#sky)" />
+      <rect width="1200" height="630" fill="url(#glow)" />
+
+      <!-- Panorama units: ground at y=698, landmarks span x 4676-5908 -->
+      <g transform="translate(-2430 137) scale(0.6)">
+        <use href="#astana-landmarks-geo" />
+      </g>
+      <rect y="556" width="1200" height="74" fill="url(#esil-water)" />
+
+      <image href="{{favicon}}" x="72" y="56" width="64" height="64" />
+      <text x="70" y="222" fill="#fff8f0" font-family="Fira Sans Extra Condensed" font-weight="800" font-size="112" letter-spacing="-1.5">{{name}}</text>
+      <text x="74" y="292" fill="#f3f7f8" font-family="Golos Text" font-weight="500" font-size="38">{{title}}</text>
+      <text x="74" y="342" fill="#ecc15f" font-family="Golos Text" font-weight="500" font-size="28">{{host}}</text>
+    </svg>
   </body>
 </html>

@@ -1,50 +1,40 @@
 # Angsagan Islyamgaliyev
 
-**Senior Full-Stack Developer** at Tengizchevroil / Chevron · Astana, Kazakhstan
+**Senior Full-Stack .NET & React Engineer** · Astana, Kazakhstan · Open to remote roles (UTC+5)
 
-I design and build fast, maintainable, and scalable full-stack web applications across .NET, React, and TypeScript.
+I have 5 years of experience building enterprise software in C#, .NET, React, Angular and Azure, currently for Chevron and Tengizchevroil. Before software, I spent 6 years in oil & gas field operations.
 
-[![Live CV](https://img.shields.io/badge/Live_CV-EN-2563eb?style=for-the-badge)](https://ansaganie.dev/cv/)
-[![Live CV RU](https://img.shields.io/badge/Live_CV-RU-2563eb?style=for-the-badge)](https://ansaganie.dev/ru/cv/)
-[![Live CV KK](https://img.shields.io/badge/Live_CV-KK-2563eb?style=for-the-badge)](https://ansaganie.dev/kk/cv/)
-
-Website: <https://ansaganie.dev> (English, Russian, Kazakh; downloadable PDF CV)
+[Website](https://ansaganie.dev/) · [Full CV](https://ansaganie.dev/cv/) · [CV as PDF](https://ansaganie.dev/cv/Angsagan_Islyamgaliyev_CV.pdf) · [LinkedIn](https://linkedin.com/in/ansaganie) · [Telegram](https://t.me/ansaganie) · [Email](mailto:ansaganie@hotmail.com)
 
 ## What I do
 
-- **Screen Performance**: Fixed the slowest operational screens used by turnaround field teams (.NET 8, EF Core 8, IndexedDB caching).
-- **Release Delivery**: Sped up .NET web app release pipelines on Azure DevOps and automated PR validation.
-- **Enterprise Integration**: Rebuilt Oracle Primavera integration on Azure Service Bus, Logic Apps, and WebJobs.
-- **Offline PWA**: Added offline support and migrated browser storage to IndexedDB (Dexie.js) for 500+ field staff.
-- **Agentic AI Development**: Claude Code, GitHub Copilot and Google Antigravity every day, with custom skills and workflows. [Claude Certified Architect – Foundations](https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923).
+- **Modernize legacy systems:** moved backend services from .NET Framework 4.8 to .NET 8 and EF Core 8, and fixed the slowest screens.
+- **Replace spreadsheets with software:** built a cargo scheduling system from scratch that fully replaced the Excel models.
+- **Make web apps work offline:** added offline support to a React PWA used by 500+ field staff.
+- **Connect enterprise systems:** rebuilt an Oracle Primavera integration on Azure Service Bus, Logic Apps and WebJobs.
+- **Develop with AI agents:** use Claude Code, GitHub Copilot and Google Antigravity every day, from specifications to end-to-end tests.
 
-## Featured projects
+## Selected projects
 
-| Project | What it is |
-| --- | --- |
-| Crude Oil Lifting and Cargo Scheduling System | Forecasts oil liftings and splits volumes between shareholders. Planners schedule and revise cargoes, enter actual volumes and compare them with the forecast. |
-| Turnaround Planning and Execution Suite | One application package for plant turnarounds: work requests and approvals, progress tracking, and handover notes. |
-| Facility Equipment Reconciliation Platform | Matches equipment records in JD Edwards with what is physically on site. Engineers verify items, mark duplicates, correct details and add photos. |
-| Security Incident Management System | Brings incident reporting and handling together, with a mobile app for staff on site. Teams update, escalate and close incidents, and discuss them by text, audio, photo and video. |
-| Operating Limits and Integrity Alerts | Checks equipment readings against safe limits and alerts engineers by email and in Salesforce. |
-| Production Economics and Capacity Planning Tools | Compares development options and helps match well output to facility capacity, so neither sits idle. |
+- **Crude Oil Lifting and Cargo Scheduling System:** forecasts oil liftings, splits volumes between shareholders and schedules cargoes. _.NET, Angular, SQL Server, Azure Functions, Azure Synapse_
+- **Turnaround Planning and Execution Suite:** handles work requests, approvals, progress tracking and handover notes for plant turnarounds. _.NET 8, React, IndexedDB, Azure Service Bus_
+- **Facility Equipment Reconciliation Platform:** matches equipment records in JD Edwards with what is physically on site. _.NET Web API, EF Core, Logic Apps, Power Apps_
+- **Security Incident Management System:** brings incident reporting and handling together, with a mobile app for staff on site. _.NET, React Native, SignalR_
+- **Operating Limits and Integrity Alerts:** checks equipment readings against safe limits and alerts engineers by email and in Salesforce. _.NET 10, Razor Pages, AVEVA PI_
+- **Production Economics and Capacity Planning Tools:** compares development options and helps match well output to facility capacity. _React, TypeScript, Visx, .NET 6_
 
 ## Tech stack
 
-![C#](https://img.shields.io/badge/C%23-512BD4?logo=dotnet&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET_8-512BD4?logo=dotnet&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0078D4?logo=microsoftazure&logoColor=white)
-![Azure DevOps](https://img.shields.io/badge/Azure_DevOps-0078D7?logo=azuredevops&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)
-![Astro](https://img.shields.io/badge/Astro-BC52EE?logo=astro&logoColor=white)
+- **Core:** C#, .NET 8 / .NET 10, ASP.NET Core Web API, TypeScript, JavaScript, React
+- **Frontend:** Angular, React Native, Vue.js, Redux Toolkit, TanStack Table, Visx, D3.js, Tailwind CSS
+- **Backend and cloud:** Entity Framework Core, SQL Server, SignalR, Azure (Service Bus, Logic Apps, Functions, Synapse), Azure DevOps, Docker
+- **AI:** Claude Code, Claude Agent SDK, Claude API, MCP, custom skills and workflows
 
-## Connect
+## Certifications
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/ansaganie)
-[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?logo=telegram&logoColor=white)](https://t.me/ansaganie)
-[![Email](https://img.shields.io/badge/Email-0078D4?logo=microsoftoutlook&logoColor=white)](mailto:ansaganie@hotmail.com)
+- [Claude Certified Architect – Foundations](https://www.credly.com/badges/7aa9d851-d27b-47e1-ac6b-77d5c2964923), Anthropic
+- [Certified Partner Specialist: Gemini Agent Development](https://www.credly.com/badges/5083221f-2b57-4174-86f9-c7614e087dbc), Google Cloud
+- [Certified Partner Specialist: Gemini Deployment](https://www.credly.com/badges/b40633dd-4792-4315-88d7-1b96a7058cef), Google Cloud
+- [Codex Deployment Practitioner](https://www.credential.net/c84304c0-e6cc-4acb-a134-0dbe121451a4), OpenAI Partner Network
+
+CV in other languages: [Русский](https://ansaganie.dev/ru/cv/) · [Қазақша](https://ansaganie.dev/kk/cv/)

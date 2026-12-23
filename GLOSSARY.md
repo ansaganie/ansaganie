@@ -45,7 +45,11 @@ The URL that lets a reader check a certification for themselves, taken from the 
 _Avoid_: Verify link (when it only points at the issuer's homepage)
 
 **Profile README**:
-The repository's root `README.md` displayed publicly on the user's GitHub profile (`github.com/ansaganie`), kept aligned with the **Summary Page**.
+The repository's root `README.md` displayed publicly on the user's GitHub profile (`github.com/ansaganie`), a short overview whose facts match the **CV Page** and which leaves work history to it.
+
+**LinkedIn Banner**:
+The wide background image behind the photo on the owner's LinkedIn profile, drawn in the site's Astana style.
+_Avoid_: Wallpaper, cover, header image
 
 **Locale**:
 A supported language variant (`en`, `ru`, `kk`) that determines the UI copy and localized resume content under explicit path routes (`/`, `/ru`, `/kk`). `en` is the priority locale; `ru` and `kk` are kept in sync with it.

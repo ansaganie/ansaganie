@@ -13,7 +13,7 @@ The toolchain is Bun (ADR 0005, superseding ADR 0003), pinned in `.bun-version`.
 - `bun run build`: static build to `dist/`
 - `bun run check`: `astro-check` type-check. Together with `build`, this is the only verification gate. There are no tests or linter.
 - `bun run generate:pdf`: runs `build`, then uses headless Chrome/Edge to print `dist/{,ru/,kk/}cv/index.html` into `public/cv/*.pdf`. If the browser isn't found, set `CHROME_PATH`.
-- `bun run generate:images`: uses the same browser to render `public/og-image.png` (from `scripts/og-image.html` and `cv-en.json`), `public/apple-touch-icon.png` and `public/favicon.ico` (from `public/favicon.svg`). Rerun it and commit the output after changing the EN name, title, availability or primary skills, or the favicon.
+- `bun run generate:images`: uses the same browser to render `public/og-image.png` (from `scripts/og-image.html` and `cv-en.json`), `assets/linkedin-banner.png` (from `scripts/linkedin-banner.html`; uploaded to LinkedIn by hand, not served by the site), `public/apple-touch-icon.png` and `public/favicon.ico` (from `public/favicon.svg`). The card and the banner reuse the Astana landmarks in `PanoramaScene.astro`. Rerun it and commit the output after changing the EN name or title, those landmarks, or the favicon.
 
 ## Architecture
 
@@ -31,7 +31,7 @@ Static Astro 7 site: three pages (**Intro Page** `/`, **Summary Page** `/summary
 ## Content rules
 
 - Copy follows the owner decisions D1–D11 in `docs/research/portfolio-ux-seo-audit.md`. They cover the public name spelling, no time or speed-up figures in claims, certifications copied from LinkedIn only, and the audience (foreign employers, remote roles).
-- `README.md` is the public GitHub profile README, not project documentation. Keep it aligned with the Summary Page content.
+- `README.md` is the public GitHub profile README, not project documentation. Its facts must match `cv-en.json`; it stays a short overview and links to the CV for work history.
 
 ## Planning
 
