@@ -408,7 +408,10 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
     }
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = motionQuery.matches;
+  // The setting decides the whole scroll layout, so start again when it changes.
+  motionQuery.addEventListener('change', () => window.location.reload());
   const header = document.getElementById('intro-header');
   const motionToggle = document.getElementById('motion-toggle');
   const pano = document.getElementById('panorama');
@@ -728,6 +731,8 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
           for (const entry of entries) {
             if (entry.isIntersecting) {
               entry.target.classList.add('is-seen');
+              // Set only here, so resuming motion later does not redraw the chart.
+              if (!document.documentElement.classList.contains('motion-off')) entry.target.classList.add('is-drawing');
               seenObserver.unobserve(entry.target);
             }
           }

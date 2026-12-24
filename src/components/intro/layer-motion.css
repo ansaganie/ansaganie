@@ -35,24 +35,24 @@
       transform-origin: center bottom;
     }
 
-    html.js:not(.motion-off) .layer--interface.is-seen .ui-bar {
+    .layer--interface.is-drawing .ui-bar {
       animation: uiBarGrow 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 50ms) both;
     }
 
-    html.js:not(.motion-off) .layer--interface.is-seen .ui-trend-line {
+    .layer--interface.is-drawing .ui-trend-line {
       stroke-dasharray: 1;
       animation: uiLineDraw 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
     }
 
-    html.js:not(.motion-off) .layer--interface.is-seen .ui-area {
+    .layer--interface.is-drawing .ui-area {
       animation: uiFadeIn 700ms ease-out 280ms both;
     }
 
-    html.js:not(.motion-off) .layer--interface.is-seen .ui-trend-dot--1 {
+    .layer--interface.is-drawing .ui-trend-dot--1 {
       animation: uiFadeIn 280ms ease-out 680ms both;
     }
 
-    html.js:not(.motion-off) .layer--interface.is-seen .ui-trend-dot--2 {
+    .layer--interface.is-drawing .ui-trend-dot--2 {
       animation: uiFadeIn 280ms ease-out 860ms both;
     }
 

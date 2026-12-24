@@ -10,7 +10,7 @@
     .cloud-drift-5 { animation: cloudDriftMid 58s ease-in-out -27s infinite alternate; }
     .cloud-drift-6 { animation: cloudDriftShort 80s ease-in-out -63s infinite alternate; }
 
-    /* ---- Semey bridge traffic (desktop: span x 486..1568) ---- */
+    /* ---- Semey bridge traffic (desktop) ---- */
     .bcar-east-1 { animation: bridgeEast 21s linear -3s infinite; }
     .bcar-east-2 { animation: bridgeEast 25s linear -11s infinite; }
     .bcar-east-3 { animation: bridgeEast 19s linear -15.5s infinite; }
@@ -19,7 +19,7 @@
     .bcar-west-2 { animation: bridgeWest 24s linear -14s infinite; }
     .bcar-west-3 { animation: bridgeWest 27s linear -22s infinite; }
 
-    /* ---- Semey bridge traffic (mobile: span x 94..528) ---- */
+    /* ---- Semey bridge traffic (mobile) ---- */
     .mcar-east-1 { animation: bridgeEastM 17s linear -5s infinite; }
     .mcar-west-1 { animation: bridgeWestM 19s linear -11s infinite; }
 

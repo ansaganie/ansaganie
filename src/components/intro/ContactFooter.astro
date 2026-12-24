@@ -228,6 +228,8 @@ const outerDiamonds = Array.from({ length: 36 }, (_, i) => (i * 360) / 36);
       try {
         await navigator.clipboard.writeText(email);
       } catch {
+        // Copying is blocked: select the address so it can be copied by hand.
+        window.getSelection()?.selectAllChildren(btn.previousElementSibling!);
         return;
       }
       show(true);
