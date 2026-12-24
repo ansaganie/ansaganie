@@ -11,7 +11,11 @@ import LayerData from './scenes/LayerData.astro';
 import LayerCloud from './scenes/LayerCloud.astro';
 import LayerAgents from './scenes/LayerAgents.astro';
 import TechList from './TechList.astro';
+import ContactFooter from './ContactFooter.astro';
 import './intro.css';
+import './scene-motion.css';
+import './layer-motion.css';
+import './contact-footer.css';
 
 interface Props {
   profile: CandidateProfile;
@@ -57,6 +61,15 @@ const stops = [
 const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} — ${t('intro.almaty.title')} — ${t('intro.astana.title')}`;
 ---
 
+<script is:inline>
+  // Restore paused motion before first paint so loops do not flash on reload.
+  try {
+    if (localStorage.getItem('intro-motion') === 'off') {
+      document.documentElement.classList.add('motion-off');
+    }
+  } catch (e) {}
+</script>
+
 <div class="intro-main" data-projects-redirect={projectsRedirectHref}>
   <!-- Header over sky; turns solid once scrolled past the panorama -->
   <header class="intro-header" id="intro-header">
@@ -88,6 +101,22 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         <a href={summaryHref}>{t('nav.summary')}</a>
         <a href={cvHref}>{t('nav.cv')}</a>
       </div>
+      <button
+        type="button"
+        class="motion-toggle"
+        id="motion-toggle"
+        aria-label={t('a11y.pauseMotion')}
+        data-label-pause={t('a11y.pauseMotion')}
+        data-label-play={t('a11y.playMotion')}
+      >
+        <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <rect x="3" y="2.5" width="3.5" height="11" rx="0.8" />
+          <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8" />
+        </svg>
+        <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M4 2.5l9 5.5-9 5.5z" />
+        </svg>
+      </button>
       <LanguageSwitcher path="/" />
     </nav>
   </header>
@@ -136,9 +165,6 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
               <h1 class="hero-name">{profile.name}</h1>
               <p class="sr-only no-print">{t('name.everyday')}</p>
               <p class="hero-title">{profile.title}</p>
-              {profile.contact.availability && (
-                <p class="hero-availability">{profile.contact.availability}</p>
-              )}
               <div class="hero-actions">
                 <a class="intro-btn intro-btn--primary" href={summaryHref}>{t('nav.summary')}</a>
                 <a class="intro-btn intro-btn--secondary" href={cvHref}>{t('nav.cv')}</a>
@@ -369,20 +395,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
     trim="#d99e2b"
   />
 
-  <section class="intro-end" aria-labelledby="intro-contact-heading">
-    <div class="intro-end-inner">
-      <div class="intro-end-text">
-        <h2 id="intro-contact-heading">{t('contact.title')}</h2>
-        <p class="intro-end-email">
-          <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
-        </p>
-      </div>
-      <div class="intro-end-actions">
-        <a class="intro-btn intro-btn--primary" href={summaryHref}>{t('nav.summary')}</a>
-        <a class="intro-btn intro-btn--secondary" href={cvHref}>{t('nav.cv')}</a>
-      </div>
-    </div>
-  </section>
+  <ContactFooter contact={profile.contact} locale={locale} />
   </main>
 </div>
 
@@ -395,18 +408,40 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
     }
   }
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = motionQuery.matches;
+  // The setting decides the whole scroll layout, so start again when it changes.
+  motionQuery.addEventListener('change', () => window.location.reload());
   const header = document.getElementById('intro-header');
+  const motionToggle = document.getElementById('motion-toggle');
   const pano = document.getElementById('panorama');
   const stage = document.getElementById('panorama-stage');
   const track = document.getElementById('pano-track');
   const stopLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.stop-link'));
   const layerSections = Array.from(document.querySelectorAll<HTMLElement>('[data-stop]'));
+  const contactFooter = document.querySelector<HTMLElement>('.contact-footer');
   const layerArt = Array.from(document.querySelectorAll<HTMLElement>('[data-layer-parallax]')).map((el) => ({
     el,
     host: el.closest<HTMLElement>('.layer'),
     speed: parseFloat(el.dataset.layerParallax || '0') || 0,
   }));
+
+  if (motionToggle && !reducedMotion) {
+    const syncMotionLabel = () => {
+      const paused = document.documentElement.classList.contains('motion-off');
+      const label = paused ? motionToggle.dataset.labelPlay : motionToggle.dataset.labelPause;
+      if (label) motionToggle.setAttribute('aria-label', label);
+    };
+    syncMotionLabel();
+    motionToggle.addEventListener('click', () => {
+      const paused = document.documentElement.classList.toggle('motion-off');
+      syncMotionLabel();
+      try {
+        if (paused) localStorage.setItem('intro-motion', 'off');
+        else localStorage.removeItem('intro-motion');
+      } catch {}
+    });
+  }
 
   function setActiveStop(id: string) {
     for (const link of stopLinks) {
@@ -514,6 +549,18 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       const trainDesk = track.querySelector<SVGGElement>('.pano-train-group');
       const trainMob = track.querySelector<SVGGElement>('.pano-train-group-m');
 
+      const parseZones = (svg: Element | null) =>
+        svg
+          ? Array.from(svg.querySelectorAll<SVGGElement>('[data-motion-zone]')).map((el) => ({
+              el,
+              from: parseFloat(el.dataset.from || '0') || 0,
+              to: parseFloat(el.dataset.to || '0') || 0,
+              live: false,
+            }))
+          : [];
+      const desktopZones = parseZones(track.querySelector('.pano-desktop'));
+      const mobileZones = parseZones(track.querySelector('.pano-mobile'));
+
       // Same condition as the phone artwork in intro.css.
       const phoneArt = window.matchMedia('(max-width: 767px) and (orientation: portrait)');
 
@@ -538,13 +585,18 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         rafId = null;
         if (hidden) return;
 
-        const p = getProgress();
-        track.style.transform = `translate3d(${(-p * maxPanX).toFixed(1)}px, 0, 0)`;
+        const panoRect = pano.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const vw = window.innerWidth || 1440;
+        const p = Math.max(0, Math.min(1, -panoRect.top / maxScroll));
+        const panX = p * maxPanX;
+        track.style.transform = `translate3d(${(-panX).toFixed(1)}px, 0, 0)`;
 
         const isMobile = phoneArt.matches;
-        const scaleToSvg = (isMobile ? 2296 : 6000) / Math.max(1, track.offsetWidth);
-        const farLag = (p * maxPanX * 0.24 * scaleToSvg).toFixed(1);
-        const midLag = (p * maxPanX * 0.12 * scaleToSvg).toFixed(1);
+        const svgWidth = isMobile ? 2296 : 6000;
+        const scaleToSvg = svgWidth / Math.max(1, track.offsetWidth);
+        const farLag = (panX * 0.24 * scaleToSvg).toFixed(1);
+        const midLag = (panX * 0.12 * scaleToSvg).toFixed(1);
 
         for (const el of farLayers) el.style.transform = `translate3d(${farLag}px, 0, 0)`;
         for (const el of midLayers) el.style.transform = `translate3d(${midLag}px, 0, 0)`;
@@ -553,13 +605,32 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         // On phones the train runs ahead and waits at the station, or it would leave the narrow screen before Almaty.
         if (trainMob) trainMob.style.transform = `translate3d(${Math.min(p * 1700, 1340).toFixed(1)}px, 0, 0)`;
 
-        updateHeader();
+        // Zones wake a full viewport width ahead and only while the panorama is within a viewport vertically.
+        const panoNear = panoRect.bottom >= -vh && panoRect.top <= vh * 2;
+        const visFromSvg = (panX - vw) * scaleToSvg;
+        const visToSvg = (panX + vw * 2) * scaleToSvg;
+        const activeZones = isMobile ? mobileZones : desktopZones;
+        const inactiveZones = isMobile ? desktopZones : mobileZones;
+        for (const z of inactiveZones) {
+          if (z.live) {
+            z.el.classList.remove('is-live');
+            z.live = false;
+          }
+        }
+        for (const z of activeZones) {
+          const shouldLive = panoNear && z.to >= visFromSvg && z.from <= visToSvg;
+          if (shouldLive !== z.live) {
+            z.el.classList.toggle('is-live', shouldLive);
+            z.live = shouldLive;
+          }
+        }
 
-        if (pano.getBoundingClientRect().bottom > window.innerHeight * 0.35 && places.length) {
+        if (header) header.classList.toggle('is-scrolled', panoRect.bottom <= 72);
+
+        if (panoRect.bottom > vh * 0.35 && places.length) {
           setActiveStop(nearestPlace(p).id);
         }
 
-        const vh = window.innerHeight || 900;
         for (const item of layerArt) {
           if (!item.host) continue;
           const rect = item.host.getBoundingClientRect();
@@ -645,5 +716,34 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       { rootMargin: '-28% 0px -44% 0px', threshold: [0, 0.25, 0.5] }
     );
     for (const s of layerSections) observer.observe(s);
+
+    if (!reducedMotion) {
+      const liveObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            entry.target.classList.toggle('is-live', entry.isIntersecting);
+          }
+        },
+        { rootMargin: '100% 0px' }
+      );
+      const seenObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-seen');
+              // Set only here, so resuming motion later does not redraw the chart.
+              if (!document.documentElement.classList.contains('motion-off')) entry.target.classList.add('is-drawing');
+              seenObserver.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.35 }
+      );
+      for (const s of layerSections) {
+        liveObserver.observe(s);
+        seenObserver.observe(s);
+      }
+      if (contactFooter) liveObserver.observe(contactFooter);
+    }
   }
 </script>

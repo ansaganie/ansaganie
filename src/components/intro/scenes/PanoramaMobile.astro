@@ -198,6 +198,22 @@ for (let x = 92; x <= 544; ) {
     <circle cx="1320" cy="112" r="1.2" /><circle cx="1440" cy="86" r="1" /><circle cx="1560" cy="144" r="1.2" /><circle cx="1640" cy="96" r="1" />
   </g>
 
+  <!-- Subtle poster clouds clear of hero and captions -->
+  <g data-motion-zone data-from="360" data-to="580">
+    <g transform="translate(468 318)">
+      <g class="anim cloud-drift-3" fill="#d8e6ee" opacity="0.18">
+        <path d="M-34 8 H36 A9 9 0 0 0 30 -8 A14 14 0 0 0 8 -15 A16 16 0 0 0 -20 -7 A10 10 0 0 0 -34 8 Z" />
+      </g>
+    </g>
+  </g>
+  <g data-motion-zone data-from="1380" data-to="1640">
+    <g transform="translate(1504 286)">
+      <g class="anim cloud-drift-5" fill="#f0d5be" opacity="0.19">
+        <path d="M-36 8 H38 A9 9 0 0 0 32 -8 A14 14 0 0 0 8 -16 A17 17 0 0 0 -22 -7 A10 10 0 0 0 -36 8 Z" />
+      </g>
+    </g>
+  </g>
+
   <!-- Far parallax plane: Semey sun, Steppe sun, Almaty massif (+1000 minus farLag 240 = 760) -->
   <g class="pano-layer-far">
     <circle cx="315" cy="548" r="42" fill="url(#pm-dawn-sun)" opacity="0.92" />
@@ -238,10 +254,10 @@ for (let x = 92; x <= 544; ) {
         <path d="M1584 644 V516 H1614 V500 H1628 V644 Z" />
         <path d="M1664 644 V532 H1696 V644 Z" />
       </g>
-      <g fill="#f7ca72" opacity="0.72">
-        <rect x="1374" y="550" width="3" height="4" /><rect x="1384" y="566" width="3" height="4" />
-        <rect x="1508" y="544" width="3" height="4" /><rect x="1596" y="532" width="3" height="4" />
-        <rect x="1674" y="548" width="3" height="4" />
+      <g data-motion-zone data-from="1700" data-to="2296" fill="#f7ca72" opacity="0.72">
+        <rect class="anim sky-win-1" x="1374" y="550" width="3" height="4" /><rect x="1384" y="566" width="3" height="4" />
+        <rect class="anim sky-win-2" x="1508" y="544" width="3" height="4" /><rect x="1596" y="532" width="3" height="4" />
+        <rect class="anim sky-win-3" x="1674" y="548" width="3" height="4" />
       </g>
     </g>
   </g>
@@ -291,12 +307,41 @@ for (let x = 92; x <= 544; ) {
       <path d={`M108 572 Q158 518 ${mx1} ${mTopY}`} fill="none" stroke="#edf2f4" stroke-width="2" />
       <path d={`M${mx1} ${mTopY} Q${mMid} ${mCtrlY} ${mx2} ${mTopY}`} fill="none" stroke="#edf2f4" stroke-width="2.2" />
       <path d={`M${mx2} ${mTopY} Q468 518 516 572`} fill="none" stroke="#edf2f4" stroke-width="2" />
-      <rect x="94" y="568" width="24" height="18" fill="#8e9aa3" />
-      <rect x="506" y="568" width="24" height="18" fill="#8e9aa3" />
+      <!-- Short approach slopes grounded to riverbank -->
+      <path d="M56 640 Q70 598 96 566 V640 Z" fill="#526470" />
+      <path d="M68 640 V612 Q78 594 88 608 V640 Z" fill="#1b3340" />
+      <path d="M54 636 Q70 596 96 566 L96 572 Q76 598 60 640 H54 Z" fill="#c3cfd6" />
+      <path d="M526 566 Q548 584 566 640 H526 Z" fill="#274a38" />
+      <path d="M526 566 Q548 584 566 640 H560 Q544 590 526 572 Z" fill="#c3cfd6" />
+      <rect x="94" y="570" width="24" height="14" fill="#8e9aa3" />
+      <rect x="506" y="570" width="24" height="14" fill="#8e9aa3" />
       <g stroke="#dce5ea" stroke-width="0.9" opacity="0.82">
         {mHangers.map((h) => (
           <line x1={h.x} y1={h.y1} x2={h.x} y2={mDeckY} />
         ))}
+      </g>
+      <!-- Mobile bridge traffic behind front pylon legs (1.35x scale) -->
+      <g data-motion-zone data-from="70" data-to="550">
+        <g transform="translate(278 565.5)" style="--ox: 278px;">
+          <g class="anim mcar-east-1">
+            <g transform="scale(1.35)">
+              <path d="M-8 -1.6 V-4.2 H-4.4 L-2.8 -6.6 H3 L5.2 -4.2 H8 V-1.6 Z" fill="#fdf9f0" />
+              <path d="M-2.2 -6 H2.6 L4.2 -4.2 H-3.6 Z" fill="#142b38" />
+              <circle cx="-4.8" cy="-1.2" r="1.3" fill="#151b21" /><circle cx="4.8" cy="-1.2" r="1.3" fill="#151b21" />
+              <circle cx="8.2" cy="-2.8" r="1" fill="#fff4c4" /><circle cx="-8.1" cy="-2.8" r="0.8" fill="#e05246" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(362 564.4)" style="--ox: 362px;">
+          <g class="anim mcar-west-1">
+            <g transform="scale(-1.35 1.35)">
+              <path d="M-8 -1.6 V-4.2 H-4.4 L-2.8 -6.6 H3 L5.2 -4.2 H8 V-1.6 Z" fill="#d44e3c" />
+              <path d="M-2.2 -6 H2.6 L4.2 -4.2 H-3.6 Z" fill="#142b38" />
+              <circle cx="-4.8" cy="-1.2" r="1.3" fill="#151b21" /><circle cx="4.8" cy="-1.2" r="1.3" fill="#151b21" />
+              <circle cx="8.2" cy="-2.8" r="1" fill="#fff4c4" /><circle cx="-8.1" cy="-2.8" r="0.8" fill="#ff6b59" />
+            </g>
+          </g>
+        </g>
       </g>
       {[mx1, mx2].map((px) => (
         <g transform={`translate(${px} 0)`}>
@@ -350,6 +395,125 @@ for (let x = 92; x <= 544; ) {
       <g fill="#235a47">
         <ellipse cx="52" cy="620" rx="5" ry="22" /><ellipse cx="134" cy="620" rx="5.5" ry="24" /><ellipse cx="218" cy="618" rx="5" ry="22" />
       </g>
+      <!-- Mobile Kok-Tobe cable car -->
+      <g data-motion-zone data-from="1200" data-to="1460">
+        <path d="M232 612 Q309 584 386 542" fill="none" stroke="#9eb3bf" stroke-width="1" opacity="0.78" />
+        <path d="M232 608 Q309 580 386 538" fill="none" stroke="#e4edf1" stroke-width="1.2" opacity="0.9" />
+        <g>
+          <polygon points="310,636 313,574 315,574 318,636" fill="#2c4352" />
+          <line x1="307" y1="574" x2="321" y2="574" stroke="#dce5eb" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+        <g transform="translate(349 561.4)" style="--ox: 349px; --oy: 561.4px;">
+          <g class="anim mkt-dn-1">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#9eb3bf" stroke-width="0.9" />
+            <rect x="-4.5" y="6" width="9" height="7" rx="1.8" fill="#136a8b" />
+            <rect x="-3.2" y="7.6" width="6.4" height="2.8" rx="0.6" fill="#f8e6b8" />
+          </g>
+        </g>
+        <g transform="translate(281.3 592.6)" style="--ox: 281.3px; --oy: 592.6px;">
+          <g class="anim mkt-dn-2">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#9eb3bf" stroke-width="0.9" />
+            <rect x="-4.5" y="6" width="9" height="7" rx="1.8" fill="#e8dfd0" />
+            <rect x="-3.2" y="7.6" width="6.4" height="2.8" rx="0.6" fill="#1d3c4d" />
+          </g>
+        </g>
+        <g transform="translate(275.1 591.2)" style="--ox: 275.1px; --oy: 591.2px;">
+          <g class="anim mkt-up-1">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#dce5eb" stroke-width="0.9" />
+            <rect x="-4.8" y="6" width="9.6" height="7.5" rx="2" fill="#a93a2b" />
+            <rect x="-3.4" y="7.6" width="6.8" height="3" rx="0.6" fill="#f8e6b8" />
+          </g>
+        </g>
+        <g transform="translate(342.9 560.4)" style="--ox: 342.9px; --oy: 560.4px;">
+          <g class="anim mkt-up-2">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#dce5eb" stroke-width="0.9" />
+            <rect x="-4.8" y="6" width="9.6" height="7.5" rx="2" fill="#d99e2b" />
+            <rect x="-3.4" y="7.6" width="6.8" height="3" rx="0.6" fill="#142b38" />
+          </g>
+        </g>
+        <rect x="216" y="601" width="24" height="22" rx="1.2" fill="#1b3949" />
+        <rect x="214" y="599" width="28" height="3.6" fill="#d8e3e8" />
+        <rect x="380" y="531" width="24" height="19" rx="1.2" fill="#1b3949" />
+        <rect x="378" y="529" width="28" height="3.6" fill="#d8e3e8" />
+      </g>
+    </g>
+
+    <!-- Mobile steppe life: pumpjack, 2 horses, yurt smoke, eagle -->
+    <g data-motion-zone data-from="600" data-to="980">
+      <g transform="translate(676 588) scale(0.62)">
+        <rect x="-26" y="-4" width="52" height="5" fill="#4f4331" />
+        <rect x="27" y="-12" width="5" height="12" fill="#2c241c" />
+        <rect x="-21" y="-17" width="14" height="13" fill="#362b21" />
+        <polygon points="-13,-4 -2,-48 2,-48 -7,-4" fill="#2c241c" />
+        <polygon points="13,-4 2,-48 -2,-48 7,-4" fill="#2c241c" />
+        <rect x="-8" y="-26" width="16" height="2.6" fill="#2c241c" />
+        <g transform="translate(-14 -14)">
+          <g class="anim pj-crank-2">
+            <circle cx="0" cy="0" r="14" fill="transparent" />
+            <rect x="-2.4" y="-11" width="4.8" height="14" rx="1.6" fill="#3e3125" />
+            <path d="M-7 4 H7 L5 12 H-5 Z" fill="#261f18" />
+            <circle cx="0" cy="0" r="2.6" fill="#6b5336" />
+          </g>
+        </g>
+        <g transform="translate(0 -48)">
+          <g class="anim pj-beam-2">
+            <circle cx="0" cy="0" r="36" fill="transparent" />
+            <line x1="-24" y1="2" x2="-19" y2="26" stroke="#2c241c" stroke-width="2" />
+            <polygon points="-27,-3 26,-4 26,3 -27,2" fill="#261f18" />
+            <path d="M23,-14 Q35,-6 32,12 L26,12 Q28,-2 22,-9 Z" fill="#2c241c" />
+            <line x1="29.5" y1="12" x2="29.5" y2="30" stroke="#4a3b2a" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="2.5" fill="#6b5336" />
+          </g>
+        </g>
+      </g>
+
+      <g transform="translate(720 622) scale(0.8)">
+        <ellipse cx="-1" cy="0.4" rx="22" ry="2.6" fill="#6e531f" opacity="0.34" />
+        <g class="anim horse-tail-1">
+          <path d="M-16 -27 Q-23 -23 -24 -12 Q-24 -7 -21 -5 Q-19 -12 -18 -20 Q-16 -23 -15 -26 Z" fill="#26160f" />
+        </g>
+        <path d="M-12 -18 L-16 -10 L-19 -2 L-17 0 H-14.5 L-15.5 -2 L-13 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H15 L14 -2 L12.5 -9 L13 -17 Z" fill="#3b2115" />
+        <path d="M-18 -24 Q-20 -29 -13 -31 Q-6 -31 2 -29 Q9 -30 14 -28 Q20 -24 19 -17 Q16 -13 10 -14 Q1 -12 -8 -15 Q-16 -15 -18 -24 Z" fill="#633622" />
+        <path d="M-15 -17 L-19 -10 L-22 -1.5 L-21 0 H-18.5 L-19.2 -2 L-15.8 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H9 L8.5 -2 L9 -9 L10.5 -16 Z" fill="#633622" />
+        <g class="anim horse-head-1">
+          <path d="M7 -27 Q14 -29 21 -21 Q27 -14 31 -6 L34 -1 Q33 1 30 0 L26 -4 Q22 -7 21 -12 Q16 -17 7 -18 Z" fill="#633622" />
+          <path d="M27 -11 L28 -15.5 L30 -10 Z" fill="#633622" />
+          <path d="M6 -28 Q13 -31 20 -23 Q25 -17 28 -12 L26 -10 Q21 -16 16 -21 Q11 -25 6 -25 Z" fill="#26160f" />
+        </g>
+      </g>
+
+      <g transform="translate(926 626) scale(-0.78 0.78)">
+        <ellipse cx="-1" cy="0.4" rx="22" ry="2.6" fill="#6e531f" opacity="0.34" />
+        <g class="anim horse-tail-3">
+          <path d="M-16 -27 Q-23 -23 -24 -12 Q-24 -7 -21 -5 Q-19 -12 -18 -20 Q-16 -23 -15 -26 Z" fill="#4c2312" />
+        </g>
+        <path d="M-12 -18 L-16 -10 L-19 -2 L-17 0 H-14.5 L-15.5 -2 L-13 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H15 L14 -2 L12.5 -9 L13 -17 Z" fill="#69341b" />
+        <path d="M-18 -24 Q-20 -29 -13 -31 Q-6 -31 2 -29 Q9 -30 14 -28 Q20 -24 19 -17 Q16 -13 10 -14 Q1 -12 -8 -15 Q-16 -15 -18 -24 Z" fill="#944d2a" />
+        <path d="M-15 -17 L-19 -10 L-22 -1.5 L-21 0 H-18.5 L-19.2 -2 L-15.8 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H9 L8.5 -2 L9 -9 L10.5 -16 Z" fill="#944d2a" />
+        <g class="anim horse-head-3">
+          <path d="M7 -27 Q14 -29 21 -21 Q27 -14 31 -6 L34 -1 Q33 1 30 0 L26 -4 Q22 -7 21 -12 Q16 -17 7 -18 Z" fill="#944d2a" />
+          <path d="M27 -11 L28 -15.5 L30 -10 Z" fill="#944d2a" />
+          <path d="M6 -28 Q13 -31 20 -23 Q25 -17 28 -12 L26 -10 Q21 -16 16 -21 Q11 -25 6 -25 Z" fill="#4c2312" />
+        </g>
+      </g>
+
+      <g transform="translate(838 558)" fill="#eef3f4">
+        <g transform="translate(1 -4) rotate(12)"><ellipse class="anim smoke-1" cx="0" cy="0" rx="4.5" ry="7.5" opacity="0.2" /></g>
+        <g transform="translate(4 -11) rotate(16)"><ellipse class="anim smoke-2" cx="0" cy="0" rx="5.5" ry="8.5" opacity="0.16" /></g>
+        <g transform="translate(9 -19) rotate(22)"><ellipse class="anim smoke-3" cx="0" cy="0" rx="6.5" ry="9.5" opacity="0.12" /></g>
+        <g transform="translate(14 -26) rotate(25)"><ellipse class="anim smoke-4" cx="0" cy="0" rx="7" ry="10" opacity="0.08" /></g>
+      </g>
+
+      <g transform="translate(860 356) scale(0.9)">
+        <g class="anim eagle-x-m">
+          <g class="anim eagle-y-m">
+            <g class="anim eagle-turn-m">
+              <path d="M-24 -5 L-21 -3 L-25 -2 L-20 0 L-23 2 L-16 2 L-14 4 L-5 2 Q-2 5 0 9 L-4 13 Q0 14 4 13 L0 9 Q2 5 5 2 L14 4 L16 2 L23 2 L20 0 L25 -2 L21 -3 L24 -5 L17 -4 Q9 -7 3 -2 L1 -7 Q0 -8 -1 -7 L-3 -2 Q-9 -7 -17 -4 Z" fill="#2c2015" />
+              <path d="M-15 -3 Q-8 -6 -3 -2 L-1 -5 L1 -5 L3 -2 Q8 -6 15 -3 Q9 -2 4 0 H-4 Q-9 -2 -15 -3 Z" fill="#9c7032" opacity="0.72" />
+            </g>
+          </g>
+        </g>
+      </g>
     </g>
 
     <!-- ==================== STEPPE YURT (moved left 60: 828 -> 768) ==================== -->
@@ -363,6 +527,45 @@ for (let x = 92; x <= 544; ) {
       <path d="M12 65 Q80 73 148 65 V72 Q80 80 12 72 Z" fill="#a93a2b" />
       <rect x="66" y="75" width="28" height="36" fill="#a93a2b" />
       <rect x="64" y="73" width="32" height="3" fill="#ecc15f" />
+    </g>
+
+    <!-- Astana LRT elevated guideway & 2-car driverless train behind landmarks -->
+    <g data-motion-zone data-from="1660" data-to="2296">
+      <g fill="#6d7e8c">
+        {[1786, 1890, 1994, 2098, 2202, 2280].map((px) => (
+          <g>
+            <rect x={px - 3} y="600" width="6" height="44" />
+            <path d={`M${px - 10} 598 H${px + 10} L${px + 6} 603 H${px - 6} Z`} fill="#8c9ca8" />
+          </g>
+        ))}
+      </g>
+      <rect x="1672" y="590" width="624" height="8" fill="#8b9aa6" />
+      <rect x="1672" y="590" width="624" height="2" fill="#d2dce2" />
+      <rect x="1672" y="596" width="624" height="2" fill="#4b5c6a" />
+      <g>
+        <rect x="1672" y="574" width="96" height="16" rx="1.5" fill="#183244" />
+        <rect x="1680" y="578" width="80" height="7" fill="#f6de9c" opacity="0.52" />
+      </g>
+      <g transform="translate(1680 590)">
+        <g class="anim lrt-train-m">
+          <rect x="0" y="-10" width="34" height="10" rx="1.6" fill="#eef4f7" />
+          <rect x="0" y="-3.2" width="34" height="2.4" fill="#2aa2bf" />
+          <rect x="34" y="-8.5" width="2.4" height="7.5" fill="#1d2f3c" />
+          <path d="M36.4 -10 H65 Q70 -10 72.5 -4.5 L73 0 H36.4 Z" fill="#eef4f7" />
+          <path d="M36.4 -3.2 H72.6 L73 0 H36.4 Z" fill="#2aa2bf" />
+          <g fill="#18384d">
+            <rect x="3" y="-8" width="28" height="3.6" rx="0.6" />
+            <rect x="39" y="-8" width="26" height="3.6" rx="0.6" />
+          </g>
+          <g fill="#fff0c4" opacity="0.88">
+            <rect x="5" y="-7.3" width="6" height="2.2" /><rect x="14" y="-7.3" width="6" height="2.2" /><rect x="23" y="-7.3" width="6" height="2.2" />
+            <rect x="41" y="-7.3" width="6" height="2.2" /><rect x="50" y="-7.3" width="6" height="2.2" /><rect x="59" y="-7.3" width="4" height="2.2" />
+          </g>
+          <circle cx="71.6" cy="-2" r="1.1" fill="#fffbe8" />
+        </g>
+      </g>
+      <path d="M1668 575 Q1720 564 1772 575 V578 H1668 Z" fill="#e4edf1" />
+      <rect x="1668" y="576" width="104" height="2" fill="#2aa2bf" />
     </g>
 
     <!-- Astana landmarks (+600 inside defs) -->
@@ -440,8 +643,8 @@ for (let x = 92; x <= 544; ) {
     </g>
 
     <!-- Steppe feather grass & tulips (moved left 60) -->
-    <g transform="translate(-60 0)">
-      <g class="feather-grass" stroke="#e3d5ab" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7">
+    <g transform="translate(-60 0)" data-motion-zone data-from="540" data-to="960">
+      <g class="feather-grass anim" stroke="#e3d5ab" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7">
         <path d="M620 744 Q628 708 616 686 M626 744 Q638 702 654 682" />
         <path d="M786 756 Q794 718 782 696 M792 756 Q806 712 824 692" />
         <path d="M948 740 Q956 704 944 682 M954 740 Q968 698 986 678" />

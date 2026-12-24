@@ -1,0 +1,395 @@
+/* Motion of the five layer drawings. Contract: see intro.css "Motion contract". */
+
+@layer components {
+  /* Pre-hide pure motion-indicator overlays when motion is off or reduced. */
+  .ui-flow-dash,
+  .ui-check-fill,
+  .ui-check-tick,
+  .cld-commit-dot,
+  .cld-pulse {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* ======================================================================
+       LAYER 1: INTERFACE
+       ====================================================================== */
+
+    /* Pre-draw hidden states apply only when JS is active and motion is enabled. */
+    html.js:not(.motion-off) .layer--interface:not(.is-seen) .ui-bar {
+      transform: scaleY(0);
+    }
+
+    html.js:not(.motion-off) .layer--interface:not(.is-seen) .ui-trend-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    html.js:not(.motion-off) .layer--interface:not(.is-seen) .ui-area,
+    html.js:not(.motion-off) .layer--interface:not(.is-seen) .ui-trend-dot {
+      opacity: 0;
+    }
+
+    .ui-bar {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .layer--interface.is-drawing .ui-bar {
+      animation: uiBarGrow 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 50ms) both;
+    }
+
+    .layer--interface.is-drawing .ui-trend-line {
+      stroke-dasharray: 1;
+      animation: uiLineDraw 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+    }
+
+    .layer--interface.is-drawing .ui-area {
+      animation: uiFadeIn 700ms ease-out 280ms both;
+    }
+
+    .layer--interface.is-drawing .ui-trend-dot--1 {
+      animation: uiFadeIn 280ms ease-out 680ms both;
+    }
+
+    .layer--interface.is-drawing .ui-trend-dot--2 {
+      animation: uiFadeIn 280ms ease-out 860ms both;
+    }
+
+    /* Looping flow-diagram edge dashes */
+    .ui-flow-dash {
+      opacity: 0.92;
+      stroke-dasharray: 8 14;
+      animation: uiFlowDash 2.6s linear infinite;
+    }
+
+    .ui-flow-dash--1 { animation-delay: -0.4s; }
+    .ui-flow-dash--2 { animation-delay: -1.6s; }
+    .ui-flow-dash--3 { animation-delay: -0.9s; }
+    .ui-flow-dash--4 { animation-delay: -2.2s; }
+    .ui-flow-dash--5 { animation-delay: -1.1s; animation-duration: 3.6s; }
+
+    /* Looping phone checklist item ticking itself every 7 s */
+    .ui-check-fill {
+      animation: uiCheckFill 7s ease-in-out -2.5s infinite;
+    }
+
+    .ui-check-tick {
+      stroke-dasharray: 1;
+      animation: uiCheckTick 7s ease-in-out -2.5s infinite;
+    }
+
+    /* ======================================================================
+       LAYER 2: SERVICES
+       ====================================================================== */
+
+    .srv-dot {
+      animation: srvDotTravel 4s linear infinite;
+    }
+
+    .srv-dot--1 { animation-duration: 3.8s; animation-delay: -1.1s; }
+    .srv-dot--2 { animation-duration: 4.4s; animation-delay: -2.7s; }
+    .srv-dot--3 { animation-duration: 4.1s; animation-delay: -0.6s; }
+    .srv-dot--4 { animation-duration: 3.2s; animation-delay: -1.9s; }
+    .srv-dot--5 { animation-duration: 4.7s; animation-delay: -3.3s; }
+
+    /* Central hub outer dashed ring rotates slowly */
+    .srv-hub-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: srvRingSpin 36s linear -12s infinite;
+    }
+
+    /* Live SignalR rings pulse outwards and fade */
+    .srv-signal {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: srvSignalPulse 3.2s ease-out infinite;
+    }
+
+    .srv-signal--1 { animation-delay: -0.8s; }
+    .srv-signal--2 { animation-delay: -2.4s; }
+
+    .srv-arc {
+      transform-box: view-box;
+      transform-origin: 42px 46px;
+      animation: srvArcPulse 3.6s ease-out infinite;
+    }
+
+    .srv-arc--1 { animation-delay: -0.5s; }
+    .srv-arc--2 { animation-delay: -2.1s; }
+
+    /* ======================================================================
+       LAYER 3: DATA
+       ====================================================================== */
+
+    /* Seamless 208 px period (4 x 52 px) conveyor stream */
+    .dat-conveyor-stream {
+      animation: datConveyor 8.4s linear -2.1s infinite;
+    }
+
+    .dat-chevron {
+      animation: datChevronPulse 2.1s ease-in-out infinite;
+    }
+
+    .dat-chevron--a { animation-delay: -0.3s; }
+    .dat-chevron--b { animation-delay: -1.0s; }
+
+    /* Highlighted SQL table row steps down through 4 rows, ~1.2 s rest on each */
+    .dat-row-highlight {
+      animation: datRowStep 6.4s ease-in-out -1.6s infinite;
+    }
+
+    /* Disk indicator bars blink softly */
+    .dat-led {
+      animation: datLedBlink 3.2s ease-in-out infinite;
+    }
+
+    .dat-led--1 { animation-duration: 2.8s; animation-delay: -0.4s; }
+    .dat-led--2 { animation-duration: 3.6s; animation-delay: -1.9s; }
+    .dat-led--3 { animation-duration: 3.1s; animation-delay: -1.1s; }
+    .dat-led--4 { animation-duration: 3.9s; animation-delay: -2.6s; }
+
+    /* ======================================================================
+       LAYER 4: CLOUD (shared 10 s pipeline story)
+       ====================================================================== */
+
+    .cld-commit-dot {
+      animation: cldCommit 10s linear -3.2s infinite;
+    }
+
+    .cld-bar {
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+
+    .cld-bar--1 {
+      animation: cldBar1 10s ease-out -3.2s infinite;
+    }
+
+    .cld-bar--2 {
+      animation: cldBar2 10s ease-out -3.2s infinite;
+    }
+
+    .cld-container-top {
+      animation: cldContainer 10s ease-in-out -3.2s infinite;
+    }
+
+    .cld-pulse {
+      animation: cldUplink 10s linear -3.2s infinite;
+    }
+
+    .cld-led--1 {
+      animation: cldLed1 10s ease-in-out -3.2s infinite;
+    }
+
+    .cld-led--2 {
+      animation: cldLed2 10s ease-in-out -3.2s infinite;
+    }
+
+    /* ======================================================================
+       LAYER 5: AI AGENTS
+       ====================================================================== */
+
+    /* Two task tiles follow the same 9.2 s desk-to-desk handoff, half a cycle apart */
+    .ag-tile--1 {
+      animation: agTileFrom1 9.2s ease-in-out -2.0s infinite;
+    }
+
+    .ag-tile--2 {
+      animation: agTileFrom2 9.2s ease-in-out -6.6s infinite;
+    }
+
+    /* Check badge pulses at 70% of 4.6 s = synchronized with both tile arrivals */
+    .ag-check-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: agBadgePulse 4.6s ease-in-out -2.0s infinite;
+    }
+
+    .ag-inspect-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: srvRingSpin 28s linear -7s infinite;
+    }
+
+    /* Soft lamp glow breathing (opacity 0.9-1) */
+    .ag-halo {
+      animation: agHaloBreath 6s ease-in-out infinite;
+    }
+
+    .ag-halo--1 { animation-duration: 5.6s; animation-delay: -0.8s; }
+    .ag-halo--2 { animation-duration: 6.4s; animation-delay: -2.7s; }
+    .ag-halo--3 { animation-duration: 5.9s; animation-delay: -4.3s; }
+  }
+
+  /* ========================================================================
+     KEYFRAMES
+     ======================================================================== */
+
+  @keyframes uiBarGrow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes uiLineDraw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes uiFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes uiFlowDash {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -22; }
+  }
+
+  @keyframes uiCheckFill {
+    0%, 14% { opacity: 0; }
+    22%, 76% { opacity: 1; }
+    88%, 100% { opacity: 0; }
+  }
+
+  @keyframes uiCheckTick {
+    0%, 16% { stroke-dashoffset: 1; opacity: 0; }
+    18% { stroke-dashoffset: 1; opacity: 1; }
+    28%, 76% { stroke-dashoffset: 0; opacity: 1; }
+    88%, 100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+
+  @keyframes srvDotTravel {
+    0% { stroke-dashoffset: 6; }
+    100% { stroke-dashoffset: -106; }
+  }
+
+  @keyframes srvRingSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes srvSignalPulse {
+    0% { transform: scale(0.5); opacity: 0; }
+    18% { opacity: 0.85; }
+    100% { transform: scale(1.22); opacity: 0; }
+  }
+
+  @keyframes srvArcPulse {
+    0% { transform: scale(0.9); opacity: 0.15; }
+    35% { opacity: 0.88; }
+    100% { transform: scale(1.08); opacity: 0.15; }
+  }
+
+  @keyframes datConveyor {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(208px, 0, 0); }
+  }
+
+  @keyframes datChevronPulse {
+    0%, 100% { transform: translate3d(-2px, 0, 0); opacity: 0.3; }
+    50% { transform: translate3d(2px, 0, 0); opacity: 0.88; }
+  }
+
+  @keyframes datRowStep {
+    0%, 19% { transform: translate3d(0, -20px, 0); opacity: 0.3; }
+    22%, 41% { transform: translate3d(0, 0, 0); opacity: 0.3; }
+    44%, 63% { transform: translate3d(0, 22px, 0); opacity: 0.3; }
+    66%, 85% { transform: translate3d(0, 44px, 0); opacity: 0.3; }
+    91% { transform: translate3d(0, 44px, 0); opacity: 0; }
+    92% { transform: translate3d(0, -20px, 0); opacity: 0; }
+    100% { transform: translate3d(0, -20px, 0); opacity: 0.3; }
+  }
+
+  @keyframes datLedBlink {
+    0%, 100% { opacity: 0.42; }
+    45%, 55% { opacity: 1; }
+  }
+
+  /* Cloud 10 s story: commit (0-20%) -> bars (18-40%) -> crane (38-54%)
+     -> uplink pulse (54-70%) -> LEDs (68-86%) -> rest (86-100%) */
+  @keyframes cldCommit {
+    0% { stroke-dashoffset: 0; opacity: 0; }
+    2% { stroke-dashoffset: -3; opacity: 1; }
+    20% { stroke-dashoffset: -98; opacity: 1; }
+    23%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+
+  @keyframes cldBar1 {
+    0%, 18% { transform: scaleX(0.12); opacity: 1; }
+    34%, 88% { transform: scaleX(1); opacity: 1; }
+    94% { transform: scaleX(1); opacity: 0; }
+    95% { transform: scaleX(0.12); opacity: 0; }
+    100% { transform: scaleX(0.12); opacity: 1; }
+  }
+
+  @keyframes cldBar2 {
+    0%, 23% { transform: scaleX(0.12); opacity: 1; }
+    39%, 88% { transform: scaleX(1); opacity: 1; }
+    94% { transform: scaleX(1); opacity: 0; }
+    95% { transform: scaleX(0.12); opacity: 0; }
+    100% { transform: scaleX(0.12); opacity: 1; }
+  }
+
+  @keyframes cldContainer {
+    0%, 36% { transform: translate3d(0, -14px, 0); }
+    52%, 90% { transform: translate3d(0, 6px, 0); }
+    99%, 100% { transform: translate3d(0, -14px, 0); }
+  }
+
+  @keyframes cldUplink {
+    0%, 53% { stroke-dashoffset: 0; opacity: 0; }
+    55% { stroke-dashoffset: -2; opacity: 1; }
+    69% { stroke-dashoffset: -98; opacity: 1; }
+    72%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+
+  @keyframes cldLed1 {
+    0%, 67%, 100% { opacity: 0.4; }
+    71%, 74%, 79%, 83% { opacity: 1; }
+    76% { opacity: 0.52; }
+    87% { opacity: 0.4; }
+  }
+
+  @keyframes cldLed2 {
+    0%, 69%, 100% { opacity: 0.4; }
+    73%, 76%, 81%, 85% { opacity: 1; }
+    78% { opacity: 0.52; }
+    89% { opacity: 0.4; }
+  }
+
+  /* AI agents desk-to-desk handoff (base translate 194,176 and 378,176) */
+  @keyframes agTileFrom1 {
+    0% { transform: translate3d(-70px, 8px, 0); opacity: 0; }
+    6% { transform: translate3d(-70px, -10px, 0); opacity: 1; }
+    29% { transform: translate3d(108px, -10px, 0); opacity: 1; }
+    35%, 49% { transform: translate3d(108px, 6px, 0); opacity: 1; }
+    55% { transform: translate3d(108px, -10px, 0); opacity: 1; }
+    79% { transform: translate3d(250px, -10px, 0); opacity: 1; }
+    85% { transform: translate3d(250px, 2px, 0); opacity: 1; }
+    92%, 100% { transform: translate3d(250px, 2px, 0); opacity: 0; }
+  }
+
+  @keyframes agTileFrom2 {
+    0% { transform: translate3d(-254px, 8px, 0); opacity: 0; }
+    6% { transform: translate3d(-254px, -10px, 0); opacity: 1; }
+    29% { transform: translate3d(-76px, -10px, 0); opacity: 1; }
+    35%, 49% { transform: translate3d(-76px, 6px, 0); opacity: 1; }
+    55% { transform: translate3d(-76px, -10px, 0); opacity: 1; }
+    79% { transform: translate3d(66px, -10px, 0); opacity: 1; }
+    85% { transform: translate3d(66px, 2px, 0); opacity: 1; }
+    92%, 100% { transform: translate3d(66px, 2px, 0); opacity: 0; }
+  }
+
+  @keyframes agBadgePulse {
+    0%, 62%, 86%, 100% { transform: scale(1); }
+    70% { transform: scale(1.18); }
+    77% { transform: scale(1.04); }
+  }
+
+  @keyframes agHaloBreath {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; }
+  }
+}

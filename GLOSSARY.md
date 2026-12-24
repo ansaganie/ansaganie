@@ -16,6 +16,10 @@ _Avoid_: Resume download, printout, paper copy, CV attachment
 The illustrated first page at `/`: a scroll from Semey over the steppe to Almaty and Astana, then down through the layers of a software system. It names the candidate and links to the other two pages.
 _Avoid_: Home page, landing page, splash screen
 
+**Contact Footer**:
+The closing section of the **Intro Page**, with the ways to reach the candidate: email, LinkedIn, GitHub and Telegram.
+_Avoid_: Site footer (the links and copyright strip under the other two pages), contact page
+
 **Summary Page**:
 The readable overview at `/summary`: professional identity, featured **Projects**, **Highlights** and tech stack.
 _Avoid_: Overview Page (its former name), portfolio page
@@ -37,7 +41,7 @@ The descriptive, reworded name a client **Project** carries on the site, in the 
 _Avoid_: Fake name, code name, brand name
 
 **Availability**:
-The line saying the candidate is open to remote roles and their time zone, shown on the **Intro Page** and the **Summary Page**.
+The line saying the candidate is open to remote roles, with their time zone and the time zones whose full working day they can cover, shown only in the **PDF CV**.
 _Avoid_: Status, open-to-work badge
 
 **Credential Link**:

@@ -25,6 +25,9 @@
       <stop offset="0%" stop-color="#6cc0de" />
       <stop offset="100%" stop-color="#236b87" />
     </linearGradient>
+    <clipPath id="dat-conveyor-clip">
+      <rect x="1" y="25" width="276" height="34" rx="3" />
+    </clipPath>
   </defs>
 
   <!-- Sedimentary horizontal bedding planes -->
@@ -47,9 +50,9 @@
     <ellipse cx="76" cy="28" rx="72" ry="20" fill="url(#dat-cap)" stroke="#b8e7f5" stroke-width="1.6" />
     <ellipse cx="76" cy="28" rx="42" ry="10" fill="#133d4f" opacity="0.45" />
     <!-- Active disk indicator bars -->
-    <rect x="26" y="60" width="16" height="6" rx="1" fill="#ecc15f" />
+    <rect class="anim dat-led dat-led--1" x="26" y="60" width="16" height="6" rx="1" fill="#ecc15f" />
     <rect x="48" y="60" width="38" height="6" rx="1" fill="#f3f7f8" opacity="0.62" />
-    <rect x="26" y="168" width="22" height="6" rx="1" fill="#6cc0de" />
+    <rect class="anim dat-led dat-led--2" x="26" y="168" width="22" height="6" rx="1" fill="#6cc0de" />
     <rect x="54" y="168" width="44" height="6" rx="1" fill="#f3f7f8" opacity="0.54" />
   </g>
 
@@ -62,9 +65,9 @@
     <path d="M2 84 A50 14 0 0 0 102 84 V90 A50 14 0 0 1 2 90 Z" fill="#6cc0de" opacity="0.58" />
     <ellipse cx="52" cy="20" rx="50" ry="14" fill="url(#dat-cap-replica)" stroke="#d2edf9" stroke-width="1.5" />
     <ellipse cx="52" cy="20" rx="28" ry="6.5" fill="#173a5e" opacity="0.45" />
-    <rect x="18" y="42" width="14" height="5" rx="1" fill="#ecc15f" />
+    <rect class="anim dat-led dat-led--3" x="18" y="42" width="14" height="5" rx="1" fill="#ecc15f" />
     <rect x="36" y="42" width="34" height="5" rx="1" fill="#f3f7f8" opacity="0.68" />
-    <rect x="18" y="124" width="18" height="5" rx="1" fill="#9ad0ee" />
+    <rect class="anim dat-led dat-led--4" x="18" y="124" width="18" height="5" rx="1" fill="#9ad0ee" />
     <rect x="40" y="124" width="36" height="5" rx="1" fill="#f3f7f8" opacity="0.58" />
   </g>
 
@@ -91,7 +94,7 @@
       <line x1="0" y1="98" x2="256" y2="98" />
     </g>
     <!-- Highlighted row -->
-    <rect x="1" y="55" width="254" height="20" fill="#d99e2b" opacity="0.2" />
+    <rect class="anim dat-row-highlight" x="1" y="55" width="254" height="19" fill="#d99e2b" opacity="0.22" />
     <!-- Data cells -->
     <rect x="14" y="42" width="34" height="4" fill="#6cc0de" opacity="0.82" />
     <rect x="78" y="42" width="46" height="4" fill="#b4c7d1" opacity="0.7" />
@@ -118,24 +121,53 @@
     <!-- Track channel linking main SQL cylinder to replica -->
     <rect x="0" y="24" width="278" height="36" rx="4" fill="#0d222b" stroke="#366c82" stroke-width="2" />
     <!-- Conveyor rollers / direction chevrons -->
-    <path d="M22 36 L30 42 L22 48 M252 36 L260 42 L252 48" fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.55" />
-    <!-- Queued message envelopes moving right -->
-    <g class="queue-packets">
-      <g transform="translate(46 28)">
-        <rect width="38" height="28" rx="3" fill="#d99e2b" stroke="#fff0c8" stroke-width="1.2" />
-        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
-      </g>
-      <g transform="translate(98 28)">
-        <rect width="38" height="28" rx="3" fill="#6cc0de" stroke="#d8f2fa" stroke-width="1.2" />
-        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
-      </g>
-      <g transform="translate(150 28)">
-        <rect width="38" height="28" rx="3" fill="#a93a2b" stroke="#f7cfc8" stroke-width="1.2" />
-        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#f3f7f8" stroke-width="2" />
-      </g>
-      <g transform="translate(202 28)">
-        <rect width="38" height="28" rx="3" fill="#ecc15f" stroke="#fff4d6" stroke-width="1.2" />
-        <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+    <g fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.55">
+      <path class="anim dat-chevron dat-chevron--a" d="M12 36 L20 42 L12 48 M242 36 L250 42 L242 48" />
+      <path class="anim dat-chevron dat-chevron--b" d="M24 36 L32 42 L24 48 M254 36 L262 42 L254 48" />
+    </g>
+    <!-- Seamless stream of message envelopes (period 208 px = 4 x 52 px) clipped to track -->
+    <g clip-path="url(#dat-conveyor-clip)">
+      <g class="anim dat-conveyor-stream">
+        <g transform="translate(-214 28)">
+          <rect width="38" height="28" rx="3" fill="#a93a2b" stroke="#f7cfc8" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#f3f7f8" stroke-width="2" />
+        </g>
+        <g transform="translate(-162 28)">
+          <rect width="38" height="28" rx="3" fill="#d99e2b" stroke="#fff0c8" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
+        <g transform="translate(-110 28)">
+          <rect width="38" height="28" rx="3" fill="#6cc0de" stroke="#d8f2fa" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
+        <g transform="translate(-58 28)">
+          <rect width="38" height="28" rx="3" fill="#ecc15f" stroke="#fff4d6" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
+        <g transform="translate(-6 28)">
+          <rect width="38" height="28" rx="3" fill="#a93a2b" stroke="#f7cfc8" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#f3f7f8" stroke-width="2" />
+        </g>
+        <g transform="translate(46 28)">
+          <rect width="38" height="28" rx="3" fill="#d99e2b" stroke="#fff0c8" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
+        <g transform="translate(98 28)">
+          <rect width="38" height="28" rx="3" fill="#6cc0de" stroke="#d8f2fa" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
+        <g transform="translate(150 28)">
+          <rect width="38" height="28" rx="3" fill="#ecc15f" stroke="#fff4d6" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
+        <g transform="translate(202 28)">
+          <rect width="38" height="28" rx="3" fill="#a93a2b" stroke="#f7cfc8" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#f3f7f8" stroke-width="2" />
+        </g>
+        <g transform="translate(254 28)">
+          <rect width="38" height="28" rx="3" fill="#d99e2b" stroke="#fff0c8" stroke-width="1.2" />
+          <path d="M4 4 L19 16 L34 4" fill="none" stroke="#0d2331" stroke-width="2" />
+        </g>
       </g>
     </g>
     <!-- Pipe connector up into table slab -->

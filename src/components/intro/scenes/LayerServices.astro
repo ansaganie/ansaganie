@@ -40,14 +40,14 @@
     <path d="M352 170 H402 Q420 170 420 198 V238 Q420 256 438 256 H472" stroke="#6cc0de" stroke-width="2.6" />
   </g>
 
-  <!-- Request packets traveling along routes (subtle transform animation in intro.css) -->
-  <g class="srv-packets">
-    <circle cx="152" cy="118" r="6" fill="#ecc15f" />
-    <circle cx="152" cy="118" r="10" fill="#ecc15f" opacity="0.24" />
-    <circle cx="176" cy="228" r="5" fill="#6cc0de" />
-    <circle cx="420" cy="122" r="5.5" fill="#ecc15f" />
-    <circle cx="412" cy="170" r="6" fill="#e07f6c" />
-    <circle cx="444" cy="256" r="5" fill="#6cc0de" />
+  <!-- Request dots traveling along routed pipes (animated in layer-motion.css; occluded by modules and hub) -->
+  <g class="srv-packets" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="anim srv-dot srv-dot--1" pathLength="100" stroke-dasharray="0.01 120" stroke-dashoffset="-28" stroke="#ecc15f" stroke-width="18" opacity="0.24" d="M92 118 H186 Q204 118 204 136 V152 Q204 170 222 170 H268" />
+    <path class="anim srv-dot srv-dot--1" pathLength="100" stroke-dasharray="0.01 120" stroke-dashoffset="-28" stroke="#ecc15f" stroke-width="10" d="M92 118 H186 Q204 118 204 136 V152 Q204 170 222 170 H268" />
+    <path class="anim srv-dot srv-dot--2" pathLength="100" stroke-dasharray="0.01 120" stroke-dashoffset="-38" stroke="#6cc0de" stroke-width="10" d="M92 228 H186 Q204 228 204 210 V192 Q204 170 222 170 H268" />
+    <path class="anim srv-dot srv-dot--3" pathLength="100" stroke-dasharray="0.01 120" stroke-dashoffset="-52" stroke="#ecc15f" stroke-width="11" d="M346 170 H402 Q420 170 420 144 V104 Q420 88 438 88 H478" />
+    <path class="anim srv-dot srv-dot--4" pathLength="100" stroke-dasharray="0.01 120" stroke-dashoffset="-50" stroke="#e07f6c" stroke-width="12" d="M346 170 H478" />
+    <path class="anim srv-dot srv-dot--5" pathLength="100" stroke-dasharray="0.01 120" stroke-dashoffset="-74" stroke="#6cc0de" stroke-width="10" d="M346 170 H402 Q420 170 420 198 V238 Q420 256 438 256 H478" />
   </g>
 
   <!-- Left Client / Edge Entry Modules -->
@@ -67,15 +67,15 @@
     <rect width="84" height="84" rx="4" fill="url(#srv-mod)" stroke="#6cc0de" stroke-width="2" />
     <!-- Mobile/field SignalR broadcast icon inside module -->
     <circle cx="42" cy="46" r="8" fill="#6cc0de" />
-    <path d="M28 46 A14 14 0 0 1 56 46" fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.72" />
-    <path d="M18 46 A24 24 0 0 1 66 46" fill="none" stroke="#6cc0de" stroke-width="1.6" opacity="0.44" />
+    <path class="anim srv-arc srv-arc--1" d="M28 46 A14 14 0 0 1 56 46" fill="none" stroke="#6cc0de" stroke-width="2" opacity="0.72" />
+    <path class="anim srv-arc srv-arc--2" d="M18 46 A24 24 0 0 1 66 46" fill="none" stroke="#6cc0de" stroke-width="1.6" opacity="0.44" />
     <rect x="24" y="64" width="36" height="5" rx="1" fill="#f3f7f8" opacity="0.72" />
   </g>
 
   <!-- Central API Gateway / Policy-Auth Hub -->
   <g transform="translate(254 102)">
     <!-- Soft outer ring showing real-time orchestration -->
-    <circle cx="52" cy="68" r="76" fill="none" stroke="#ecc15f" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.34" />
+    <circle class="anim srv-hub-ring" cx="52" cy="68" r="76" fill="none" stroke="#ecc15f" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.34" />
     <rect x="8" y="8" width="104" height="136" rx="6" fill="#120b08" opacity="0.72" />
     <rect width="104" height="136" rx="6" fill="#3a261d" stroke="#ecc15f" stroke-width="2.6" />
     <rect x="0" y="0" width="104" height="24" rx="6" fill="#a93a2b" />
@@ -106,8 +106,8 @@
     <rect width="110" height="78" rx="4" fill="url(#srv-mod)" stroke="#e07f6c" stroke-width="2" />
     <!-- Live SignalR rings -->
     <circle cx="28" cy="39" r="6" fill="#e07f6c" />
-    <circle cx="28" cy="39" r="13" fill="none" stroke="#e07f6c" stroke-width="1.6" opacity="0.72" />
-    <circle cx="28" cy="39" r="20" fill="none" stroke="#e07f6c" stroke-width="1.2" opacity="0.4" />
+    <circle class="anim srv-signal srv-signal--1" cx="28" cy="39" r="13" fill="none" stroke="#e07f6c" stroke-width="1.6" opacity="0.72" />
+    <circle class="anim srv-signal srv-signal--2" cx="28" cy="39" r="20" fill="none" stroke="#e07f6c" stroke-width="1.2" opacity="0.4" />
     <rect x="56" y="24" width="42" height="5" fill="#f3f7f8" opacity="0.85" />
     <rect x="56" y="36" width="34" height="4" fill="#ecc15f" opacity="0.72" />
     <rect x="56" y="48" width="40" height="4" fill="#b4c7d1" opacity="0.5" />

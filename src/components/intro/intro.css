@@ -158,6 +158,46 @@
     font-weight: 700;
   }
 
+  /* Hidden when JS is off or reduced motion is preferred. */
+  .motion-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 2px;
+    background: #0b1d29;
+    border: 1px solid rgba(243, 247, 248, 0.34);
+    color: #e4edf1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .motion-toggle:hover {
+    background: rgba(236, 193, 95, 0.2);
+    color: #ffffff;
+  }
+
+  .motion-toggle .icon-play {
+    display: none;
+  }
+
+  html.motion-off .motion-toggle .icon-pause {
+    display: none;
+  }
+
+  html.motion-off .motion-toggle .icon-play {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .motion-toggle {
+      display: inline-flex;
+    }
+  }
+
   /* Minimal borderless desktop-only stops list: dots only; active label shown, all on hover/focus */
   .intro-stops {
     display: none;
@@ -440,25 +480,12 @@
   }
 
   .hero-title {
-    margin: 0 0 10px;
+    margin: 0 0 24px;
     font-size: clamp(18px, 2.2vw, 24px);
     font-weight: 500;
     line-height: 1.3;
     color: #f3f7f8;
     max-width: 44ch;
-  }
-
-  .hero-availability {
-    margin: 0 0 24px;
-    font-size: 17px;
-    font-weight: 500;
-    color: #f5ebd2;
-  }
-
-  @media (min-width: 768px) {
-    .hero-availability {
-      font-size: 18px;
-    }
   }
 
   .hero-actions {
@@ -563,31 +590,39 @@
     background: #0e1f2a;
   }
 
+  /* Motion contract */
+  .anim {
+    animation-play-state: paused;
+  }
+
+  .is-live .anim {
+    animation-play-state: running;
+  }
+
+  /* Keeps non-live zones and paused states halted even if another stylesheet uses the animation shorthand. */
+  [data-motion-zone]:not(.is-live) .anim,
+  .layer:not(.is-live) .anim,
+  html.intro-tab-hidden .anim,
+  html.motion-off .anim {
+    animation-play-state: paused !important;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .feather-grass {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: grassSway 5.5s ease-in-out infinite alternate;
+      animation-name: grassSway;
+      animation-duration: 5.5s;
+      animation-timing-function: ease-in-out;
+      animation-delay: -2.1s;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
     }
-
-    .queue-packets {
-      animation: queueDrift 8s ease-in-out infinite alternate;
-    }
-  }
-
-  .intro-tab-hidden .feather-grass,
-  .intro-tab-hidden .queue-packets {
-    animation-play-state: paused !important;
   }
 
   @keyframes grassSway {
     0% { transform: skewX(-2deg); }
     100% { transform: skewX(2.4deg); }
-  }
-
-  @keyframes queueDrift {
-    0% { transform: translate3d(-4px, 0, 0); }
-    100% { transform: translate3d(10px, 0, 0); }
   }
 
   .layer {
@@ -644,8 +679,7 @@
   }
 
   @media (min-width: 1100px) {
-    .layer-inner,
-    .intro-end-inner {
+    .layer-inner {
       padding-right: 128px;
     }
   }
@@ -721,54 +755,6 @@
     display: block;
   }
 
-  /* Contact */
-  .intro-end {
-    background: #0d2331;
-    padding: clamp(52px, 8vw, 88px) 0;
-  }
-
-  .intro-end-inner {
-    width: 100%;
-    max-width: 1260px;
-    margin: 0 auto;
-    padding: 0 clamp(18px, 5vw, 64px);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-
-  .intro-end-text h2 {
-    margin: 0 0 8px;
-    font-family: var(--intro-display);
-    font-size: clamp(34px, 4.4vw, 52px);
-    font-weight: 800;
-    line-height: 0.98;
-    color: #f3f7f8;
-  }
-
-  .intro-end-email {
-    margin: 0;
-    font-size: 18px;
-  }
-
-  .intro-end-email a {
-    color: #6cc0de;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .intro-end-email a:hover {
-    color: var(--intro-gold);
-  }
-
-  .intro-end-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
   /* Phone refinements down to 320px */
   @media (max-width: 520px) {
     .intro-header {
@@ -807,12 +793,13 @@
       font-size: 11px;
     }
 
-    .hero-name {
-      font-size: clamp(38px, 12vw, 56px);
+    .motion-toggle {
+      width: 34px;
+      height: 34px;
     }
 
-    .hero-availability {
-      font-size: 17px;
+    .hero-name {
+      font-size: clamp(38px, 12vw, 56px);
     }
   }
 
@@ -855,13 +842,8 @@
     }
 
     .hero-title {
-      margin-bottom: 2px;
-      font-size: 16px;
-    }
-
-    .hero-availability {
       margin-bottom: 8px;
-      font-size: 14px;
+      font-size: 16px;
     }
 
     .hero-actions .intro-btn {
@@ -890,7 +872,7 @@
   }
 
   /* The name and the menu don't fit side by side here; the headline already shows the name. */
-  @media (max-width: 409px) {
+  @media (max-width: 449px) {
     .intro-brand-name {
       display: none;
     }
