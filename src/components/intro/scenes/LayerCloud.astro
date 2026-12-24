@@ -14,11 +14,17 @@
       <stop offset="0%" stop-color="#2c6078" />
       <stop offset="100%" stop-color="#17384a" />
     </linearGradient>
+    <clipPath id="cld-hoist-clip">
+      <rect x="-6" y="-26" width="128" height="83" />
+    </clipPath>
   </defs>
 
   <!-- Continuous CI/CD pipeline delivery rail -->
   <path d="M24 228 H564" stroke="#423632" stroke-width="16" stroke-linecap="round" />
   <path d="M24 228 H564" stroke="url(#cld-track)" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Deploy pulse along rail and up uplink into the cloud (behind nodes and cloud body) -->
+  <path class="anim cld-pulse" pathLength="100" stroke-dasharray="0.01 120" stroke-linecap="round" fill="none" stroke="#f7d57e" stroke-width="18" stroke-opacity="0.28" d="M341 228 H508 V178" />
+  <path class="anim cld-pulse" pathLength="100" stroke-dasharray="0.01 120" stroke-linecap="round" fill="none" stroke="#fff4d1" stroke-width="9" d="M341 228 H508 V178" />
 
   <!-- Stage 1 (left): Git commit branch graph -->
   <g transform="translate(22 108)">
@@ -30,6 +36,7 @@
       <line x1="22" y1="80" x2="106" y2="80" stroke="#6cc0de" />
       <path d="M36 80 C48 80 48 48 64 48 H84 C96 48 96 80 106 80" stroke="#ecc15f" />
     </g>
+    <path class="anim cld-commit-dot" pathLength="100" stroke-dasharray="0.01 120" stroke-linecap="round" fill="none" stroke="#fff4d1" stroke-width="8" d="M24 80 L36 80 C48 80 48 48 64 48 H84 C96 48 96 80 106 80" />
     <!-- Commit nodes -->
     <circle cx="24" cy="80" r="6" fill="#6cc0de" stroke="#1e1917" stroke-width="2" />
     <circle cx="64" cy="48" r="6" fill="#ecc15f" stroke="#1e1917" stroke-width="2" />
@@ -50,9 +57,9 @@
     <path d="M35 48 L40 53 L50 42" fill="none" stroke="#ecc15f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
     <!-- Green/gold quality meter bars -->
     <rect x="16" y="88" width="52" height="6" rx="1" fill="#191311" />
-    <rect x="16" y="88" width="46" height="6" rx="1" fill="#6cc0de" />
+    <rect class="anim cld-bar cld-bar--1" x="16" y="88" width="46" height="6" rx="1" fill="#6cc0de" />
     <rect x="16" y="102" width="52" height="6" rx="1" fill="#191311" />
-    <rect x="16" y="102" width="38" height="6" rx="1" fill="#ecc15f" />
+    <rect class="anim cld-bar cld-bar--2" x="16" y="102" width="38" height="6" rx="1" fill="#ecc15f" />
     <line x1="42" y1="126" x2="42" y2="140" stroke="#ecc15f" stroke-width="2.5" />
     <circle cx="42" cy="140" r="5" fill="#ecc15f" />
   </g>
@@ -65,11 +72,18 @@
       <line x1="16" y1="62" x2="16" y2="94" /><line x1="30" y1="62" x2="30" y2="94" /><line x1="44" y1="62" x2="44" y2="94" />
       <line x1="58" y1="62" x2="58" y2="94" /><line x1="72" y1="62" x2="72" y2="94" /><line x1="86" y1="62" x2="86" y2="94" /><line x1="100" y1="62" x2="100" y2="94" />
     </g>
-    <!-- Top container (felt red) -->
-    <rect x="14" y="6" width="88" height="44" rx="2" fill="#a93a2b" stroke="#f0a899" stroke-width="1.6" />
-    <g stroke="#752419" stroke-width="3">
-      <line x1="28" y1="12" x2="28" y2="44" /><line x1="42" y1="12" x2="42" y2="44" /><line x1="56" y1="12" x2="56" y2="44" /><line x1="70" y1="12" x2="70" y2="44" /><line x1="84" y1="12" x2="84" y2="44" />
+    <!-- Top container (felt red) suspended on hoist tie, clipped inside fixed hoist bracket -->
+    <g clip-path="url(#cld-hoist-clip)">
+      <g class="anim cld-container-top">
+        <line x1="58" y1="-44" x2="58" y2="6" stroke="#ecc15f" stroke-width="2" />
+        <rect x="44" y="2" width="28" height="4" rx="1" fill="#d99e2b" />
+        <rect x="14" y="6" width="88" height="44" rx="2" fill="#a93a2b" stroke="#f0a899" stroke-width="1.6" />
+        <g stroke="#752419" stroke-width="3">
+          <line x1="28" y1="12" x2="28" y2="44" /><line x1="42" y1="12" x2="42" y2="44" /><line x1="56" y1="12" x2="56" y2="44" /><line x1="70" y1="12" x2="70" y2="44" /><line x1="84" y1="12" x2="84" y2="44" />
+        </g>
+      </g>
     </g>
+    <rect x="42" y="-32" width="32" height="8" rx="2" fill="#423632" stroke="#ecc15f" stroke-width="1.4" />
     <!-- Corner crane lift tie -->
     <line x1="57" y1="100" x2="57" y2="114" stroke="#ecc15f" stroke-width="2.5" />
     <circle cx="57" cy="114" r="5" fill="#ecc15f" />
@@ -83,12 +97,12 @@
     <g transform="translate(36 74)">
       <rect width="98" height="16" rx="2" fill="#0d2331" stroke="#3c738c" stroke-width="1.2" />
       <rect x="8" y="6" width="52" height="4" fill="#6cc0de" />
-      <circle cx="84" cy="8" r="3.5" fill="#ecc15f" />
+      <circle class="anim cld-led cld-led--1" cx="84" cy="8" r="3.5" fill="#ecc15f" />
     </g>
     <g transform="translate(36 98)">
       <rect width="98" height="16" rx="2" fill="#0d2331" stroke="#3c738c" stroke-width="1.2" />
       <rect x="8" y="6" width="44" height="4" fill="#e07f6c" />
-      <circle cx="84" cy="8" r="3.5" fill="#6cc0de" />
+      <circle class="anim cld-led cld-led--2" cx="84" cy="8" r="3.5" fill="#6cc0de" />
     </g>
     <!-- Vertical deploy uplink from rail to cloud cluster -->
     <line x1="86" y1="132" x2="86" y2="182" stroke="#e07f6c" stroke-width="3" />

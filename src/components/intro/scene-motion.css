@@ -1,0 +1,369 @@
+/* Motion of the panorama scenes. Contract: see intro.css "Motion contract". */
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---- Clouds (gentle sway inside clear sky pockets) ---- */
+    .cloud-drift-1 { animation: cloudDriftWide 62s ease-in-out -18s infinite alternate; }
+    .cloud-drift-2 { animation: cloudDriftMid 74s ease-in-out -41s infinite alternate; }
+    .cloud-drift-3 { animation: cloudDriftShort 54s ease-in-out -9s infinite alternate; }
+    .cloud-drift-4 { animation: cloudDriftWide 68s ease-in-out -52s infinite alternate; }
+    .cloud-drift-5 { animation: cloudDriftMid 58s ease-in-out -27s infinite alternate; }
+    .cloud-drift-6 { animation: cloudDriftShort 80s ease-in-out -63s infinite alternate; }
+
+    /* ---- Semey bridge traffic (desktop: span x 486..1568) ---- */
+    .bcar-east-1 { animation: bridgeEast 21s linear -3s infinite; }
+    .bcar-east-2 { animation: bridgeEast 25s linear -11s infinite; }
+    .bcar-east-3 { animation: bridgeEast 19s linear -15.5s infinite; }
+    .bcar-east-bus { animation: bridgeEast 29s linear -21s infinite; }
+    .bcar-west-1 { animation: bridgeWest 20s linear -6s infinite; }
+    .bcar-west-2 { animation: bridgeWest 24s linear -14s infinite; }
+    .bcar-west-3 { animation: bridgeWest 27s linear -22s infinite; }
+
+    /* ---- Semey bridge traffic (mobile: span x 94..528) ---- */
+    .mcar-east-1 { animation: bridgeEastM 17s linear -5s infinite; }
+    .mcar-west-1 { animation: bridgeWestM 19s linear -11s infinite; }
+
+    /* ---- Steppe oil pumpjacks (beam + crank share exact period & phase) ---- */
+    .pj-beam-1 { transform-box: fill-box; transform-origin: 50% 50%; animation: pjRock 5.4s ease-in-out -1.2s infinite; }
+    .pj-crank-1 { transform-box: fill-box; transform-origin: 50% 50%; animation: pjSpin 5.4s linear -1.2s infinite; }
+    .pj-beam-2 { transform-box: fill-box; transform-origin: 50% 50%; animation: pjRock 6.2s ease-in-out -3.7s infinite; }
+    .pj-crank-2 { transform-box: fill-box; transform-origin: 50% 50%; animation: pjSpin 6.2s linear -3.7s infinite; }
+    .pj-beam-3 { transform-box: fill-box; transform-origin: 50% 50%; animation: pjRock 6.8s ease-in-out -5s infinite; }
+    .pj-crank-3 { transform-box: fill-box; transform-origin: 50% 50%; animation: pjSpin 6.8s linear -5s infinite; }
+
+    /* ---- Steppe grazing horses (rest most of the cycle; pivot at withers/croup dock) ---- */
+    .horse-head-1 { transform-origin: 12px -23px; animation: horseDipA 15s ease-in-out -4s infinite; }
+    .horse-head-2 { transform-origin: 12px -23px; animation: horseDipB 18s ease-in-out -11s infinite; }
+    .horse-head-3 { transform-origin: 12px -23px; animation: horseDipA 21s ease-in-out -14s infinite; }
+    .horse-head-4 { transform-origin: 12px -23px; animation: horseDipC 16s ease-in-out -7s infinite; }
+    .horse-head-5 { transform-origin: 12px -23px; animation: horseDipB 19s ease-in-out -2s infinite; }
+    .horse-tail-1 { transform-origin: -17px -28px; animation: horseTail 10s ease-in-out -2.5s infinite; }
+    .horse-tail-2 { transform-origin: -17px -28px; animation: horseTail 13s ease-in-out -8s infinite; }
+    .horse-tail-3 { transform-origin: -17px -28px; animation: horseTail 11.5s ease-in-out -5.5s infinite; }
+
+    /* ---- Golden eagle soaring on a slow ellipse, banking along the path tangent ---- */
+    .eagle-x { animation: eagleDX 48s linear -5s infinite; }
+    .eagle-y { animation: eagleDY 48s linear -5s infinite; }
+    .eagle-turn { transform-origin: 0px 0px; animation: eagleDTurn 48s linear -5s infinite; }
+    .eagle-x-m { animation: eagleMX 44s linear -4s infinite; }
+    .eagle-y-m { animation: eagleMY 44s linear -4s infinite; }
+    .eagle-turn-m { transform-origin: 0px 0px; animation: eagleMTurn 44s linear -4s infinite; }
+
+    /* ---- Yurt shanyraq smoke wisp ---- */
+    .smoke-1 { transform-box: fill-box; transform-origin: 50% 50%; animation: yurtSmoke 9.5s ease-out -0.6s infinite; }
+    .smoke-2 { transform-box: fill-box; transform-origin: 50% 50%; animation: yurtSmoke 9.5s ease-out -2.2s infinite; }
+    .smoke-3 { transform-box: fill-box; transform-origin: 50% 50%; animation: yurtSmoke 9.5s ease-out -3.8s infinite; }
+    .smoke-4 { transform-box: fill-box; transform-origin: 50% 50%; animation: yurtSmoke 9.5s ease-out -5.4s infinite; }
+    .smoke-5 { transform-box: fill-box; transform-origin: 50% 50%; animation: yurtSmoke 9.5s ease-out -7s infinite; }
+    .smoke-6 { transform-box: fill-box; transform-origin: 50% 50%; animation: yurtSmoke 9.5s ease-out -8.5s infinite; }
+
+    /* ---- Almaty Kok-Tobe cable car (desktop) ---- */
+    .kt-up-1 { animation: ktUp 28s linear -2s infinite; }
+    .kt-up-2 { animation: ktUp 28s linear -9s infinite; }
+    .kt-up-3 { animation: ktUp 28s linear -16s infinite; }
+    .kt-up-4 { animation: ktUp 28s linear -23s infinite; }
+    .kt-dn-1 { animation: ktDown 28s linear -4.5s infinite; }
+    .kt-dn-2 { animation: ktDown 28s linear -11.5s infinite; }
+    .kt-dn-3 { animation: ktDown 28s linear -18.5s infinite; }
+    .kt-dn-4 { animation: ktDown 28s linear -25.5s infinite; }
+
+    /* ---- Almaty Medeu-Shymbulak distant gondola (desktop) ---- */
+    .ms-up-1 { animation: msUp 38s linear -6s infinite; }
+    .ms-up-2 { animation: msUp 38s linear -25s infinite; }
+    .ms-dn-1 { animation: msDown 38s linear -14s infinite; }
+    .ms-dn-2 { animation: msDown 38s linear -33s infinite; }
+
+    /* ---- Almaty Kok-Tobe cable car (mobile) ---- */
+    .mkt-up-1 { animation: ktUpM 22s linear -3s infinite; }
+    .mkt-up-2 { animation: ktUpM 22s linear -14s infinite; }
+    .mkt-dn-1 { animation: ktDownM 22s linear -7s infinite; }
+    .mkt-dn-2 { animation: ktDownM 22s linear -18s infinite; }
+
+    /* ---- Astana LRT driverless train ---- */
+    .lrt-train { animation: lrtGlide 30s ease-in-out -5.5s infinite; }
+    .lrt-train-m { animation: lrtGlideM 28s ease-in-out -4.8s infinite; }
+
+    /* ---- Astana skyline twinkling windows ---- */
+    .sky-win-1 { animation: winPulse 14s ease-in-out -3s infinite; }
+    .sky-win-2 { animation: winPulse 19s ease-in-out -11s infinite; }
+    .sky-win-3 { animation: winPulse 23s ease-in-out -7s infinite; }
+    .sky-win-4 { animation: winPulse 29s ease-in-out -19s infinite; }
+  }
+
+  /* ================= KEYFRAMES ================= */
+
+  @keyframes cloudDriftWide {
+    0% { transform: translateX(-56px); }
+    100% { transform: translateX(56px); }
+  }
+  @keyframes cloudDriftMid {
+    0% { transform: translateX(-38px); }
+    100% { transform: translateX(38px); }
+  }
+  @keyframes cloudDriftShort {
+    0% { transform: translateX(-24px); }
+    100% { transform: translateX(24px); }
+  }
+
+  /* Each vehicle stores its reduced-motion still x in --ox so one keyframe drives all cars. */
+  @keyframes bridgeEast {
+    0%   { transform: translateX(calc(460px - var(--ox))); opacity: 0; }
+    4%   { opacity: 1; }
+    96%  { opacity: 1; }
+    100% { transform: translateX(calc(1590px - var(--ox))); opacity: 0; }
+  }
+  @keyframes bridgeWest {
+    0%   { transform: translateX(calc(1590px - var(--ox))); opacity: 0; }
+    4%   { opacity: 1; }
+    96%  { opacity: 1; }
+    100% { transform: translateX(calc(460px - var(--ox))); opacity: 0; }
+  }
+  @keyframes bridgeEastM {
+    0%   { transform: translateX(calc(76px - var(--ox))); opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { transform: translateX(calc(546px - var(--ox))); opacity: 0; }
+  }
+  @keyframes bridgeWestM {
+    0%   { transform: translateX(calc(546px - var(--ox))); opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { transform: translateX(calc(76px - var(--ox))); opacity: 0; }
+  }
+
+  @keyframes pjRock {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(10deg); }
+  }
+  @keyframes pjSpin {
+    0%   { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes horseDipA {
+    0%, 58%, 100% { transform: rotate(0deg); }
+    68%, 82%      { transform: rotate(8deg); }
+  }
+  @keyframes horseDipB {
+    0%, 40%, 100% { transform: rotate(0deg); }
+    50%, 68%      { transform: rotate(-12deg); }
+  }
+  @keyframes horseDipC {
+    0%, 62%, 100% { transform: rotate(0deg); }
+    72%, 86%      { transform: rotate(10deg); }
+  }
+  @keyframes horseTail {
+    0%, 68%, 100% { transform: rotate(0deg); }
+    74%           { transform: rotate(9deg); }
+    80%           { transform: rotate(-5deg); }
+    86%           { transform: rotate(6deg); }
+    92%           { transform: rotate(0deg); }
+  }
+
+  /* Eagle ellipse (Rx=140, Ry=38) and matching path-tangent rotation (head points up at 0deg). */
+  @keyframes eagleDX {
+    0%, 100% { transform: translateX(0px); }
+    6.25%    { transform: translateX(53.6px); }
+    12.5%    { transform: translateX(99px); }
+    18.75%   { transform: translateX(129.3px); }
+    25%      { transform: translateX(140px); }
+    31.25%   { transform: translateX(129.3px); }
+    37.5%    { transform: translateX(99px); }
+    43.75%   { transform: translateX(53.6px); }
+    50%      { transform: translateX(0px); }
+    56.25%   { transform: translateX(-53.6px); }
+    62.5%    { transform: translateX(-99px); }
+    68.75%   { transform: translateX(-129.3px); }
+    75%      { transform: translateX(-140px); }
+    81.25%   { transform: translateX(-129.3px); }
+    87.5%    { transform: translateX(-99px); }
+    93.75%   { transform: translateX(-53.6px); }
+  }
+  @keyframes eagleDY {
+    0%, 100% { transform: translateY(38px); }
+    6.25%    { transform: translateY(35.1px); }
+    12.5%    { transform: translateY(26.9px); }
+    18.75%   { transform: translateY(14.5px); }
+    25%      { transform: translateY(0px); }
+    31.25%   { transform: translateY(-14.5px); }
+    37.5%    { transform: translateY(-26.9px); }
+    43.75%   { transform: translateY(-35.1px); }
+    50%      { transform: translateY(-38px); }
+    56.25%   { transform: translateY(-35.1px); }
+    62.5%    { transform: translateY(-26.9px); }
+    68.75%   { transform: translateY(-14.5px); }
+    75%      { transform: translateY(0px); }
+    81.25%   { transform: translateY(14.5px); }
+    87.5%    { transform: translateY(26.9px); }
+    93.75%   { transform: translateY(35.1px); }
+  }
+  @keyframes eagleDTurn {
+    0%     { transform: rotate(90deg); }
+    6.25%  { transform: rotate(83.6deg); }
+    12.5%  { transform: rotate(74.8deg); }
+    18.75% { transform: rotate(56.8deg); }
+    25%    { transform: rotate(0deg); }
+    31.25% { transform: rotate(-56.8deg); }
+    37.5%  { transform: rotate(-74.8deg); }
+    43.75% { transform: rotate(-83.6deg); }
+    50%    { transform: rotate(-90deg); }
+    56.25% { transform: rotate(-96.4deg); }
+    62.5%  { transform: rotate(-105.2deg); }
+    68.75% { transform: rotate(-123.2deg); }
+    75%    { transform: rotate(-180deg); }
+    81.25% { transform: rotate(-236.8deg); }
+    87.5%  { transform: rotate(-254.8deg); }
+    93.75% { transform: rotate(-263.6deg); }
+    100%   { transform: rotate(-270deg); }
+  }
+  @keyframes eagleMX {
+    0%, 100% { transform: translateX(0px); }
+    6.25%    { transform: translateX(24.5px); }
+    12.5%    { transform: translateX(45.3px); }
+    18.75%   { transform: translateX(59.1px); }
+    25%      { transform: translateX(64px); }
+    31.25%   { transform: translateX(59.1px); }
+    37.5%    { transform: translateX(45.3px); }
+    43.75%   { transform: translateX(24.5px); }
+    50%      { transform: translateX(0px); }
+    56.25%   { transform: translateX(-24.5px); }
+    62.5%    { transform: translateX(-45.3px); }
+    68.75%   { transform: translateX(-59.1px); }
+    75%      { transform: translateX(-64px); }
+    81.25%   { transform: translateX(-59.1px); }
+    87.5%    { transform: translateX(-45.3px); }
+    93.75%   { transform: translateX(-24.5px); }
+  }
+  @keyframes eagleMY {
+    0%, 100% { transform: translateY(20px); }
+    6.25%    { transform: translateY(18.5px); }
+    12.5%    { transform: translateY(14.1px); }
+    18.75%   { transform: translateY(7.7px); }
+    25%      { transform: translateY(0px); }
+    31.25%   { transform: translateY(-7.7px); }
+    37.5%    { transform: translateY(-14.1px); }
+    43.75%   { transform: translateY(-18.5px); }
+    50%      { transform: translateY(-20px); }
+    56.25%   { transform: translateY(-18.5px); }
+    62.5%    { transform: translateY(-14.1px); }
+    68.75%   { transform: translateY(-7.7px); }
+    75%      { transform: translateY(0px); }
+    81.25%   { transform: translateY(7.7px); }
+    87.5%    { transform: translateY(14.1px); }
+    93.75%   { transform: translateY(18.5px); }
+  }
+  @keyframes eagleMTurn {
+    0%     { transform: rotate(90deg); }
+    6.25%  { transform: rotate(82.6deg); }
+    12.5%  { transform: rotate(72.6deg); }
+    18.75% { transform: rotate(53deg); }
+    25%    { transform: rotate(0deg); }
+    31.25% { transform: rotate(-53deg); }
+    37.5%  { transform: rotate(-72.6deg); }
+    43.75% { transform: rotate(-82.6deg); }
+    50%    { transform: rotate(-90deg); }
+    56.25% { transform: rotate(-97.4deg); }
+    62.5%  { transform: rotate(-107.4deg); }
+    68.75% { transform: rotate(-127deg); }
+    75%    { transform: rotate(-180deg); }
+    81.25% { transform: rotate(-233deg); }
+    87.5%  { transform: rotate(-252.6deg); }
+    93.75% { transform: rotate(-262.6deg); }
+    100%   { transform: rotate(-270deg); }
+  }
+
+  @keyframes yurtSmoke {
+    0%   { transform: translate(0px, 2px) scale(0.7); opacity: 0; }
+    20%  { opacity: 0.16; }
+    58%  { transform: translate(10px, -17px) scale(1.18); opacity: 0.1; }
+    100% { transform: translate(22px, -36px) scale(1.5); opacity: 0; }
+  }
+
+  /* Kok-Tobe uphill quadratic Bezier: P0(882,643) P1(1065,613) P2(1248,541). */
+  @keyframes ktUp {
+    0%     { transform: translate(calc(882px - var(--ox)), calc(643px - var(--oy))); opacity: 0; }
+    5%     { opacity: 1; }
+    12.5%  { transform: translate(calc(927.8px - var(--ox)), calc(634.8px - var(--oy))); }
+    25%    { transform: translate(calc(973.5px - var(--ox)), calc(625.4px - var(--oy))); }
+    37.5%  { transform: translate(calc(1019.3px - var(--ox)), calc(614.6px - var(--oy))); }
+    50%    { transform: translate(calc(1065px - var(--ox)), calc(602.5px - var(--oy))); }
+    62.5%  { transform: translate(calc(1110.8px - var(--ox)), calc(589.1px - var(--oy))); }
+    75%    { transform: translate(calc(1156.5px - var(--ox)), calc(574.4px - var(--oy))); }
+    87.5%  { transform: translate(calc(1202.3px - var(--ox)), calc(558.3px - var(--oy))); }
+    95%    { opacity: 1; }
+    100%   { transform: translate(calc(1248px - var(--ox)), calc(541px - var(--oy))); opacity: 0; }
+  }
+
+  /* Kok-Tobe downhill quadratic Bezier: P0(1248,546) P1(1065,618) P2(882,648). */
+  @keyframes ktDown {
+    0%     { transform: translate(calc(1248px - var(--ox)), calc(546px - var(--oy))); opacity: 0; }
+    5%     { opacity: 1; }
+    12.5%  { transform: translate(calc(1202.3px - var(--ox)), calc(563.3px - var(--oy))); }
+    25%    { transform: translate(calc(1156.5px - var(--ox)), calc(579.4px - var(--oy))); }
+    37.5%  { transform: translate(calc(1110.8px - var(--ox)), calc(594.1px - var(--oy))); }
+    50%    { transform: translate(calc(1065px - var(--ox)), calc(607.5px - var(--oy))); }
+    62.5%  { transform: translate(calc(1019.3px - var(--ox)), calc(619.6px - var(--oy))); }
+    75%    { transform: translate(calc(973.5px - var(--ox)), calc(630.4px - var(--oy))); }
+    87.5%  { transform: translate(calc(927.8px - var(--ox)), calc(639.8px - var(--oy))); }
+    95%    { opacity: 1; }
+    100%   { transform: translate(calc(882px - var(--ox)), calc(648px - var(--oy))); opacity: 0; }
+  }
+
+  /* Medeu-Shymbulak distant gondola: P0(632,532) P1(772,466) P2(912,386). */
+  @keyframes msUp {
+    0%     { transform: translate(calc(632px - var(--ox)), calc(532px - var(--oy))); opacity: 0; }
+    6%     { opacity: 0.8; }
+    25%    { transform: translate(calc(702px - var(--ox)), calc(498.1px - var(--oy))); }
+    50%    { transform: translate(calc(772px - var(--ox)), calc(462.5px - var(--oy))); }
+    75%    { transform: translate(calc(842px - var(--ox)), calc(425.1px - var(--oy))); }
+    94%    { opacity: 0.8; }
+    100%   { transform: translate(calc(912px - var(--ox)), calc(386px - var(--oy))); opacity: 0; }
+  }
+  @keyframes msDown {
+    0%     { transform: translate(calc(912px - var(--ox)), calc(389px - var(--oy))); opacity: 0; }
+    6%     { opacity: 0.76; }
+    25%    { transform: translate(calc(842px - var(--ox)), calc(428.1px - var(--oy))); }
+    50%    { transform: translate(calc(772px - var(--ox)), calc(465.5px - var(--oy))); }
+    75%    { transform: translate(calc(702px - var(--ox)), calc(501.1px - var(--oy))); }
+    94%    { opacity: 0.76; }
+    100%   { transform: translate(calc(632px - var(--ox)), calc(535px - var(--oy))); opacity: 0; }
+  }
+
+  /* Mobile Kok-Tobe (inside Almaty translate(1000 0)): P0(232,608) P1(309,580) P2(386,538). */
+  @keyframes ktUpM {
+    0%     { transform: translate(calc(232px - var(--ox)), calc(608px - var(--oy))); opacity: 0; }
+    6%     { opacity: 1; }
+    25%    { transform: translate(calc(270.5px - var(--ox)), calc(593.1px - var(--oy))); }
+    50%    { transform: translate(calc(309px - var(--ox)), calc(576.5px - var(--oy))); }
+    75%    { transform: translate(calc(347.5px - var(--ox)), calc(558.1px - var(--oy))); }
+    94%    { opacity: 1; }
+    100%   { transform: translate(calc(386px - var(--ox)), calc(538px - var(--oy))); opacity: 0; }
+  }
+  @keyframes ktDownM {
+    0%     { transform: translate(calc(386px - var(--ox)), calc(542px - var(--oy))); opacity: 0; }
+    6%     { opacity: 1; }
+    25%    { transform: translate(calc(347.5px - var(--ox)), calc(562.1px - var(--oy))); }
+    50%    { transform: translate(calc(309px - var(--ox)), calc(580.5px - var(--oy))); }
+    75%    { transform: translate(calc(270.5px - var(--ox)), calc(597.1px - var(--oy))); }
+    94%    { opacity: 1; }
+    100%   { transform: translate(calc(232px - var(--ox)), calc(612px - var(--oy))); opacity: 0; }
+  }
+
+  /* LRT train glides right from station, pauses past edge, returns with gentle ease. */
+  @keyframes lrtGlide {
+    0%, 7%    { transform: translateX(0px); }
+    47%, 53%  { transform: translateX(1600px); }
+    93%, 100% { transform: translateX(0px); }
+  }
+  @keyframes lrtGlideM {
+    0%, 7%    { transform: translateX(0px); }
+    47%, 53%  { transform: translateX(650px); }
+    93%, 100% { transform: translateX(0px); }
+  }
+
+  @keyframes winPulse {
+    0%, 38%, 100% { opacity: 0.72; }
+    46%, 72%      { opacity: 0.14; }
+    80%           { opacity: 0.72; }
+  }
+}

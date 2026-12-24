@@ -337,6 +337,44 @@ for (let x = 384; x <= 1626; ) {
     <circle cx="3720" cy="168" r="1" /><circle cx="4080" cy="188" r="1" />
   </g>
 
+  <!-- Poster clouds kept clear of hero text (x 0-700) and scene captions (top-left y<290) -->
+  <g data-motion-zone data-from="780" data-to="1540">
+    <g transform="translate(950 218)">
+      <g class="anim cloud-drift-1" fill="#e5c8bc" opacity="0.18">
+        <path d="M-46 10 H48 A12 12 0 0 0 42 -12 A18 18 0 0 0 12 -20 A22 22 0 0 0 -28 -10 A13 13 0 0 0 -46 10 Z" />
+      </g>
+    </g>
+    <g transform="translate(1310 162)">
+      <g class="anim cloud-drift-2" fill="#cad8e6" opacity="0.16">
+        <path d="M-56 12 H58 A14 14 0 0 0 50 -12 A20 20 0 0 0 16 -24 A24 24 0 0 0 -30 -12 A14 14 0 0 0 -56 12 Z" />
+      </g>
+    </g>
+  </g>
+  <g data-motion-zone data-from="2080" data-to="2700">
+    <g transform="translate(2210 158)">
+      <g class="anim cloud-drift-3" fill="#d8edf5" opacity="0.22">
+        <path d="M-44 10 H46 A11 11 0 0 0 40 -10 A17 17 0 0 0 10 -18 A20 20 0 0 0 -26 -9 A12 12 0 0 0 -44 10 Z" />
+      </g>
+    </g>
+    <g transform="translate(2510 214)">
+      <g class="anim cloud-drift-4" fill="#e4f0f2" opacity="0.19">
+        <path d="M-54 11 H56 A13 13 0 0 0 48 -11 A20 20 0 0 0 14 -22 A22 22 0 0 0 -28 -10 A13 13 0 0 0 -54 11 Z" />
+      </g>
+    </g>
+  </g>
+  <g data-motion-zone data-from="3420" data-to="4320">
+    <g transform="translate(3610 172)">
+      <g class="anim cloud-drift-5" fill="#f0d5be" opacity="0.2">
+        <path d="M-50 11 H52 A12 12 0 0 0 44 -11 A18 18 0 0 0 12 -20 A21 21 0 0 0 -28 -10 A13 13 0 0 0 -50 11 Z" />
+      </g>
+    </g>
+    <g transform="translate(4150 148)">
+      <g class="anim cloud-drift-6" fill="#ecc8b4" opacity="0.17">
+        <path d="M-40 9 H42 A10 10 0 0 0 36 -9 A15 15 0 0 0 8 -17 A18 18 0 0 0 -22 -8 A11 11 0 0 0 -40 9 Z" />
+      </g>
+    </g>
+  </g>
+
   <!-- 2. Far parallax plane: suns and far Ile Alatau range -->
   <g class="pano-layer-far">
     <!-- Semey dawn sun low behind the suspension bridge and ribbon pines -->
@@ -386,6 +424,47 @@ for (let x = 384; x <= 1626; ) {
         <path d="M598 564 l10-34 10 34z M618 558 l12-42 12 42z M642 558 l9-30 9 30z M788 530 l11-36 11 36z M810 524 l13-44 13 44z M834 526 l10-32 10 32z" />
         <path d="M976 502 l11-36 11 36z M998 498 l12-42 12 42z M1022 498 l10-32 10 32z M1256 544 l10-34 10 34z M1278 550 l12-40 12 40z M1302 556 l9-28 9 28z" />
       </g>
+      <!-- Distant Medeu to Shymbulak gondola line on the main massif -->
+      <g data-motion-zone data-from="2950" data-to="3800">
+        <path d="M632 532 Q772 466 912 386" fill="none" stroke="#a6bfd0" stroke-width="0.9" opacity="0.58" />
+        <path d="M632 535 Q772 469 912 389" fill="none" stroke="#8da8ba" stroke-width="0.8" opacity="0.46" />
+        <!-- Mid pylon -->
+        <g stroke="#5b788e" stroke-width="1" opacity="0.72">
+          <line x1="784" y1="454" x2="784" y2="486" />
+          <line x1="777" y1="456" x2="791" y2="456" />
+        </g>
+        <!-- Uphill tiny pale gondolas -->
+        <g transform="translate(710.4 493.9)" style="--ox: 710.4px; --oy: 493.9px;">
+          <g class="anim ms-up-1" opacity="0.8">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#9ab5c7" stroke-width="0.7" />
+            <rect x="-2.4" y="4" width="4.8" height="4" rx="1" fill="#e6edf2" />
+          </g>
+        </g>
+        <g transform="translate(833.6 429.7)" style="--ox: 833.6px; --oy: 429.7px;">
+          <g class="anim ms-up-2" opacity="0.8">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#9ab5c7" stroke-width="0.7" />
+            <rect x="-2.4" y="4" width="4.8" height="4" rx="1" fill="#e6edf2" />
+          </g>
+        </g>
+        <!-- Downhill tiny pale gondolas -->
+        <g transform="translate(856 420.4)" style="--ox: 856px; --oy: 420.4px;">
+          <g class="anim ms-dn-1" opacity="0.76">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#8da8ba" stroke-width="0.7" />
+            <rect x="-2.4" y="4" width="4.8" height="4" rx="1" fill="#b8cedb" />
+          </g>
+        </g>
+        <g transform="translate(688 508)" style="--ox: 688px; --oy: 508px;">
+          <g class="anim ms-dn-2" opacity="0.76">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#8da8ba" stroke-width="0.7" />
+            <rect x="-2.4" y="4" width="4.8" height="4" rx="1" fill="#b8cedb" />
+          </g>
+        </g>
+        <!-- Tiny pale base & upper sheds -->
+        <rect x="622" y="527" width="16" height="10" rx="1" fill="#5e7a8e" opacity="0.8" />
+        <rect x="620" y="526" width="20" height="2.4" fill="#a8c0cf" opacity="0.78" />
+        <rect x="904" y="381" width="15" height="9" rx="1" fill="#708b9e" opacity="0.8" />
+        <rect x="902" y="380" width="19" height="2.4" fill="#dce5eb" opacity="0.82" />
+      </g>
     </g>
   </g>
 
@@ -426,15 +505,15 @@ for (let x = 384; x <= 1626; ) {
         <path d="M4220 698 V516 L4256 498 V698 Z" />
         <path d="M4264 698 V548 H4308 V526 H4320 V698 Z" />
       </g>
-      <g fill="#f7ca72" opacity="0.72">
-        <rect x="2904" y="606" width="4" height="5" /><rect x="2916" y="622" width="4" height="5" />
-        <rect x="3288" y="572" width="4" height="5" /><rect x="3302" y="590" width="4" height="5" />
-        <rect x="3370" y="476" width="3" height="5" /><rect x="3382" y="492" width="3" height="5" /><rect x="3370" y="514" width="3" height="5" /><rect x="3382" y="534" width="3" height="5" />
-        <rect x="3508" y="536" width="4" height="5" /><rect x="3526" y="554" width="4" height="5" /><rect x="3514" y="576" width="4" height="5" />
-        <rect x="3778" y="518" width="4" height="5" /><rect x="3796" y="538" width="4" height="5" /><rect x="3786" y="562" width="4" height="5" />
-        <rect x="3988" y="500" width="4" height="5" /><rect x="4004" y="518" width="4" height="5" /><rect x="4016" y="540" width="4" height="5" />
-        <rect x="4060" y="556" width="4" height="5" /><rect x="4074" y="572" width="4" height="5" />
-        <rect x="4232" y="530" width="4" height="5" /><rect x="4244" y="548" width="4" height="5" /><rect x="4276" y="562" width="4" height="5" /><rect x="4290" y="578" width="4" height="5" />
+      <g data-motion-zone data-from="4560" data-to="6000" fill="#f7ca72" opacity="0.72">
+        <rect x="2904" y="606" width="4" height="5" /><rect class="anim sky-win-1" x="2916" y="622" width="4" height="5" />
+        <rect class="anim sky-win-2" x="3288" y="572" width="4" height="5" /><rect x="3302" y="590" width="4" height="5" />
+        <rect x="3370" y="476" width="3" height="5" /><rect class="anim sky-win-3" x="3382" y="492" width="3" height="5" /><rect x="3370" y="514" width="3" height="5" /><rect class="anim sky-win-4" x="3382" y="534" width="3" height="5" />
+        <rect class="anim sky-win-2" x="3508" y="536" width="4" height="5" /><rect x="3526" y="554" width="4" height="5" /><rect x="3514" y="576" width="4" height="5" />
+        <rect x="3778" y="518" width="4" height="5" /><rect class="anim sky-win-1" x="3796" y="538" width="4" height="5" /><rect x="3786" y="562" width="4" height="5" />
+        <rect class="anim sky-win-4" x="3988" y="500" width="4" height="5" /><rect x="4004" y="518" width="4" height="5" /><rect x="4016" y="540" width="4" height="5" />
+        <rect x="4060" y="556" width="4" height="5" /><rect class="anim sky-win-3" x="4074" y="572" width="4" height="5" />
+        <rect x="4232" y="530" width="4" height="5" /><rect x="4244" y="548" width="4" height="5" /><rect class="anim sky-win-2" x="4276" y="562" width="4" height="5" /><rect x="4290" y="578" width="4" height="5" />
       </g>
     </g>
   </g>
@@ -466,7 +545,7 @@ for (let x = 384; x <= 1626; ) {
         );
       })}
       <!-- Dark undergrowth bank line grounding the forest edge -->
-      <path d="M280 646 Q370 627 470 631 H1500 Q1620 622 1800 646 Z" fill="#1f4236" />
+      <path d="M280 646 Q370 627 470 631 H1500 Q1576 626 1648 634 Q1692 639 1722 646 Z" fill="#1f4236" />
     </g>
 
     <!-- Old Semey town (x 0-420): low brick merchant houses & round white-and-brick fire watchtower -->
@@ -569,7 +648,7 @@ for (let x = 384; x <= 1626; ) {
       </g>
       <!-- Gentle green-to-gold bank shoulders tucking both ends of the river -->
       <path d="M366 694 Q414 646 476 632 L456 694 Z" fill="#1b3e33" />
-      <path d="M1508 632 Q1568 648 1640 694 H1522 Q1520 660 1508 632 Z" fill="#2c533c" />
+      <path d="M1506 632 Q1560 618 1626 634 Q1688 648 1758 666 Q1714 674 1628 672 Q1550 670 1506 632 Z" fill="#2c533c" opacity="0.9" />
       <!-- Subtle shoreline highlight -->
       <path d="M462 632 Q700 626 980 632 Q1280 638 1538 632" fill="none" stroke="#c89f86" stroke-width="1" opacity="0.45" />
     </g>
@@ -583,14 +662,27 @@ for (let x = 384; x <= 1626; ) {
         <path d={`M${bridgeX2 - 6} ${cableTopY - 3} Q${rightCtrlX - 6} ${rightCtrlY - 3} ${rightAnchorX - 6} ${rightAnchorY - 2}`} />
       </g>
 
-      <!-- Concrete approach ramps and anchorages at both banks -->
+      <!-- Concrete approach ramps and anchorages at both banks, carrying the deck into town and pines -->
       <g>
+        <!-- Left viaduct approach sloping down into old Semey -->
+        <path d="M380 688 Q428 648 488 606 L488 694 H380 Z" fill="#526470" />
+        <path d="M398 694 V674 Q414 654 430 666 V694 Z" fill="#1b3340" />
+        <path d="M442 694 V650 Q458 634 474 646 V694 Z" fill="#234154" />
+        <path d="M376 686 Q426 646 488 606 L488 614 Q432 652 384 694 H376 Z" fill="#c3cfd6" />
+        <path d="M376 689 Q426 649 488 611 L488 614 Q432 652 384 694 H376 Z" fill="#6f808c" />
         <path d="M472 634 L526 606 H548 V634 Z" fill="#8e9aa3" />
-        <rect x="498" y="616" width="38" height="22" fill="#aab6bd" />
-        <rect x="494" y="614" width="44" height="4" fill="#d3dce0" />
-        <path d="M1504 634 L1528 606 L1582 634 Z" fill="#8e9aa3" />
-        <rect x="1512" y="616" width="40" height="22" fill="#aab6bd" />
-        <rect x="1508" y="614" width="46" height="4" fill="#d3dce0" />
+        <rect x="488" y="614" width="46" height="18" fill="#8e9aa3" />
+        <rect x="488" y="613" width="48" height="3" fill="#b8c4cc" />
+        <!-- Right approach road descending behind pines into an organic bank shoulder -->
+        <path d="M1508 632 L1532 608 H1566 V632 Z" fill="#8e9aa3" />
+        <rect x="1508" y="613" width="58" height="3" fill="#b8c4cc" />
+        <path d="M1564 606 Q1602 616 1646 636 L1642 641 Q1598 622 1564 614 Z" fill="#c3cfd6" />
+        <path d="M1564 611 Q1600 620 1644 639 L1642 641 Q1598 622 1564 614 Z" fill="#6f808c" />
+        <!-- Smooth natural bank merging down into the golden hill (no hard edges or pointy tails) -->
+        <path d="M1516 644 Q1556 616 1602 622 Q1654 628 1720 656 Q1658 660 1592 658 Q1546 656 1516 644 Z" fill="#264b37" />
+        <path d="M1532 648 Q1576 626 1624 632 Q1670 638 1714 654 Q1658 656 1604 656 Q1558 656 1532 648 Z" fill="#3a5e3c" opacity="0.62" />
+        <!-- Layered pine tufts tucking the road exit -->
+        <path d="M1612 646 l9-28 9 28z M1628 650 l12-34 12 34z M1648 652 l10-28 10 28z M1664 652 l8-22 8 22z" fill="#173832" />
       </g>
 
       <!-- Vertical hangers computed from exact parabola & backstay curves -->
@@ -601,6 +693,89 @@ for (let x = 384; x <= 1626; ) {
         {sideHangers.map((h) => (
           <line x1={h.x} y1={h.y1} x2={h.x} y2={h.y2} />
         ))}
+      </g>
+
+      <!-- Bridge traffic: behind front pylon legs, in front of back cable and hangers -->
+      <g data-motion-zone data-from="460" data-to="1590">
+        <!-- Far lane (westbound, 1.4x scale) -->
+        <g transform="translate(650 604.2)" style="--ox: 650px;">
+          <g class="anim bcar-west-1">
+            <g transform="scale(-1.4 1.4)">
+              <path d="M-9 -2 V-5 H-5 L-3 -7.8 H3.5 L6 -5 H9 V-2 Z" fill="#b3c4cf" />
+              <path d="M-2.4 -7.2 H3 L5 -5 H-4 Z" fill="#142b38" />
+              <circle cx="-5.5" cy="-1.4" r="1.5" fill="#151b21" /><circle cx="5.5" cy="-1.4" r="1.5" fill="#151b21" />
+              <circle cx="9.2" cy="-3.5" r="1.1" fill="#fff3c4" /><circle cx="-9.1" cy="-3.5" r="0.9" fill="#e05246" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1030 604.2)" style="--ox: 1030px;">
+          <g class="anim bcar-west-2">
+            <g transform="scale(-1.4 1.4)">
+              <path d="M-9.5 -2 V-5.2 H-5.2 L-3.2 -8 H3.6 L6.2 -5.2 H9.5 V-2 Z" fill="#cf4c3a" />
+              <path d="M-2.6 -7.3 H3.2 L5.1 -5.2 H-4.2 Z" fill="#142b38" />
+              <circle cx="-5.8" cy="-1.4" r="1.5" fill="#151b21" /><circle cx="5.8" cy="-1.4" r="1.5" fill="#151b21" />
+              <circle cx="9.7" cy="-3.6" r="1.1" fill="#fff3c4" /><circle cx="-9.6" cy="-3.6" r="0.9" fill="#ff6b59" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1380 604.2)" style="--ox: 1380px;">
+          <g class="anim bcar-west-3">
+            <g transform="scale(-1.4 1.4)">
+              <path d="M-10 -2 V-5.5 H-5.5 L-3.4 -8.2 H4 L6.4 -5.5 H10 V-2 Z" fill="#ecc15f" />
+              <path d="M-2.7 -7.5 H3.4 L5.3 -5.5 H-4.4 Z" fill="#142b38" />
+              <circle cx="-6" cy="-1.4" r="1.6" fill="#151b21" /><circle cx="6" cy="-1.4" r="1.6" fill="#151b21" />
+              <circle cx="10.2" cy="-3.6" r="1.1" fill="#fff3c4" /><circle cx="-10.1" cy="-3.6" r="0.9" fill="#e05246" />
+            </g>
+          </g>
+        </g>
+        <!-- Near lane (eastbound, 1.4x scale) -->
+        <g transform="translate(590 605.4)" style="--ox: 590px;">
+          <g class="anim bcar-east-1">
+            <g transform="scale(1.4)">
+              <path d="M-10.5 -2 V-5.4 H-5.8 L-3.6 -8.4 H3.8 L6.6 -5.4 H10.5 V-2 Z" fill="#fdf9f0" />
+              <path d="M-3 -7.6 H3.4 L5.6 -5.4 H-4.8 Z" fill="#142b38" />
+              <circle cx="-6.2" cy="-1.4" r="1.7" fill="#151b21" /><circle cx="6.2" cy="-1.4" r="1.7" fill="#151b21" />
+              <circle cx="10.7" cy="-3.7" r="1.2" fill="#fff4c4" /><circle cx="-10.6" cy="-3.7" r="1" fill="#e05246" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(910 605.4)" style="--ox: 910px;">
+          <g class="anim bcar-east-bus">
+            <g transform="scale(1.4)">
+              <rect x="-18" y="-11" width="36" height="9" rx="1.6" fill="#fdf9f0" />
+              <rect x="-18" y="-5.2" width="36" height="3.2" fill="#2a82a3" />
+              <g fill="#142b38">
+                <rect x="-15.5" y="-9.6" width="5" height="3.4" rx="0.4" />
+                <rect x="-9" y="-9.6" width="5" height="3.4" rx="0.4" />
+                <rect x="-2.5" y="-9.6" width="5" height="3.4" rx="0.4" />
+                <rect x="4" y="-9.6" width="5" height="3.4" rx="0.4" />
+                <rect x="10.5" y="-9.6" width="5.5" height="3.4" rx="0.4" />
+              </g>
+              <circle cx="-11" cy="-1.5" r="2" fill="#151b21" /><circle cx="11" cy="-1.5" r="2" fill="#151b21" />
+              <circle cx="18.3" cy="-3.8" r="1.3" fill="#fff4c4" /><circle cx="-18.2" cy="-3.8" r="1.1" fill="#e05246" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1190 605.4)" style="--ox: 1190px;">
+          <g class="anim bcar-east-2">
+            <g transform="scale(1.4)">
+              <path d="M-10 -2 V-5.2 H-5.4 L-3.4 -8.2 H3.8 L6.4 -5.2 H10 V-2 Z" fill="#7bc3de" />
+              <path d="M-2.8 -7.4 H3.3 L5.3 -5.2 H-4.4 Z" fill="#142b38" />
+              <circle cx="-6" cy="-1.4" r="1.6" fill="#151b21" /><circle cx="6" cy="-1.4" r="1.6" fill="#151b21" />
+              <circle cx="10.2" cy="-3.6" r="1.2" fill="#fff4c4" /><circle cx="-10.1" cy="-3.6" r="1" fill="#e05246" />
+            </g>
+          </g>
+        </g>
+        <g transform="translate(1450 605.4)" style="--ox: 1450px;">
+          <g class="anim bcar-east-3">
+            <g transform="scale(1.4)">
+              <path d="M-9.5 -2 V-5.2 H-5.2 L-3.2 -8 H3.6 L6.2 -5.2 H9.5 V-2 Z" fill="#e5b44a" />
+              <path d="M-2.6 -7.2 H3.1 L5.1 -5.2 H-4.2 Z" fill="#0d2331" />
+              <circle cx="-5.8" cy="-1.4" r="1.6" fill="#151b21" /><circle cx="5.8" cy="-1.4" r="1.6" fill="#151b21" />
+              <circle cx="9.7" cy="-3.6" r="1.2" fill="#fff4c4" /><circle cx="-9.6" cy="-3.6" r="1" fill="#e05246" />
+            </g>
+          </g>
+        </g>
       </g>
 
       <!-- Front main parabolic cable & side-span backstays -->
@@ -749,6 +924,287 @@ for (let x = 384; x <= 1626; ) {
           <ellipse cx="976" cy="670" rx="5.5" ry="26" /><ellipse cx="1076" cy="670" rx="6" ry="26" />
         </g>
       </g>
+
+      <!-- Kok-Tobe cable car: city lower station -> mid pylon -> upper station beside TV tower -->
+      <g data-motion-zone data-from="3540" data-to="4020">
+        <!-- Back (downhill) cable and front (uphill) cable -->
+        <path d="M882 648 Q1065 618 1248 546" fill="none" stroke="#9eb3bf" stroke-width="1.2" opacity="0.78" />
+        <path d="M882 643 Q1065 613 1248 541" fill="none" stroke="#e4edf1" stroke-width="1.4" opacity="0.9" />
+        <!-- Mid pylon resting on Kok-Tobe slope -->
+        <g>
+          <polygon points="1099,676 1104.5,590.5 1107.5,590.5 1113,676" fill="#2c4352" />
+          <path d="M1101 650 H1111 M1102.5 628 H1109.5 M1103.8 608 H1108.2" stroke="#89a1b0" stroke-width="1.1" />
+          <line x1="1094" y1="590.5" x2="1118" y2="590.5" stroke="#dce5eb" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="1096" y1="595.5" x2="1116" y2="595.5" stroke="#9eb3bf" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+        <!-- Downhill cabins (4) -->
+        <g transform="translate(1189.4 568)" style="--ox: 1189.4px; --oy: 568px;">
+          <g class="anim kt-dn-1">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#9eb3bf" stroke-width="1.1" />
+            <rect x="-5.5" y="8" width="11" height="9" rx="2.2" fill="#136a8b" />
+            <rect x="-4" y="10" width="8" height="3.6" rx="0.8" fill="#f8e6b8" />
+          </g>
+        </g>
+        <g transform="translate(1108.9 594.7)" style="--ox: 1108.9px; --oy: 594.7px;">
+          <g class="anim kt-dn-2">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#9eb3bf" stroke-width="1.1" />
+            <rect x="-5.5" y="8" width="11" height="9" rx="2.2" fill="#e8dfd0" />
+            <rect x="-4" y="10" width="8" height="3.6" rx="0.8" fill="#1d3c4d" />
+          </g>
+        </g>
+        <g transform="translate(1021.1 619.1)" style="--ox: 1021.1px; --oy: 619.1px;">
+          <g class="anim kt-dn-3">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#9eb3bf" stroke-width="1.1" />
+            <rect x="-5.5" y="8" width="11" height="9" rx="2.2" fill="#136a8b" />
+            <rect x="-4" y="10" width="8" height="3.6" rx="0.8" fill="#f8e6b8" />
+          </g>
+        </g>
+        <g transform="translate(940.6 637.3)" style="--ox: 940.6px; --oy: 637.3px;">
+          <g class="anim kt-dn-4">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#9eb3bf" stroke-width="1.1" />
+            <rect x="-5.5" y="8" width="11" height="9" rx="2.2" fill="#e8dfd0" />
+            <rect x="-4" y="10" width="8" height="3.6" rx="0.8" fill="#1d3c4d" />
+          </g>
+        </g>
+        <!-- Uphill cabins (4) -->
+        <g transform="translate(962.5 627.8)" style="--ox: 962.5px; --oy: 627.8px;">
+          <g class="anim kt-up-1">
+            <circle cx="0" cy="0" r="1.3" fill="#edf2f4" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#dce5eb" stroke-width="1.1" />
+            <rect x="-6" y="8" width="12" height="9.5" rx="2.4" fill="#a93a2b" />
+            <rect x="-4.4" y="10" width="8.8" height="3.8" rx="0.8" fill="#f8e6b8" />
+          </g>
+        </g>
+        <g transform="translate(1043 608.5)" style="--ox: 1043px; --oy: 608.5px;">
+          <g class="anim kt-up-2">
+            <circle cx="0" cy="0" r="1.3" fill="#edf2f4" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#dce5eb" stroke-width="1.1" />
+            <rect x="-6" y="8" width="12" height="9.5" rx="2.4" fill="#d99e2b" />
+            <rect x="-4.4" y="10" width="8.8" height="3.8" rx="0.8" fill="#142b38" />
+          </g>
+        </g>
+        <g transform="translate(1130.9 582.8)" style="--ox: 1130.9px; --oy: 582.8px;">
+          <g class="anim kt-up-3">
+            <circle cx="0" cy="0" r="1.3" fill="#edf2f4" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#dce5eb" stroke-width="1.1" />
+            <rect x="-6" y="8" width="12" height="9.5" rx="2.4" fill="#a93a2b" />
+            <rect x="-4.4" y="10" width="8.8" height="3.8" rx="0.8" fill="#f8e6b8" />
+          </g>
+        </g>
+        <g transform="translate(1196.8 560.3)" style="--ox: 1196.8px; --oy: 560.3px;">
+          <g class="anim kt-up-4">
+            <circle cx="0" cy="0" r="1.3" fill="#edf2f4" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#dce5eb" stroke-width="1.1" />
+            <rect x="-6" y="8" width="12" height="9.5" rx="2.4" fill="#d99e2b" />
+            <rect x="-4.4" y="10" width="8.8" height="3.8" rx="0.8" fill="#142b38" />
+          </g>
+        </g>
+        <!-- Station shells painted in front so cabins enter and disappear inside -->
+        <g>
+          <rect x="854" y="636" width="38" height="32" rx="1.5" fill="#1b3949" />
+          <rect x="850" y="633" width="46" height="5" fill="#d8e3e8" />
+          <rect x="856" y="644" width="22" height="7" fill="#f5cd7c" opacity="0.82" />
+          <rect x="854" y="664" width="38" height="6" fill="#2c4554" />
+        </g>
+        <g>
+          <rect x="1238" y="534" width="38" height="28" rx="1.5" fill="#1b3949" />
+          <rect x="1234" y="531" width="46" height="5" fill="#d8e3e8" />
+          <rect x="1250" y="542" width="18" height="7" fill="#f5cd7c" opacity="0.82" />
+          <rect x="1238" y="558" width="38" height="6" fill="#2c4554" />
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== STEPPE LIFE (pumpjacks, horses, smoke, eagle) ==================== -->
+    <g data-motion-zone data-from="1760" data-to="2600">
+      <!-- Three oil pumpjacks on horizon hills left and right of yurt -->
+      <g transform="translate(1862 612) scale(0.72)">
+        <rect x="-26" y="-4" width="52" height="5" fill="#4f4331" />
+        <rect x="27" y="-12" width="5" height="12" fill="#2c241c" />
+        <rect x="-21" y="-17" width="14" height="13" fill="#362b21" />
+        <polygon points="-13,-4 -2,-48 2,-48 -7,-4" fill="#2c241c" />
+        <polygon points="13,-4 2,-48 -2,-48 7,-4" fill="#2c241c" />
+        <rect x="-8" y="-26" width="16" height="2.6" fill="#2c241c" />
+        <g transform="translate(-14 -14)">
+          <g class="anim pj-crank-1">
+            <circle cx="0" cy="0" r="14" fill="transparent" />
+            <rect x="-2.4" y="-11" width="4.8" height="14" rx="1.6" fill="#3e3125" />
+            <path d="M-7 4 H7 L5 12 H-5 Z" fill="#261f18" />
+            <circle cx="0" cy="0" r="2.6" fill="#6b5336" />
+          </g>
+        </g>
+        <g transform="translate(0 -48)">
+          <g class="anim pj-beam-1">
+            <circle cx="0" cy="0" r="36" fill="transparent" />
+            <line x1="-24" y1="2" x2="-19" y2="26" stroke="#2c241c" stroke-width="2" />
+            <polygon points="-27,-3 26,-4 26,3 -27,2" fill="#261f18" />
+            <path d="M23,-14 Q35,-6 32,12 L26,12 Q28,-2 22,-9 Z" fill="#2c241c" />
+            <line x1="29.5" y1="12" x2="29.5" y2="30" stroke="#4a3b2a" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="2.5" fill="#6b5336" />
+          </g>
+        </g>
+      </g>
+
+      <g transform="translate(2002 628) scale(0.92)">
+        <rect x="-26" y="-4" width="52" height="5" fill="#4f4331" />
+        <rect x="27" y="-12" width="5" height="12" fill="#211b15" />
+        <rect x="-21" y="-17" width="14" height="13" fill="#2b231b" />
+        <polygon points="-13,-4 -2,-48 2,-48 -7,-4" fill="#211b15" />
+        <polygon points="13,-4 2,-48 -2,-48 7,-4" fill="#211b15" />
+        <rect x="-8" y="-26" width="16" height="2.6" fill="#211b15" />
+        <g transform="translate(-14 -14)">
+          <g class="anim pj-crank-2">
+            <circle cx="0" cy="0" r="14" fill="transparent" />
+            <rect x="-2.4" y="-11" width="4.8" height="14" rx="1.6" fill="#3a2d22" />
+            <path d="M-7 4 H7 L5 12 H-5 Z" fill="#1b1612" />
+            <circle cx="0" cy="0" r="2.6" fill="#6b5336" />
+          </g>
+        </g>
+        <g transform="translate(0 -48)">
+          <g class="anim pj-beam-2">
+            <circle cx="0" cy="0" r="36" fill="transparent" />
+            <line x1="-24" y1="2" x2="-19" y2="26" stroke="#211b15" stroke-width="2" />
+            <polygon points="-27,-3 26,-4 26,3 -27,2" fill="#1c1712" />
+            <path d="M23,-14 Q35,-6 32,12 L26,12 Q28,-2 22,-9 Z" fill="#211b15" />
+            <line x1="29.5" y1="12" x2="29.5" y2="30" stroke="#4a3b2a" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="2.5" fill="#6b5336" />
+          </g>
+        </g>
+      </g>
+
+      <g transform="translate(2498 622) scale(-0.78 0.78)">
+        <rect x="-26" y="-4" width="52" height="5" fill="#4f4331" />
+        <rect x="27" y="-12" width="5" height="12" fill="#2b231b" />
+        <rect x="-21" y="-17" width="14" height="13" fill="#362b21" />
+        <polygon points="-13,-4 -2,-48 2,-48 -7,-4" fill="#2b231b" />
+        <polygon points="13,-4 2,-48 -2,-48 7,-4" fill="#2b231b" />
+        <rect x="-8" y="-26" width="16" height="2.6" fill="#2b231b" />
+        <g transform="translate(-14 -14)">
+          <g class="anim pj-crank-3">
+            <circle cx="0" cy="0" r="14" fill="transparent" />
+            <rect x="-2.4" y="-11" width="4.8" height="14" rx="1.6" fill="#3d3024" />
+            <path d="M-7 4 H7 L5 12 H-5 Z" fill="#241c15" />
+            <circle cx="0" cy="0" r="2.6" fill="#6b5336" />
+          </g>
+        </g>
+        <g transform="translate(0 -48)">
+          <g class="anim pj-beam-3">
+            <circle cx="0" cy="0" r="36" fill="transparent" />
+            <line x1="-24" y1="2" x2="-19" y2="26" stroke="#2b231b" stroke-width="2" />
+            <polygon points="-27,-3 26,-4 26,3 -27,2" fill="#231c15" />
+            <path d="M23,-14 Q35,-6 32,12 L26,12 Q28,-2 22,-9 Z" fill="#2b231b" />
+            <line x1="29.5" y1="12" x2="29.5" y2="30" stroke="#4a3b2a" stroke-width="1.2" />
+            <circle cx="0" cy="0" r="2.5" fill="#6b5336" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Graceful horses higher on the golden hill (feet y 650-670, clear of train & yurt) -->
+      <!-- Bay mare (grazing, facing right) -->
+      <g transform="translate(2092 658) scale(0.94)">
+        <ellipse cx="-1" cy="0.4" rx="22" ry="2.8" fill="#6e531f" opacity="0.34" />
+        <g class="anim horse-tail-1">
+          <path d="M-16 -27 Q-23 -23 -24 -12 Q-24 -7 -21 -5 Q-19 -12 -18 -20 Q-16 -23 -15 -26 Z" fill="#26160f" />
+        </g>
+        <path d="M-12 -18 L-16 -10 L-19 -2 L-17 0 H-14.5 L-15.5 -2 L-13 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H15 L14 -2 L12.5 -9 L13 -17 Z" fill="#3b2115" />
+        <path d="M-18 -24 Q-20 -29 -13 -31 Q-6 -31 2 -29 Q9 -30 14 -28 Q20 -24 19 -17 Q16 -13 10 -14 Q1 -12 -8 -15 Q-16 -15 -18 -24 Z" fill="#633622" />
+        <path d="M-15 -17 L-19 -10 L-22 -1.5 L-21 0 H-18.5 L-19.2 -2 L-15.8 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H9 L8.5 -2 L9 -9 L10.5 -16 Z" fill="#633622" />
+        <g class="anim horse-head-1">
+          <path d="M7 -27 Q14 -29 21 -21 Q27 -14 31 -6 L34 -1 Q33 1 30 0 L26 -4 Q22 -7 21 -12 Q16 -17 7 -18 Z" fill="#633622" />
+          <path d="M27 -11 L28 -15.5 L30 -10 Z" fill="#633622" />
+          <path d="M6 -28 Q13 -31 20 -23 Q25 -17 28 -12 L26 -10 Q21 -16 16 -21 Q11 -25 6 -25 Z" fill="#26160f" />
+        </g>
+      </g>
+
+      <!-- Foal (facing left beside mare, grazing down gently) -->
+      <g transform="translate(2144 666) scale(-0.68 0.74)">
+        <ellipse cx="-1" cy="0.4" rx="20" ry="2.6" fill="#6e531f" opacity="0.3" />
+        <g class="anim horse-tail-2">
+          <path d="M-16 -27 Q-22 -22 -22 -14 Q-20 -13 -19 -16 Q-18 -21 -15 -26 Z" fill="#3a2518" />
+        </g>
+        <path d="M-12 -18 L-15 -10 L-18 -1.5 L-16.5 0 H-14.2 L-15 -2 L-12.5 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H14.8 L13.8 -2 L12.5 -9 L13 -17 Z" fill="#634029" />
+        <path d="M-17 -24 Q-19 -29 -12 -30 Q-6 -30 2 -28 Q8 -29 13 -27 Q18 -23 17 -17 Q14 -14 9 -15 Q1 -13 -7 -16 Q-15 -16 -17 -24 Z" fill="#8c5d3c" />
+        <path d="M-14 -17 L-18 -10 L-21 -1.5 L-20 0 H-17.8 L-18.5 -2 L-15.2 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H8.8 L8.2 -2 L8.8 -9 L10 -16 Z" fill="#8c5d3c" />
+        <g class="anim horse-head-2">
+          <path d="M7 -27 Q14 -29 20 -22 Q25 -16 28 -10 L31 -5 Q30 -3 27 -4 L24 -7 Q20 -10 19 -14 Q15 -18 7 -18 Z" fill="#8c5d3c" />
+          <path d="M25 -14 L26 -18.5 L28 -13 Z" fill="#8c5d3c" />
+          <path d="M6 -28 Q12 -30 18 -23 Q22 -18 25 -14 L23 -12 Q18 -17 14 -21 Q10 -25 6 -25 Z" fill="#3a2518" />
+        </g>
+      </g>
+
+      <!-- Chestnut (grazing, facing left right of yurt) -->
+      <g transform="translate(2368 666) scale(-1 1)">
+        <ellipse cx="-1" cy="0.4" rx="22" ry="2.8" fill="#6e531f" opacity="0.34" />
+        <g class="anim horse-tail-3">
+          <path d="M-16 -27 Q-23 -23 -24 -12 Q-24 -7 -21 -5 Q-19 -12 -18 -20 Q-16 -23 -15 -26 Z" fill="#4c2312" />
+        </g>
+        <path d="M-12 -18 L-16 -10 L-19 -2 L-17 0 H-14.5 L-15.5 -2 L-13 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H15 L14 -2 L12.5 -9 L13 -17 Z" fill="#69341b" />
+        <path d="M-18 -24 Q-20 -29 -13 -31 Q-6 -31 2 -29 Q9 -30 14 -28 Q20 -24 19 -17 Q16 -13 10 -14 Q1 -12 -8 -15 Q-16 -15 -18 -24 Z" fill="#944d2a" />
+        <path d="M-15 -17 L-19 -10 L-22 -1.5 L-21 0 H-18.5 L-19.2 -2 L-15.8 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H9 L8.5 -2 L9 -9 L10.5 -16 Z" fill="#944d2a" />
+        <g class="anim horse-head-3">
+          <path d="M7 -27 Q14 -29 21 -21 Q27 -14 31 -6 L34 -1 Q33 1 30 0 L26 -4 Q22 -7 21 -12 Q16 -17 7 -18 Z" fill="#944d2a" />
+          <path d="M27 -11 L28 -15.5 L30 -10 Z" fill="#944d2a" />
+          <path d="M6 -28 Q13 -31 20 -23 Q25 -17 28 -12 L26 -10 Q21 -16 16 -21 Q11 -25 6 -25 Z" fill="#4c2312" />
+        </g>
+      </g>
+
+      <!-- Grey horse (farther up the hill, alert head raised gracefully) -->
+      <g transform="translate(2426 650) scale(-0.9 0.9)">
+        <ellipse cx="-1" cy="0.4" rx="22" ry="2.6" fill="#6e531f" opacity="0.3" />
+        <g class="anim horse-tail-1">
+          <path d="M-16 -27 Q-23 -23 -24 -12 Q-24 -7 -21 -5 Q-19 -12 -18 -20 Q-16 -23 -15 -26 Z" fill="#7d786f" />
+        </g>
+        <path d="M-12 -18 L-16 -10 L-19 -2 L-17 0 H-14.5 L-15.5 -2 L-13 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H15 L14 -2 L12.5 -9 L13 -17 Z" fill="#a6a198" />
+        <path d="M-18 -24 Q-20 -29 -13 -31 Q-6 -31 2 -29 Q9 -30 14 -28 Q20 -24 19 -17 Q16 -13 10 -14 Q1 -12 -8 -15 Q-16 -15 -18 -24 Z" fill="#d4cfc4" />
+        <path d="M-15 -17 L-19 -10 L-22 -1.5 L-21 0 H-18.5 L-19.2 -2 L-15.8 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H9 L8.5 -2 L9 -9 L10.5 -16 Z" fill="#d4cfc4" />
+        <g class="anim horse-head-4">
+          <path d="M7 -27 Q13 -32 16.5 -38 Q20 -44 23 -45 L29 -40 Q32 -37.5 30 -35.5 L25.5 -35.5 Q22.5 -34.5 21 -30 Q18.5 -23 14 -18 L7 -18 Z" fill="#d4cfc4" />
+          <path d="M20.5 -43.5 L21.5 -48 L23.5 -43.5 Z" fill="#d4cfc4" />
+          <path d="M6 -28 Q10 -34 15.5 -41.5 Q18 -44.5 21 -45 L18.5 -39 Q14.5 -33 10 -27 Z" fill="#7d786f" />
+        </g>
+      </g>
+
+      <!-- Dark bay (grazing, facing right slightly forward) -->
+      <g transform="translate(2474 670) scale(0.92)">
+        <ellipse cx="-1" cy="0.4" rx="22" ry="2.8" fill="#6e531f" opacity="0.34" />
+        <g class="anim horse-tail-2">
+          <path d="M-16 -27 Q-23 -23 -24 -12 Q-24 -7 -21 -5 Q-19 -12 -18 -20 Q-16 -23 -15 -26 Z" fill="#1d110b" />
+        </g>
+        <path d="M-12 -18 L-16 -10 L-19 -2 L-17 0 H-14.5 L-15.5 -2 L-13 -9 L-8 -18 Z M9 -17 L10 -9 L11 -1.5 L12.5 0 H15 L14 -2 L12.5 -9 L13 -17 Z" fill="#2e1b12" />
+        <path d="M-18 -24 Q-20 -29 -13 -31 Q-6 -31 2 -29 Q9 -30 14 -28 Q20 -24 19 -17 Q16 -13 10 -14 Q1 -12 -8 -15 Q-16 -15 -18 -24 Z" fill="#4d2d1e" />
+        <path d="M-15 -17 L-19 -10 L-22 -1.5 L-21 0 H-18.5 L-19.2 -2 L-15.8 -9.5 L-10 -16 Z M6 -16 L6.5 -9 L6 -1.5 L6.5 0 H9 L8.5 -2 L9 -9 L10.5 -16 Z" fill="#4d2d1e" />
+        <g class="anim horse-head-5">
+          <path d="M7 -27 Q14 -29 21 -21 Q27 -14 31 -6 L34 -1 Q33 1 30 0 L26 -4 Q22 -7 21 -12 Q16 -17 7 -18 Z" fill="#4d2d1e" />
+          <path d="M27 -11 L28 -15.5 L30 -10 Z" fill="#4d2d1e" />
+          <path d="M6 -28 Q13 -31 20 -23 Q25 -17 28 -12 L26 -10 Q21 -16 16 -21 Q11 -25 6 -25 Z" fill="#1d110b" />
+        </g>
+      </g>
+
+      <!-- Thin soft smoke wisp rising from the yurt shanyraq (crown at 2244, 605) -->
+      <g transform="translate(2244 601)" fill="#eef3f4">
+        <g transform="translate(1 -4) rotate(16)"><ellipse class="anim smoke-1" cx="0" cy="0" rx="3.8" ry="6.5" opacity="0.14" /></g>
+        <g transform="translate(4 -10) rotate(20)"><ellipse class="anim smoke-2" cx="0" cy="0" rx="4.6" ry="7.8" opacity="0.12" /></g>
+        <g transform="translate(8 -17) rotate(23)"><ellipse class="anim smoke-3" cx="0" cy="0" rx="5.4" ry="9" opacity="0.1" /></g>
+        <g transform="translate(12 -24) rotate(26)"><ellipse class="anim smoke-4" cx="0" cy="0" rx="6" ry="10" opacity="0.08" /></g>
+        <g transform="translate(17 -31) rotate(28)"><ellipse class="anim smoke-5" cx="0" cy="0" rx="6.5" ry="10" opacity="0.06" /></g>
+        <g transform="translate(22 -37) rotate(30)"><ellipse class="anim smoke-6" cx="0" cy="0" rx="7" ry="9.5" opacity="0.04" /></g>
+      </g>
+    </g>
+
+    <!-- Golden eagle circling high over open steppe sky, banking along path tangent (1.3x scale) -->
+    <g data-motion-zone data-from="2120" data-to="2560">
+      <g transform="translate(2340 272)">
+        <g class="anim eagle-x">
+          <g class="anim eagle-y">
+            <g transform="scale(1.3)">
+              <g class="anim eagle-turn">
+                <path d="M-24 -5 L-21 -3 L-25 -2 L-20 0 L-23 2 L-16 2 L-14 4 L-5 2 Q-2 5 0 9 L-4 13 Q0 14 4 13 L0 9 Q2 5 5 2 L14 4 L16 2 L23 2 L20 0 L25 -2 L21 -3 L24 -5 L17 -4 Q9 -7 3 -2 L1 -7 Q0 -8 -1 -7 L-3 -2 Q-9 -7 -17 -4 Z" fill="#2c2015" />
+                <path d="M-15 -3 Q-8 -6 -3 -2 L-1 -5 L1 -5 L3 -2 Q8 -6 15 -3 Q9 -2 4 0 H-4 Q-9 -2 -15 -3 Z" fill="#9c7032" opacity="0.72" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
     </g>
 
     <!-- ==================== STEPPE YURT (x 2164) ==================== -->
@@ -778,6 +1234,60 @@ for (let x = 384; x <= 1626; ) {
       <line x1="3456" y1="668" x2="3456" y2="698" stroke="#ddeaf0" stroke-width="1" opacity="0.72" />
       <line x1="3484" y1="670" x2="3484" y2="698" stroke="#ddeaf0" stroke-width="1" opacity="0.72" />
       <line x1="3514" y1="680" x2="3514" y2="698" stroke="#ddeaf0" stroke-width="1" opacity="0.72" />
+    </g>
+
+    <!-- Astana LRT elevated guideway & driverless train: in front of skyline, behind landmarks -->
+    <g data-motion-zone data-from="4400" data-to="6000">
+      <!-- Evenly spaced T-shaped concrete piers -->
+      <g fill="#6d7e8c">
+        {[4560, 4690, 4820, 4950, 5080, 5210, 5340, 5470, 5600, 5730, 5860, 5970].map((px) => (
+          <g>
+            <rect x={px - 4} y="644" width="8" height="54" />
+            <path d={`M${px - 14} 642 H${px + 14} L${px + 8} 648 H${px - 8} Z`} fill="#8c9ca8" />
+          </g>
+        ))}
+      </g>
+      <!-- Elevated viaduct box girder deck (y 632..642) -->
+      <rect x="4416" y="632" width="1584" height="10" fill="#8b9aa6" />
+      <rect x="4416" y="632" width="1584" height="2.6" fill="#d2dce2" />
+      <rect x="4416" y="639.5" width="1584" height="2.5" fill="#4b5c6a" />
+      <!-- Elevated station back wall and structural legs landing on railway canopy -->
+      <g>
+        <rect x="4432" y="642" width="4" height="18" fill="#6f8391" />
+        <rect x="4570" y="642" width="4" height="18" fill="#6f8391" />
+        <rect x="4412" y="608" width="166" height="24" rx="2" fill="#183244" />
+        <rect x="4424" y="613" width="142" height="10" fill="#f6de9c" opacity="0.52" />
+      </g>
+      <!-- Driverless 3-car white & turquoise LRT train -->
+      <g transform="translate(4426 632)">
+        <g class="anim lrt-train">
+          <rect x="0" y="-13" width="42" height="13" rx="2" fill="#eef4f7" />
+          <rect x="0" y="-4" width="42" height="3.2" fill="#2aa2bf" />
+          <rect x="42" y="-11" width="3" height="10" fill="#1d2f3c" />
+          <rect x="45" y="-13" width="42" height="13" rx="2" fill="#eef4f7" />
+          <rect x="45" y="-4" width="42" height="3.2" fill="#2aa2bf" />
+          <rect x="87" y="-11" width="3" height="10" fill="#1d2f3c" />
+          <path d="M90 -13 H126 Q133 -13 136 -6 L137 0 H90 Z" fill="#eef4f7" />
+          <path d="M90 -4 H136.5 L137 0 H90 Z" fill="#2aa2bf" />
+          <g fill="#18384d">
+            <rect x="4" y="-10.5" width="34" height="4.8" rx="0.8" />
+            <rect x="49" y="-10.5" width="34" height="4.8" rx="0.8" />
+            <rect x="94" y="-10.5" width="33" height="4.8" rx="0.8" />
+          </g>
+          <g fill="#fff0c4" opacity="0.88">
+            <rect x="6" y="-9.6" width="8" height="3" /><rect x="18" y="-9.6" width="8" height="3" /><rect x="30" y="-9.6" width="6" height="3" />
+            <rect x="51" y="-9.6" width="8" height="3" /><rect x="63" y="-9.6" width="8" height="3" /><rect x="75" y="-9.6" width="6" height="3" />
+            <rect x="96" y="-9.6" width="8" height="3" /><rect x="108" y="-9.6" width="8" height="3" /><rect x="120" y="-9.6" width="5" height="3" />
+          </g>
+          <circle cx="135.5" cy="-2.6" r="1.4" fill="#fffbe8" />
+        </g>
+      </g>
+      <!-- Elevated station front roof canopy arch -->
+      <g>
+        <path d="M4404 610 Q4495 594 4588 610 V614 H4404 Z" fill="#e4edf1" />
+        <rect x="4404" y="611.5" width="184" height="2.6" fill="#2aa2bf" />
+        <rect x="4404" y="608" width="12" height="24" fill="#dce6eb" />
+      </g>
     </g>
 
     <use href="#astana-landmarks-geo" />
@@ -964,7 +1474,8 @@ for (let x = 384; x <= 1626; ) {
     </g>
 
     <!-- Steppe feather grass (kept within x <= 2640) -->
-    <g class="feather-grass" fill="none" stroke-linecap="round">
+    <g data-motion-zone data-from="1460" data-to="2660">
+      <g class="feather-grass anim" fill="none" stroke-linecap="round">
       <g stroke="#e3d5ab" stroke-width="1.25" opacity="0.72">
         <path d="M1480 806 Q1490 770 1478 746 M1486 806 Q1500 764 1520 742 M1492 806 Q1510 776 1532 762" />
         <path d="M1610 792 Q1620 756 1608 730 M1616 792 Q1630 748 1650 726 M1622 792 Q1642 760 1664 746" />
@@ -982,6 +1493,7 @@ for (let x = 384; x <= 1626; ) {
         <path d="M1960 734 Q1968 726 1978 724 M2004 730 Q2014 722 2026 721" />
         <path d="M2338 738 Q2346 730 2356 728 M2382 732 Q2392 724 2404 723" />
         <path d="M2552 746 Q2560 738 2570 736 M2600 740 Q2610 732 2622 731" />
+      </g>
       </g>
     </g>
 
