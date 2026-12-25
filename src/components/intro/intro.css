@@ -158,46 +158,6 @@
     font-weight: 700;
   }
 
-  /* Hidden when JS is off or reduced motion is preferred. */
-  .motion-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border-radius: 2px;
-    background: #0b1d29;
-    border: 1px solid rgba(243, 247, 248, 0.34);
-    color: #e4edf1;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
-  }
-
-  .motion-toggle:hover {
-    background: rgba(236, 193, 95, 0.2);
-    color: #ffffff;
-  }
-
-  .motion-toggle .icon-play {
-    display: none;
-  }
-
-  html.motion-off .motion-toggle .icon-pause {
-    display: none;
-  }
-
-  html.motion-off .motion-toggle .icon-play {
-    display: block;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html.js .motion-toggle {
-      display: inline-flex;
-    }
-  }
-
   /* Minimal borderless desktop-only stops list: dots only; active label shown, all on hover/focus */
   .intro-stops {
     display: none;
@@ -387,6 +347,17 @@
     .pano-mobile { display: block; }
   }
 
+  .intro-main .pano-track .snow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    width: 100vw;
+    z-index: auto;
+    color: #fff;
+  }
+
   /* Copy layer inside panorama track */
   .pano-copy-layer {
     position: absolute;
@@ -439,6 +410,13 @@
       left: 0;
       width: 17%;
       padding: 68px 18px 26px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Keeps text clear of the fixed 44px motion button at the bottom-right corner. */
+      html.js .place-copy--semey {
+        padding-right: calc(54px + env(safe-area-inset-right));
+      }
     }
 
     .pano-place--steppe {
@@ -558,6 +536,24 @@
 
   /* Short phones: keep the Semey caption below the railway */
   @media (max-width: 767px) and (orientation: portrait) and (max-height: 720px) {
+    /* The art is cropped from the top here; a compact caption leaves the sky to the sun and eagle. */
+    .pano-place--steppe,
+    .pano-place--almaty {
+      padding-top: 66px;
+    }
+
+    .place-copy--steppe h2,
+    .place-copy--almaty h2 {
+      margin-bottom: 4px;
+      font-size: 26px;
+    }
+
+    .place-copy--steppe p,
+    .place-copy--almaty p {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
     .pano-place--semey {
       padding-bottom: 12px;
     }
@@ -602,6 +598,7 @@
   /* Keeps non-live zones and paused states halted even if another stylesheet uses the animation shorthand. */
   [data-motion-zone]:not(.is-live) .anim,
   .layer:not(.is-live) .anim,
+  .pano-track .snow:not(.is-live) .snow-layer,
   html.intro-tab-hidden .anim,
   html.motion-off .anim {
     animation-play-state: paused !important;
@@ -793,11 +790,6 @@
       font-size: 11px;
     }
 
-    .motion-toggle {
-      width: 34px;
-      height: 34px;
-    }
-
     .hero-name {
       font-size: clamp(38px, 12vw, 56px);
     }
@@ -835,6 +827,11 @@
     .pano-place--semey {
       padding-top: 54px;
       padding-bottom: 10px;
+    }
+
+    /* Above the sun, which the crop pushes up here. */
+    .pano-place--steppe {
+      padding-top: 54px;
     }
 
     .hero-name {

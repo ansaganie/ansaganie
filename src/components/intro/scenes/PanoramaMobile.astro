@@ -217,9 +217,10 @@ for (let x = 92; x <= 544; ) {
   <!-- Far parallax plane: Semey sun, Steppe sun, Almaty massif (+1000 minus farLag 240 = 760) -->
   <g class="pano-layer-far">
     <circle cx="315" cy="548" r="42" fill="url(#pm-dawn-sun)" opacity="0.92" />
-    <circle cx="670" cy="278" r="28" fill="#fff5d4" opacity="0.92" />
+    <!-- Short phones crop the top of the art, so the Steppe sun and eagle stay low, clear of the caption. -->
+    <circle cx="670" cy="470" r="28" fill="#fff5d4" opacity="0.92" />
     <g transform="translate(760 0)">
-      <circle cx="288" cy="438" r="76" fill="url(#pm-dawn-sun)" />
+      <circle cx="112" cy="520" r="60" fill="url(#pm-dawn-sun)" />
       <path d="M-190 618 L-138 602 L-82 590 L-36 588 L0 575 L56 520 L118 494 L182 508 L244 422 L308 398 L374 434 L438 468 L484 528 L534 592 L584 644 L-190 644 Z" fill="#6f87a0" />
       <path d="M182 508 L244 422 L308 398 L374 434 L344 456 L296 442 L254 476 L212 468 Z" fill="#f5dfd0" opacity="0.76" />
     </g>
@@ -504,7 +505,7 @@ for (let x = 92; x <= 544; ) {
         <g transform="translate(14 -26) rotate(25)"><ellipse class="anim smoke-4" cx="0" cy="0" rx="7" ry="10" opacity="0.08" /></g>
       </g>
 
-      <g transform="translate(860 356) scale(0.9)">
+      <g transform="translate(860 485) scale(0.9)">
         <g class="anim eagle-x-m">
           <g class="anim eagle-y-m">
             <g class="anim eagle-turn-m">

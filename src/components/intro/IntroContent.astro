@@ -3,6 +3,7 @@ import type { CandidateProfile, ProjectItem } from '../../schemas/cv';
 import { getLocalizedPath, useTranslations, type Locale } from '../../utils/i18n';
 import LanguageSwitcher from '../layout/LanguageSwitcher.astro';
 import SyrmaqBand from '../common/SyrmaqBand.astro';
+import Snow from '../common/Snow.astro';
 import PanoramaScene from './scenes/PanoramaScene.astro';
 import PanoramaMobile from './scenes/PanoramaMobile.astro';
 import LayerInterface from './scenes/LayerInterface.astro';
@@ -61,15 +62,6 @@ const stops = [
 const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} — ${t('intro.almaty.title')} — ${t('intro.astana.title')}`;
 ---
 
-<script is:inline>
-  // Restore paused motion before first paint so loops do not flash on reload.
-  try {
-    if (localStorage.getItem('intro-motion') === 'off') {
-      document.documentElement.classList.add('motion-off');
-    }
-  } catch (e) {}
-</script>
-
 <div class="intro-main" data-projects-redirect={projectsRedirectHref}>
   <!-- Header over sky; turns solid once scrolled past the panorama -->
   <header class="intro-header" id="intro-header">
@@ -101,22 +93,6 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         <a href={summaryHref}>{t('nav.summary')}</a>
         <a href={cvHref}>{t('nav.cv')}</a>
       </div>
-      <button
-        type="button"
-        class="motion-toggle"
-        id="motion-toggle"
-        aria-label={t('a11y.pauseMotion')}
-        data-label-pause={t('a11y.pauseMotion')}
-        data-label-play={t('a11y.playMotion')}
-      >
-        <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-          <rect x="3" y="2.5" width="3.5" height="11" rx="0.8" />
-          <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8" />
-        </svg>
-        <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
-          <path d="M4 2.5l9 5.5-9 5.5z" />
-        </svg>
-      </button>
       <LanguageSwitcher path="/" />
     </nav>
   </header>
@@ -158,6 +134,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
       <div class="pano-track" id="pano-track">
         <PanoramaScene />
         <PanoramaMobile />
+        <Snow />
 
         <div class="pano-copy-layer">
           <div class="pano-place pano-place--semey" data-pano-place="semey">
@@ -413,10 +390,10 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
   // The setting decides the whole scroll layout, so start again when it changes.
   motionQuery.addEventListener('change', () => window.location.reload());
   const header = document.getElementById('intro-header');
-  const motionToggle = document.getElementById('motion-toggle');
   const pano = document.getElementById('panorama');
   const stage = document.getElementById('panorama-stage');
   const track = document.getElementById('pano-track');
+  const panoSnow = track?.querySelector<HTMLElement>('.snow') ?? null;
   const stopLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.stop-link'));
   const layerSections = Array.from(document.querySelectorAll<HTMLElement>('[data-stop]'));
   const contactFooter = document.querySelector<HTMLElement>('.contact-footer');
@@ -425,23 +402,6 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
     host: el.closest<HTMLElement>('.layer'),
     speed: parseFloat(el.dataset.layerParallax || '0') || 0,
   }));
-
-  if (motionToggle && !reducedMotion) {
-    const syncMotionLabel = () => {
-      const paused = document.documentElement.classList.contains('motion-off');
-      const label = paused ? motionToggle.dataset.labelPlay : motionToggle.dataset.labelPause;
-      if (label) motionToggle.setAttribute('aria-label', label);
-    };
-    syncMotionLabel();
-    motionToggle.addEventListener('click', () => {
-      const paused = document.documentElement.classList.toggle('motion-off');
-      syncMotionLabel();
-      try {
-        if (paused) localStorage.setItem('intro-motion', 'off');
-        else localStorage.removeItem('intro-motion');
-      } catch {}
-    });
-  }
 
   function setActiveStop(id: string) {
     for (const link of stopLinks) {
@@ -591,6 +551,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         const p = Math.max(0, Math.min(1, -panoRect.top / maxScroll));
         const panX = p * maxPanX;
         track.style.transform = `translate3d(${(-panX).toFixed(1)}px, 0, 0)`;
+        if (panoSnow) panoSnow.style.transform = `translate3d(${panX.toFixed(1)}px, 0, 0)`;
 
         const isMobile = phoneArt.matches;
         const svgWidth = isMobile ? 2296 : 6000;
@@ -744,6 +705,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
         seenObserver.observe(s);
       }
       if (contactFooter) liveObserver.observe(contactFooter);
+      if (panoSnow) liveObserver.observe(panoSnow);
     }
   }
 </script>

@@ -207,3 +207,128 @@ html.dark {
 html:not(.js) .js-only {
   display: none !important;
 }
+
+/* ==========================================================================
+   SNOWFALL & MOTION TOGGLE
+   ========================================================================== */
+
+@layer components {
+  .snow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* White flakes would vanish on the white light-theme page. */
+    color: #9cc4d8;
+  }
+
+  /* Softer than the text it falls behind. */
+  html.dark .snow {
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  /* One tile taller than the view and moved by exactly one tile, so the loop has no seam. */
+  .snow-layer {
+    position: absolute;
+    inset: calc(-1 * var(--tile)) 0 0;
+    background-size: var(--tile) var(--tile);
+  }
+
+  .snow-layer--far {
+    --tile: 220px;
+    opacity: 0.45;
+    background-image:
+      radial-gradient(circle, currentColor 1px, transparent 1.7px),
+      radial-gradient(circle, currentColor 0.9px, transparent 1.6px),
+      radial-gradient(circle, currentColor 1.1px, transparent 1.8px);
+    background-position: 0 0, 68px 136px, 152px 70px;
+  }
+
+  .snow-layer--mid {
+    --tile: 280px;
+    opacity: 0.65;
+    background-image:
+      radial-gradient(circle, currentColor 1.4px, transparent 2.3px),
+      radial-gradient(circle, currentColor 1.6px, transparent 2.5px),
+      radial-gradient(circle, currentColor 1.3px, transparent 2.2px);
+    background-position: 24px 0, 102px 172px, 196px 88px;
+  }
+
+  .snow-layer--near {
+    --tile: 340px;
+    opacity: 0.85;
+    background-image:
+      radial-gradient(circle, currentColor 2.1px, transparent 3.1px),
+      radial-gradient(circle, currentColor 2.4px, transparent 3.4px),
+      radial-gradient(circle, currentColor 1.9px, transparent 2.9px);
+    background-position: 0 34px, 134px 196px, 248px 118px;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.winter:not(.motion-off) .snow {
+      display: block;
+    }
+
+    .snow-layer--far { animation: snowFall 32s linear infinite; }
+    .snow-layer--mid { animation: snowFall 22s linear infinite; }
+    .snow-layer--near { animation: snowFall 15s linear infinite; }
+  }
+
+  @keyframes snowFall {
+    to { transform: translate3d(0, var(--tile), 0); }
+  }
+
+  /* Dark on every page and theme, like the Intro header it came from. */
+  .motion-toggle {
+    display: none;
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 2px;
+    background: #0b1d29;
+    border: 1px solid rgba(243, 247, 248, 0.34);
+    color: #f3f7f8;
+    transition: background-color 150ms ease;
+  }
+
+  .motion-toggle:hover {
+    background: #2b4a5c;
+  }
+
+  .motion-toggle--intro:focus-visible {
+    outline-color: #ecc15f;
+  }
+
+  .motion-toggle .icon-play,
+  html.motion-off .motion-toggle .icon-pause {
+    display: none;
+  }
+
+  html.motion-off .motion-toggle .icon-play {
+    display: block;
+  }
+
+  /* Outside winter only the Intro has anything to pause. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .motion-toggle--intro,
+    html.winter .motion-toggle {
+      display: inline-flex;
+    }
+  }
+
+  /* Room for the fixed toggle under the footer links, where the two can meet. */
+  @media (max-width: 1120px) and (prefers-reduced-motion: no-preference) {
+    html.winter .site-footer::after {
+      content: '';
+      display: block;
+      height: 44px;
+    }
+  }
+}

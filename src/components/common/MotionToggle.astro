@@ -1,0 +1,50 @@
+---
+import { getLocaleFromUrl, useTranslations, type Locale } from '../../utils/i18n';
+
+interface Props {
+  intro?: boolean;
+  locale?: Locale;
+}
+
+const { intro = false, locale = getLocaleFromUrl(Astro.url) } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<button
+  type="button"
+  class:list={['motion-toggle no-print', intro && 'motion-toggle--intro']}
+  id="motion-toggle"
+  aria-label={t('a11y.pauseMotion')}
+  data-label-pause={t('a11y.pauseMotion')}
+  data-label-play={t('a11y.playMotion')}
+>
+  <svg class="icon-pause" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+    <rect x="3" y="2.5" width="3.5" height="11" rx="0.8" />
+    <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8" />
+  </svg>
+  <svg class="icon-play" viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+    <path d="M4 2.5l9 5.5-9 5.5z" />
+  </svg>
+</button>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('motion-toggle');
+    if (!toggle || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const syncLabel = () => {
+      const paused = document.documentElement.classList.contains('motion-off');
+      const label = paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause;
+      if (label) toggle.setAttribute('aria-label', label);
+    };
+    syncLabel();
+    toggle.addEventListener('click', () => {
+      const paused = document.documentElement.classList.toggle('motion-off');
+      syncLabel();
+      try {
+        // Keep the existing key so visitors who paused the intro keep their choice.
+        if (paused) localStorage.setItem('intro-motion', 'off');
+        else localStorage.removeItem('intro-motion');
+      } catch (e) {}
+    });
+  })();
+</script>
