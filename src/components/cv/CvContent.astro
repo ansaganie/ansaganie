@@ -60,6 +60,10 @@ const pdfHref = getPdfCvPath(locale);
         </span>
       </div>
       <div class="contact-row-github w-full">
+        <span class="hidden print:inline whitespace-nowrap">
+          {t('contact.website')} <a href={Astro.site?.href}>{Astro.site?.host}</a>
+          {' '}<span class="contact-separator text-border-strong mx-2.5 select-none" aria-hidden="true">|</span>{' '}
+        </span>
         <span class="whitespace-nowrap">
           GitHub: <a href={profile.contact.github} target="_blank" rel="noopener noreferrer" class="text-content-primary hover:text-brand hover:underline">github.com/ansaganie</a>
         </span>
