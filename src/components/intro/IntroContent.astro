@@ -66,25 +66,7 @@ const panoAriaLabel = `${t('intro.semey.title')} — ${t('intro.steppe.title')} 
   <!-- Header over sky; turns solid once scrolled past the panorama -->
   <header class="intro-header" id="intro-header">
     <a class="intro-brand" href="#top" aria-label={profile.name}>
-      <!-- A shanyraq (the crown of a yurt: three slats crossing three) between code brackets.
-           Nothing may stick out past its rim, or it reads as a ship's wheel. -->
-      <svg
-        class="intro-brand-mark"
-        viewBox="0 0 56 32"
-        fill="none"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path stroke-width="2.8" d="M7 7.5 2 16l5 8.5M49 7.5 54 16l-5 8.5" />
-        <circle cx="28" cy="16" r="13.2" stroke-width="3" />
-        <path
-          stroke-width="1.4"
-          transform="rotate(45 28 16)"
-          d="M24.6 3.2v25.6M28 2.8v26.4M31.4 3.2v25.6M15.2 12.6h25.6M14.8 16h26.4M15.2 19.4h25.6"
-        />
-      </svg>
+      <img class="intro-brand-mark" src="/favicon.svg" width="34" height="34" alt="" />
       <span class="intro-brand-name">{profile.name}</span>
     </a>
 

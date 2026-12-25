@@ -95,12 +95,12 @@ function generateImages() {
     screenshot(chromePath, bannerHtmlFile, path.resolve('assets/linkedin-banner.png'), 1584, 396);
     console.log('    ✓ assets/linkedin-banner.png');
 
-    // iOS paints transparent corners black, so the touch icon gets a solid background.
+    // iOS paints transparent corners black, so the touch icon's background repeats the favicon's two halves.
     const renderIcon = (size, background = 'transparent') => {
       const htmlFile = path.join(tempDir, `icon-${size}.html`);
       fs.writeFileSync(
         htmlFile,
-        `<!doctype html><style>*{margin:0}html,body{background:${background}}img{display:block;width:${size}px;height:${size}px}</style>` +
+        `<!doctype html><style>*{margin:0}img{display:block;background:${background};width:${size}px;height:${size}px}</style>` +
           `<img src="${pathToFileURL(faviconSvg).href}" alt="">`,
         'utf8'
       );
@@ -109,7 +109,7 @@ function generateImages() {
       return fs.readFileSync(outPng);
     };
 
-    fs.writeFileSync(path.join(publicDir, 'apple-touch-icon.png'), renderIcon(180, '#0369a1'));
+    fs.writeFileSync(path.join(publicDir, 'apple-touch-icon.png'), renderIcon(180, 'linear-gradient(90deg, #084d69 50%, #ecc15f 50%)'));
     console.log('    ✓ public/apple-touch-icon.png');
 
     const ico = buildIco([16, 32].map((size) => ({ size, data: renderIcon(size) })));
