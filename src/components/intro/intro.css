@@ -74,9 +74,8 @@
   }
 
   .intro-brand-mark {
-    width: 60px;
+    width: 34px;
     height: 34px;
-    color: var(--intro-gold);
     flex-shrink: 0;
   }
 
@@ -766,8 +765,8 @@
     }
 
     .intro-brand-mark {
-      width: 35px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
     }
 
     .intro-nav {
