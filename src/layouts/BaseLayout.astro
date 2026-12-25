@@ -1,6 +1,8 @@
 ---
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import MotionToggle from '../components/common/MotionToggle.astro';
+import Snow from '../components/common/Snow.astro';
 import {
   LOCALES,
   DEFAULT_LOCALE,
@@ -187,23 +189,34 @@ const jsonLd = {
         let storedTheme = null;
         try {
           storedTheme = localStorage.getItem('theme');
+          if (localStorage.getItem('intro-motion') === 'off') {
+            root.classList.add('motion-off');
+          }
         } catch (e) {}
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
         root.classList.toggle('dark', isDark);
         root.classList.toggle('light', !isDark);
+        // Season follows Astana's date for every visitor, regardless of their time zone.
+        if (['12', '1', '2'].includes(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', month: 'numeric' }).format())) {
+          root.classList.add('winter');
+        }
         root.classList.add('js');
       })();
     </script>
   </head>
 
-  <body id="top" class="min-h-screen flex flex-col bg-canvas text-content-primary">
+  <body id="top" class="isolate min-h-screen flex flex-col bg-canvas text-content-primary">
     <a
       href="#main"
       class="no-print sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-[2px] focus:bg-canvas focus:text-content-primary focus:border-2 focus:border-border-focus focus:text-sm focus:font-medium"
     >
       {t('a11y.skipToContent')}
     </a>
+
+    <MotionToggle intro={intro} locale={currentLocale} />
+
+    {!intro && <Snow />}
 
     {!intro && <Header notFound={notFound} />}
 

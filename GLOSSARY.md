@@ -20,6 +20,10 @@ _Avoid_: Home page, landing page, splash screen
 The closing section of the **Intro Page**, with the ways to reach the candidate: email, LinkedIn, GitHub and Telegram.
 _Avoid_: Site footer (the links and copyright strip under the other two pages), contact page
 
+**Snowfall**:
+The falling snow shown on every page on winter days, from 1 December to the end of February by Astana's date, and never in the **PDF CV**.
+_Avoid_: Particles, holiday effect, weather (it follows the calendar, not a forecast)
+
 **Summary Page**:
 The readable overview at `/summary`: professional identity, featured **Projects**, **Highlights** and tech stack.
 _Avoid_: Overview Page (its former name), portfolio page

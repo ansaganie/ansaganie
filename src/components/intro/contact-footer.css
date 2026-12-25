@@ -231,6 +231,13 @@
     }
   }
 
+  /* Below 1100px the fixed bottom-right motion button can overlap the footer at scroll end. */
+  @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+    html.js .contact-footer {
+      padding-bottom: max(clamp(72px, 9vw, 108px), calc(76px + env(safe-area-inset-bottom)));
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .cf-star-twinkle-1.anim {
       animation: cfStarTwinkle 4.8s ease-in-out -1.1s infinite;
